@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install OCR system libraries
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Lint skill package
+        run: python scripts/lint_skill.py
+
+      - name: Run test suite
+        run: python -m pytest tests -q
+
+      - name: Check example outputs
+        run: python scripts/check_outputs.py examples/acme/Lorn_ACME_20261218
+
+      - name: Validate example model
+        run: >-
+          python scripts/validate_model.py
+          examples/acme/Lorn_ACME_20261218/analysis.json
+          examples/acme/Lorn_ACME_20261218/Lorn_ACME_Model_20261218.xlsx
