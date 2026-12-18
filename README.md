@@ -1,5 +1,6 @@
 # Lorn Equity Research
 
+![CI](https://github.com/Forlorn0X/lorn-equity-research/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![Format: Agent Skill](https://img.shields.io/badge/Format-Agent%20Skill-6f42c1.svg)
