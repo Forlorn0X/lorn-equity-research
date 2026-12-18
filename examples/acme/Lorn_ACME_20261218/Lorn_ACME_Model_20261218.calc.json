@@ -1766,9 +1766,9 @@
  },
  "error_cells": [],
  "cell_count": 1759,
- "elapsed_seconds": 3.4,
+ "elapsed_seconds": 4.6,
  "warning": "Pure-Python engine. Excel/LibreOffice may differ on edge formulas; cross-check critical outputs.",
  "xlsx": "Lorn_ACME_Model_20261218.xlsx",
  "calc_json": "Lorn_ACME_Model_20261218.calc.json",
- "recalculated_at": "2026-12-18T22:08:45+0700"
+ "recalculated_at": "2026-12-18T22:18:49+0700"
 }

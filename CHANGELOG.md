@@ -2,6 +2,23 @@
 
 All notable changes to the Lorn Equity Research skill. Format follows Keep a Changelog; versions follow SemVer.
 
+## [1.0.1] - 2026-12-18
+
+Post-review fixes found in the final check before publishing.
+
+### Fixed
+
+- `scripts/recalc.py`: the `.calc.json` cache stored absolute paths (`xlsx`, `calc_json`). It now stores file names only, so no local build path leaks into committed output.
+- `scripts/validate_model.py`: a missing declared tie-out value (DCF, scenario values, target, comps) silently skipped validation; it is now a Critical finding. Fewer than three scenarios no longer raises `IndexError`.
+- `scripts/build_charts.py`: without a recalculated workbook the target EV/EBITDA could be plotted as 0.0x. It is now computed from the workbook EV and EBITDA, or the chart says the multiple is unavailable. Valuation-summary labels no longer overlap the title or each other.
+- `scripts/render_pdf.py`: if the browser run failed while an older PDF sat at the output path, render reported success with the stale file. Any existing PDF is removed before rendering.
+- `scripts/check_outputs.py`: `valuation: null` or `sources: null` raised instead of producing a finding.
+- `DECISIONS.md`: local build paths removed; the README was rewritten for GitHub.
+
+### Added
+
+- `tests/test_regressions.py`: five tests that pin each fix above.
+
 ## [1.0.0] — 2026-12-18
 
 First complete release.
