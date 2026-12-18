@@ -1,0 +1,198 @@
+# Lorn Equity Research
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+![Format: Agent Skill](https://img.shields.io/badge/Format-Agent%20Skill-6f42c1.svg)
+
+**Filings in. An auditable equity research bundle out.**
+
+Lorn Equity Research is an open-source Agent Skill (a folder of instructions and Python tools an AI coding agent can load) that turns raw company filings into equity research you can check line by line. Give it a US 10-K or 10-Q, or an Indonesian company's annual report or financial statements from the Indonesia Stock Exchange (IDX). It extracts the evidence first, writes one structured `analysis.json`, builds a live 12-tab Excel model, values the business with a scenario-based discounted cash flow (DCF) and a peer cross-check, then packages the result as a detailed report, a plain-language brief, a filing digest, seven charts and PDFs. It is built to run in Claude Code, Codex, OpenCode, Hermes and Antigravity. No paid connector or API key is required.
+
+**The rule that shapes everything:** never invent a number. Historical figures trace to a source page or table; missing evidence becomes an explicit gap, and a hard gate stops the run rather than filling the hole with a guess.
+
+## What one run produces
+
+Everything lands in `lorn-output/<TICKER>/<YYYY-MM-DD>/`:
+
+| File | What it is |
+|---|---|
+| `analysis.json` | Single source of truth: company, sources, three-year history, drivers, peers, valuation, gaps |
+| `Lorn_<TICKER>_Model_<YYYYMMDD>.xlsx` | 12-tab live workbook: Cover, Assumptions, Revenue, IS, BS, CF, WACC, DCF, Comps, Scenarios, Checks, Charts |
+| `Lorn_<TICKER>_Detailed_Report_<date>.md` / `.pdf` | Full research report: thesis, evidence, valuation, risks |
+| `Lorn_<TICKER>_Plain_Brief_<date>.md` / `.pdf` | One-to-three page plain-language brief for a general reader |
+| `Lorn_<TICKER>_Filing_Digest_<date>.md` / `.pdf` | What the filing says, what it hides, what to ask next |
+| `Lorn_<TICKER>_Update_<date>.md` / `.pdf` | Update mode only: a diff against the prior run |
+| `charts/*.png` + `index.json` | Seven-chart pack embedded in the reports |
+| `sources/` | Original sources, extracts and extraction output; never edited |
+
+All deliverables are written in English. The rating rule is fixed: **BUY** when probability-weighted upside is at least +15%, **SELL** at -10% or below, otherwise **HOLD**. The price target is the probability-weighted average of the Bear, Base and Bull per-share values. These are research conventions, not advice or position sizing.
+
+## See it first
+
+`examples/acme/` is a complete worked run for **Acme Instruments Inc.**, a made-up company with invented filings, prices, peers and forecasts. Read it as a tour of the format, never as research on a real company. Every number is synthetic.
+
+- [Detailed report (PDF)](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Detailed_Report_2026-12-18.pdf) or [Markdown](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Detailed_Report_2026-12-18.md)
+- [Plain-language brief (PDF)](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Plain_Brief_2026-12-18.pdf) or [Markdown](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Plain_Brief_2026-12-18.md)
+- [Filing digest (PDF)](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Filing_Digest_2026-12-18.pdf) or [Markdown](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Filing_Digest_2026-12-18.md)
+- [Live Excel model](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Model_20261218.xlsx) and [analysis.json](examples/acme/Lorn_ACME_20261218/analysis.json)
+- [Seven-chart pack](examples/acme/Lorn_ACME_20261218/charts) and the [update note (PDF)](examples/acme/update/Lorn_ACME_Update_2027-03-31.pdf) / [Markdown](examples/acme/update/Lorn_ACME_Update_2027-03-31.md)
+
+![Valuation football field from the synthetic ACME example](examples/acme/Lorn_ACME_20261218/charts/07_valuation_football_field.png)
+
+*One of seven charts from the synthetic run. The figures are invented.*
+
+In the example workbook the master check (`Checks!B5`) reads TRUE, and the model lands on BUY with a $54.01 probability-weighted target against a $28.00 share price. That is a test of the plumbing, not a stock idea.
+
+## Install in your agent
+
+Copy this whole folder into your agent's skills directory, keeping the folder name `lorn-equity-research` and `SKILL.md` at its root. Then ask for research in plain language: no plugin, slash command or MCP server is involved.
+
+| Agent | Copy into | Guide |
+|---|---|---|
+| Claude Code | `~/.claude/skills/lorn-equity-research/` or `<project>/.claude/skills/lorn-equity-research/` | [claude-code.md](references/install/claude-code.md) |
+| Codex | `~/.codex/skills/lorn-equity-research/` or the skills path your build reads | [codex.md](references/install/codex.md) |
+| OpenCode | `~/.config/opencode/skills/lorn-equity-research/` or `<project>/.opencode/skills/lorn-equity-research/` | [opencode.md](references/install/opencode.md) |
+| Hermes | `~/.hermes/skills/lorn-equity-research/` or the path your Hermes build reads | [hermes.md](references/install/hermes.md) |
+| Antigravity | `.agent/skills/lorn-equity-research/` inside your project | [antigravity.md](references/install/antigravity.md) |
+
+Paths can vary between CLI versions; each guide points at `SKILL.md` as the entry point. Useful requests once installed:
+
+- "Run Lorn Equity Research on BBCA using the annual report in this folder."
+- "Use Lorn Equity Research to update NVDA coverage with the latest 10-Q."
+- "Digest this IDX financial statement PDF for TLKM."
+
+### Requirements
+
+- **Python 3.10+** and `pip install -r requirements.txt`. That installs `openpyxl`, `PyMuPDF`, `pdfplumber`, `matplotlib`, `Markdown`, `Pillow`, `formulas`, `rapidocr_onnxruntime`, `pymupdf4llm` and `pytest`.
+- **Chrome, Edge or Chromium** for the PDF step; set `LORN_BROWSER` to point at one explicitly. Without a browser, the Markdown deliverables are still complete.
+- **LibreOffice (optional)** for recalculation. If it is missing, `formulas` recalculates the workbook in pure Python; if neither works, the run records an explicit skipped or error status instead of pretending success.
+- **The scripts make no network calls themselves.** Your agent gathers filings and market data with its own tools, or you supply the files.
+
+## Quick start from the command line
+
+Prefer the terminal or want to wire this into a pipeline? The scripts are plain Python. The example assumes a run dated 2026-12-18; the workbook filename follows `run.date` in `analysis.json`.
+
+```bash
+# 1. Extract a filing (US or IDX: text, tables, hybrid OCR, page coverage)
+python scripts/extract_pdf.py "sources/AR2024.pdf" --out "sources/extract/AR2024" --ocr hybrid --render auto
+
+# Optional for IDX: rebuild borderless statement rows from word geometry
+python scripts/idx_layout.py "sources/AR2024.pdf" --out "sources/extract/AR2024_idxlayout"
+
+# 2. Write analysis.json (schema: assets/schema/analysis.schema.json), then build and verify
+python scripts/build_model.py analysis.json --out lorn-output/BBCA/2026-12-18
+python scripts/recalc.py lorn-output/BBCA/2026-12-18/Lorn_BBCA_Model_20261218.xlsx
+python scripts/validate_model.py lorn-output/BBCA/2026-12-18/analysis.json lorn-output/BBCA/2026-12-18/Lorn_BBCA_Model_20261218.xlsx
+python scripts/build_charts.py lorn-output/BBCA/2026-12-18/analysis.json --out lorn-output/BBCA/2026-12-18/charts
+
+# 3. Render the Markdown reports to PDF and check the bundle
+python scripts/render_pdf.py --all lorn-output/BBCA/2026-12-18
+python scripts/check_outputs.py lorn-output/BBCA/2026-12-18
+
+# Update mode: diff a new run against the prior one
+python scripts/update_run.py prior/analysis.json new/analysis.json --out Lorn_BBCA_Update_2026-12-18.md
+```
+
+## How a run works
+
+```mermaid
+flowchart TD
+    A["Filings, IR decks, market data"] --> B["1. Intake: ticker, market, currency, units"]
+    B --> C["2. Extract: text, tables, OCR, coverage gate"]
+    C --> D["3. Read the business: evidence-linked thesis"]
+    D --> E["4. Build: analysis.json to live Excel formulas"]
+    E --> F["5. Value: scenario DCF, comps, rating"]
+    F --> G["6. Write and package: reports, charts, PDFs"]
+    G --> H{"check_outputs.py passes?"}
+    H -->|yes| I["Bundle ready in lorn-output/TICKER/DATE/"]
+    H -->|no| G
+```
+
+1. **Intake and market detection.** Locks ticker, exchange (US or IDX), reporting currency, units, fiscal year end and sources. Source ladder: user files, then official filings and company IR, then public market data, then optional connectors. A lower rung never overrides a higher one.
+2. **Extract the filing.** PyMuPDF plus pdfplumber for text and tables; hybrid RapidOCR for pages without a usable text layer and for image-heavy pages; optional page renders. Every page gets a coverage status, and any unaccounted page makes the script exit with code 3. For IDX statements without ruling lines, `idx_layout.py` rebuilds label, note and value rows from word positions and checks word completeness.
+3. **Read the business.** An evidence-linked view of the business model, moat, earnings quality, reporting quality, management and capital allocation, material ESG issues, risks, and a bull, base and bear thesis.
+4. **Build the model.** `analysis.json` comes first. The workbook has three historical years and five forecast years with forecast cells as formulas, a 20-row Checks tab, a WACC build, a DCF with three 5x5 sensitivity grids, a comps tab and three scenario blocks. It is recalculated and validated against `analysis.json` to within one cent.
+5. **Value.** Probability-weighted scenario DCF with a blended terminal value (Gordon growth and exit multiple), sensitivity grids and a peer cross-check, plus sector-specific methods where the sector pack requires them. The rating follows the fixed thresholds above.
+6. **Write and package.** Detailed report, plain-language brief, filing digest (and an update note in update mode), seven charts and PDFs. `check_outputs.py` then verifies required files, valid PDFs, required sections, no placeholders or banned promotional phrases, and traceability of target, rating, price and DCF value.
+
+A run continues without asking for approval unless a hard gate fails: missing critical input, unaccounted pages, a failed model check or a bundle that does not validate.
+
+| Mode | Use it when |
+|---|---|
+| `full` (default) | New coverage or a complete refresh; runs all phases and gates |
+| `update` | A new filing, price or estimate set for an existing ticker |
+| `brief-only` | The model and `analysis.json` already exist; produce the plain brief |
+| `digest-only` | Only a filing needs reading |
+| `model-only` | Only the Excel workbook and validation are wanted |
+| `step-by-step` | You want to review each phase before the next one |
+
+## Repository map
+
+```text
+Lorn Equity Research/
+|-- SKILL.md                  entry point: phases, gates, modes, non-negotiables
+|-- README.md
+|-- NOTICE.md                 attribution and third-party licences
+|-- CHANGELOG.md
+|-- DECISIONS.md
+|-- LICENSE                   MIT
+|-- requirements.txt
+|-- assets/
+|   |-- schema/analysis.schema.json
+|   `-- templates/            report, brief, digest, update, example JSON
+|-- references/
+|   |-- data-sourcing.md, data-sourcing-idx.md, glossary-id.md
+|   |-- analysis-lenses.md, financial-model-spec.md, valuation-methods.md
+|   |-- report-standard.md, brief-standard.md, filing-digest-standard.md, update-standard.md
+|   |-- peer-screen.md, risk-and-compliance.md
+|   |-- sector-packs/         banks.md, insurers.md, reits.md
+|   `-- install/              claude-code.md, codex.md, opencode.md, hermes.md, antigravity.md
+|-- scripts/
+|   |-- extract_pdf.py        text, tables, OCR and coverage manifest
+|   |-- idx_layout.py         word-geometry row rebuilder for IDX statements
+|   |-- build_model.py        analysis.json to 12-tab Excel model
+|   |-- recalc.py             LibreOffice or formulas; explicit status if neither runs
+|   |-- validate_model.py     structure, formulas, checks and tie-outs
+|   |-- build_charts.py       seven-chart PNG pack
+|   |-- render_pdf.py         Markdown to styled PDF via headless Chrome, Edge or Chromium
+|   |-- update_run.py         diff two analysis.json runs into an update note
+|   |-- check_outputs.py      bundle completeness and traceability check
+|   `-- lint_skill.py         portability and structure lint for the skill itself
+|-- tests/                    pytest suite and synthetic fixtures
+`-- examples/acme/            synthetic complete run and synthetic update run
+```
+
+## Tests and self-checks
+
+```bash
+python -m pytest tests -q
+python scripts/lint_skill.py
+python scripts/check_outputs.py examples/acme/Lorn_ACME_20261218
+python scripts/validate_model.py examples/acme/Lorn_ACME_20261218/analysis.json examples/acme/Lorn_ACME_20261218/Lorn_ACME_Model_20261218.xlsx
+```
+
+The suite covers extraction, IDX layout rebuilding, model build, recalculation and validation, update diffs, output checks, linting and PDF rendering helpers. `lint_skill.py` also checks portability rules: portable frontmatter, no Claude-only keys, no slash-command style invocation and no Office JS dependency.
+
+## FAQ
+
+**Do I need an API key or a paid account?** No. Nothing in the package requires a paid MCP connector or API key. Your agent brings its own tools for fetching filings and market data; optional connectors are used only if you already have them.
+
+**Where does my data go?** Outputs stay in `lorn-output/<TICKER>/<YYYY-MM-DD>/` on your machine, and `sources/` keeps originals and extracts read-only. The Python scripts make no network calls.
+
+**Do the example numbers mean anything?** No. ACME is a synthetic company and every figure in `examples/acme/` is invented for testing.
+
+**Does it place trades or give investment advice?** No. It produces documents and a workbook. It is research and educational analysis, not investment advice, and it does not size positions.
+
+**Can it read scanned or Indonesian filings?** Yes. The default extraction cascade runs OCR on pages without a usable text layer and on image-heavy pages, flags missing pages through coverage accounting, and reports OCR quality limits honestly: low-resolution scans are flagged for manual review rather than silently fixed. For IDX statements without ruling lines, `idx_layout.py` rebuilds statement rows and lists pages that need OCR instead of pretending they were captured.
+
+**Does it fully model banks, insurers and REITs in the workbook?** No. The generic 12-tab workbook is built for non-financial corporates. Sector packs supply the right metrics and valuation frameworks in the analysis and report (for example P/TBV and ROTE for banks), and say where the generic model does not fit.
+
+**What happens when data is missing?** It becomes a `gaps` entry, not a guess. A hard gate stops the run if a critical input is missing.
+
+## Licence, credits and disclaimer
+
+MIT for this skill's own code and text; see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) records the three source skills whose ideas informed this package (`cc-equity-research` by prof-little-bear, `claude-equity-research` by carolinacherry, `financial-services` by Anthropic) and their declared licences; no source code, prompts or text from them is reproduced verbatim.
+
+Third-party Python packages are not bundled; install them from `requirements.txt`. `NOTICE.md` lists their licences and flags that PyMuPDF is AGPL-3.0 or commercial, which matters if you redistribute software that includes it.
+
+Research and educational analysis only. Not investment advice. Nothing produced by this skill is investment, legal, tax or accounting advice.

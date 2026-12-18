@@ -1,0 +1,6 @@
+# Normalise line endings so the skill behaves the same on every OS
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.xlsx binary

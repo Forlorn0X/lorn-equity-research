@@ -1,0 +1,45 @@
+{
+  "ticker": "ACME",
+  "runDate": "2026-12-18",
+  "currency": "USD",
+  "units": "millions",
+  "charts": [
+    {
+      "file": "01_revenue_trend.png",
+      "title": "Revenue trend",
+      "description": "Actual and Base-case forecast revenue by year."
+    },
+    {
+      "file": "02_margin_trend.png",
+      "title": "Margin trend",
+      "description": "Gross, EBIT and net income margins, actual and forecast."
+    },
+    {
+      "file": "03_unlevered_fcf.png",
+      "title": "Unlevered free cash flow",
+      "description": "Base-case unlevered FCF over the forecast horizon."
+    },
+    {
+      "file": "04_scenario_valuation.png",
+      "title": "Scenario valuation",
+      "description": "Bear / Base / Bull per-share values, probability-weighted target and current price."
+    },
+    {
+      "file": "05_comps_ev_ebitda.png",
+      "title": "Peer EV/EBITDA",
+      "description": "Target multiple versus peer-set multiples and median."
+    },
+    {
+      "file": "06_dcf_sensitivity.png",
+      "title": "DCF sensitivity (WACC x g)",
+      "description": "Implied value per share across WACC and terminal growth, blended terminal value held at base exit multiple."
+    },
+    {
+      "file": "07_valuation_football_field.png",
+      "title": "Valuation summary",
+      "description": "Scenario range, Base case, peer cross-check and probability-weighted target against current price."
+    }
+  ],
+  "sourceNote": "Source: Lorn model (ACME), run 2026-12-18. USD millions. Synthetic or historical figures per analysis.json sources.",
+  "usesCalculatedWorkbook": true
+}

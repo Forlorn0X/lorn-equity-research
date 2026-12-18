@@ -1,0 +1,38 @@
+{
+  "_comment": "Example of the assumptions block of analysis.json. Copy into a run and replace each value with a sourced or explicitly judgemental input. Arrays are oldest-to-newest over the five forecast years (FY1..FY5). Rates and ratios are decimals (0.08 = 8%). Days are numbers of days. Units are company.units of company.currency; per-share and share counts are in currency units and millions.",
+  "drivers": {
+    "revenueGrowth": [0.06, 0.055, 0.05, 0.05, 0.04],
+    "grossMargin": [0.35, 0.355, 0.36, 0.36, 0.36],
+    "sgaPctRev": [0.12, 0.12, 0.118, 0.118, 0.118],
+    "rndPctRev": [0.0, 0.0, 0.0, 0.0, 0.0],
+    "otherOpexPctRev": [0.01, 0.01, 0.01, 0.01, 0.01],
+    "daPctRev": [0.05, 0.05, 0.048, 0.048, 0.048],
+    "capexPctRev": [0.06, 0.058, 0.055, 0.055, 0.05],
+    "taxRate": [0.22, 0.22, 0.22, 0.22, 0.22],
+    "dso": [48.0, 47.0, 47.0, 46.0, 46.0],
+    "dio": [60.0, 59.0, 58.0, 58.0, 57.0],
+    "dpo": [45.0, 45.0, 45.0, 45.0, 45.0],
+    "interestRateDebt": [0.065, 0.065, 0.062, 0.062, 0.06],
+    "interestYieldCash": [0.03, 0.03, 0.03, 0.03, 0.03],
+    "payoutRatio": [0.35, 0.35, 0.35, 0.35, 0.35],
+    "sharesOutstanding": [100.0, 100.0, 100.0, 100.0, 100.0]
+  },
+  "terminal": {
+    "growthRate": 0.025,
+    "exitMultiple": 8.5,
+    "gordonWeight": 0.5,
+    "exitWeight": 0.5
+  },
+  "waccInputs": {
+    "riskFree": 0.043,
+    "erp": 0.055,
+    "beta": 1.05,
+    "costOfDebtPreTax": 0.065,
+    "sharePrice": 12.5,
+    "dilutedShares": 100.0
+  },
+  "thresholds": {
+    "buyUpside": 0.15,
+    "sellUpside": -0.1
+  }
+}

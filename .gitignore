@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated run output (never part of the skill itself)
+/lorn-output/
+/out*/
+/sources/
+/tmp/
+
+# Render and recalc scratch
+*.tmp
+*.calc.json.tmp
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets and environment
+.env
+.env.*
+*.local

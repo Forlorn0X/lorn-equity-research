@@ -1,0 +1,31 @@
+{
+  "_comment": "Example company identification block for an IDX issuer (structure only; bank name and figures are illustrative placeholders, not sourced data). Keep ticker as the four-letter IDX code; record the vendor form in tickerSource; rawUnitLabel must quote the filing's own unit phrase.",
+  "name": "PT Contoh Sejahtera Tbk (illustrative placeholder)",
+  "ticker": "CONTOH",
+  "tickerSource": "CONTOH.JK",
+  "exchange": "IDX",
+  "currency": "IDR",
+  "units": "millions",
+  "rawUnitLabel": "dalam jutaan Rupiah",
+  "fiscalYearEnd": "12-31",
+  "industry": "Banking (illustrative)",
+  "sectorPack": "banks",
+  "listingDate": "2010-06-15",
+  "auditor": "Firm name as disclosed (placeholder)",
+  "idFields": {
+    "idxCode": "CONTOH",
+    "lei": null,
+    "cik": null
+  },
+  "notes": [
+    "IDX tickers are four letters; file names drop the .JK vendor suffix: Lorn_CONTOH_Model_20261218.xlsx.",
+    "Units check: 'dalam jutaan Rupiah' = millions of IDR; 'dalam ribuan Rupiah' = thousands. Confirm on the face of the audited statement before typing any number.",
+    "Banking issuers use sectorPack 'banks' (P/TBV and ROTE framework; see references/sector-packs/banks.md) rather than the unlevered FCF DCF as primary valuation.",
+    "State whether the statements are consolidated (konsolidasian) and whether net income/equity are attributable to owners of the parent."
+  ],
+  "pitfalls": {
+    "wrongUnits": ["dalam ribuan Rupiah", "dalam jutaan Rupiah", "dalam miliaran Rupiah"],
+    "tickerVendorForms": ["CONTOH.JK", "CONTOH:IJ", "JK:CONTOH"],
+    "glossary": "references/glossary-id.md"
+  }
+}

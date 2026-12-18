@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "asOf": "2026-12-18",
+  "currency": "USD",
+  "sharePrice": 28.0,
+  "dilutedShares": 50.0,
+  "riskFree": 0.042,
+  "erp": 0.05,
+  "beta": 1.1,
+  "costOfDebtPreTax": 0.06,
+  "peers": [
+    {
+      "ticker": "PEER1",
+      "price": 45.0,
+      "shares": 20.0,
+      "netDebt": 100.0,
+      "revenue": 500.0,
+      "ebitda": 100.0,
+      "eps": 2.5,
+      "bvps": 20.0,
+      "dps": 0.8
+    },
+    {
+      "ticker": "PEER2",
+      "price": 30.0,
+      "shares": 40.0,
+      "netDebt": 150.0,
+      "revenue": 650.0,
+      "ebitda": 135.0,
+      "eps": 1.6,
+      "bvps": 14.0,
+      "dps": 0.5
+    },
+    {
+      "ticker": "PEER3",
+      "price": 80.0,
+      "shares": 15.0,
+      "netDebt": 250.0,
+      "revenue": 720.0,
+      "ebitda": 145.0,
+      "eps": 4.0,
+      "bvps": 32.0,
+      "dps": 1.2
+    },
+    {
+      "ticker": "PEER4",
+      "price": 22.0,
+      "shares": 60.0,
+      "netDebt": 80.0,
+      "revenue": 610.0,
+      "ebitda": 133.0,
+      "eps": 1.4,
+      "bvps": 12.0,
+      "dps": 0.4
+    },
+    {
+      "ticker": "PEER5",
+      "price": 55.0,
+      "shares": 25.0,
+      "netDebt": 120.0,
+      "revenue": 700.0,
+      "ebitda": 146.0,
+      "eps": 2.9,
+      "bvps": 24.0,
+      "dps": 0.9
+    }
+  ],
+  "note": "Synthetic market data for the worked example only."
+}

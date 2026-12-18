@@ -1,0 +1,759 @@
+{
+  "schemaVersion": "1.0",
+  "company": {
+    "name": "Acme Instruments Inc. (synthetic example)",
+    "ticker": "ACME",
+    "tickerSource": "ACME",
+    "exchange": "US",
+    "cik": null,
+    "lei": null,
+    "currency": "USD",
+    "units": "millions",
+    "rawUnitLabel": "in millions, except per-share data",
+    "fiscalYearEnd": "12-31",
+    "industry": "Electronic equipment & instruments (synthetic)",
+    "sectorPack": null
+  },
+  "run": {
+    "date": "2027-03-31",
+    "mode": "update",
+    "language": "en",
+    "audience": "generalist investor",
+    "recalculated": false,
+    "note": "Synthetic update example: prior run 2026-12-18, refreshed price, beta and growth drivers.",
+    "priorRun": "2026-12-18"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "annual_report",
+      "title": "Acme Instruments Inc. 2024 Annual Report on Form 10-K (synthetic example)",
+      "originalLanguage": "en",
+      "fiscalYear": 2024,
+      "date": "2025-02-14",
+      "pagesUsed": "52-96",
+      "locator": "examples/acme/sources/acme-2024-10k-SYNTHETIC.pdf",
+      "retrievedAt": "2026-12-18"
+    },
+    {
+      "id": "S2",
+      "kind": "market_data",
+      "title": "Acme Instruments market data, peer prices and estimates (synthetic example)",
+      "originalLanguage": "en",
+      "fiscalYear": 2026,
+      "date": "2026-12-18",
+      "pagesUsed": "1-5",
+      "locator": "examples/acme/sources/acme-market-data-SYNTHETIC.json",
+      "retrievedAt": "2026-12-18"
+    },
+    {
+      "id": "S3",
+      "kind": "esg_report",
+      "title": "Acme Instruments 2024 Sustainability Report (synthetic example)",
+      "originalLanguage": "en",
+      "fiscalYear": 2024,
+      "date": "2025-05-02",
+      "pagesUsed": "8-24",
+      "locator": "examples/acme/sources/acme-2024-esg-SYNTHETIC.pdf",
+      "retrievedAt": "2026-12-18"
+    }
+  ],
+  "history": {
+    "periods": [
+      "FY2022A",
+      "FY2023A",
+      "FY2024A"
+    ],
+    "forecastYears": [
+      "FY2025E",
+      "FY2026E",
+      "FY2027E",
+      "FY2028E",
+      "FY2029E"
+    ],
+    "currency": "USD",
+    "units": "millions",
+    "citations": {
+      "history.incomeStatement.revenue": {
+        "source": "S1",
+        "page": "70"
+      },
+      "history.incomeStatement.costOfRevenue": {
+        "source": "S1",
+        "page": "70"
+      },
+      "history.incomeStatement.sga": {
+        "source": "S1",
+        "page": "71"
+      },
+      "history.incomeStatement.rnd": {
+        "source": "S1",
+        "page": "71"
+      },
+      "history.incomeStatement.otherOpex": {
+        "source": "S1",
+        "page": "71"
+      },
+      "history.incomeStatement.interestExpense": {
+        "source": "S1",
+        "page": "72"
+      },
+      "history.incomeStatement.interestIncome": {
+        "source": "S1",
+        "page": "72"
+      },
+      "history.incomeStatement.otherIncome": {
+        "source": "S1",
+        "page": "72"
+      },
+      "history.incomeStatement.tax": {
+        "source": "S1",
+        "page": "73"
+      },
+      "history.incomeStatement.shares": {
+        "source": "S1",
+        "page": "73"
+      },
+      "history.balanceSheet.cash": {
+        "source": "S1",
+        "page": "74"
+      },
+      "history.balanceSheet.accountsReceivable": {
+        "source": "S1",
+        "page": "74"
+      },
+      "history.balanceSheet.inventory": {
+        "source": "S1",
+        "page": "74"
+      },
+      "history.balanceSheet.otherCurrentAssets": {
+        "source": "S1",
+        "page": "74"
+      },
+      "history.balanceSheet.ppeNet": {
+        "source": "S1",
+        "page": "75"
+      },
+      "history.balanceSheet.goodwillIntangibles": {
+        "source": "S1",
+        "page": "75"
+      },
+      "history.balanceSheet.otherNonCurrentAssets": {
+        "source": "S1",
+        "page": "75"
+      },
+      "history.balanceSheet.accountsPayable": {
+        "source": "S1",
+        "page": "76"
+      },
+      "history.balanceSheet.otherCurrentLiabilities": {
+        "source": "S1",
+        "page": "76"
+      },
+      "history.balanceSheet.longTermDebt": {
+        "source": "S1",
+        "page": "76"
+      },
+      "history.balanceSheet.otherNonCurrentLiabilities": {
+        "source": "S1",
+        "page": "76"
+      },
+      "history.balanceSheet.commonStockApic": {
+        "source": "S1",
+        "page": "77"
+      },
+      "history.balanceSheet.retainedEarnings": {
+        "source": "S1",
+        "page": "77"
+      },
+      "history.balanceSheet.otherEquity": {
+        "source": "S1",
+        "page": "77"
+      },
+      "history.cashFlow.dna": {
+        "source": "S1",
+        "page": "79"
+      },
+      "history.cashFlow.capex": {
+        "source": "S1",
+        "page": "79"
+      },
+      "history.cashFlow.dividends": {
+        "source": "S1",
+        "page": "80"
+      },
+      "history.cashFlow.netDebtIssuance": {
+        "source": "S1",
+        "page": "80"
+      },
+      "history.balanceSheet.opening.accountsReceivable": {
+        "source": "S1",
+        "page": "74"
+      },
+      "history.segments.Instruments": {
+        "source": "S1",
+        "page": "84"
+      },
+      "history.segments.Consumables": {
+        "source": "S1",
+        "page": "84"
+      }
+    },
+    "incomeStatement": {
+      "revenue": [
+        1000.0,
+        1100.0,
+        1210.0
+      ],
+      "costOfRevenue": [
+        600.0,
+        650.0,
+        715.0
+      ],
+      "sga": [
+        180.0,
+        190.0,
+        205.0
+      ],
+      "rnd": [
+        80.0,
+        88.0,
+        95.0
+      ],
+      "otherOpex": [
+        20.0,
+        22.0,
+        24.0
+      ],
+      "interestExpense": [
+        12.0,
+        13.0,
+        13.8
+      ],
+      "interestIncome": [
+        2.0,
+        3.0,
+        3.5
+      ],
+      "otherIncome": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tax": [
+        24.2,
+        30.8,
+        35.354
+      ],
+      "shares": [
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    "balanceSheet": {
+      "opening": {
+        "accountsReceivable": 125.0,
+        "inventory": 75.0,
+        "accountsPayable": 65.0
+      },
+      "cash": [
+        74.26,
+        120.7,
+        173.442
+      ],
+      "accountsReceivable": [
+        120.0,
+        135.0,
+        150.0
+      ],
+      "inventory": [
+        90.0,
+        100.0,
+        108.0
+      ],
+      "otherCurrentAssets": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "ppeNet": [
+        300.0,
+        320.0,
+        345.0
+      ],
+      "goodwillIntangibles": [
+        150.0,
+        150.0,
+        150.0
+      ],
+      "otherNonCurrentAssets": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "accountsPayable": [
+        70.0,
+        80.0,
+        85.0
+      ],
+      "otherCurrentLiabilities": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "longTermDebt": [
+        200.0,
+        205.0,
+        213.0
+      ],
+      "otherNonCurrentLiabilities": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "commonStockApic": [
+        250.0,
+        250.0,
+        250.0
+      ],
+      "retainedEarnings": [
+        204.26,
+        280.7,
+        368.442
+      ],
+      "otherEquity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "cashFlow": {
+      "dna": [
+        50.0,
+        55.0,
+        60.0
+      ],
+      "capex": [
+        -60.0,
+        -75.0,
+        -85.0
+      ],
+      "otherInvesting": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dividends": [
+        -25.74,
+        -32.76,
+        -37.604
+      ],
+      "netDebtIssuance": [
+        10.0,
+        5.0,
+        8.0
+      ],
+      "otherFinancing": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beginningCash": [
+        19.2,
+        74.26,
+        120.7
+      ]
+    },
+    "segments": {
+      "names": [
+        "Instruments",
+        "Consumables"
+      ],
+      "values": {
+        "Instruments": [
+          700.0,
+          760.0,
+          830.0
+        ],
+        "Consumables": [
+          300.0,
+          340.0,
+          380.0
+        ]
+      }
+    }
+  },
+  "analysis": {
+    "businessModel": {
+      "summary": "Sells precision instruments (about two-thirds of revenue) and recurring consumables (about one-third). Installed-base consumables carry a higher margin and grow with the installed base.",
+      "moat": "Switching costs from calibration workflows and a consumables pull-through attach rate; scale in field service.",
+      "evidence": [
+        "S1 p.12",
+        "S1 p.84"
+      ]
+    },
+    "earningsQuality": {
+      "score": 7,
+      "scale": "1-10 (10 = highest quality)",
+      "signals": [
+        {
+          "signal": "Cash conversion",
+          "reading": "Cumulative FY2022-FY2024 CFO of $447.3m versus net income of $320.3m (1.40x).",
+          "evidence": "S1 p.70, p.79"
+        },
+        {
+          "signal": "Revenue growth vs receivables",
+          "reading": "Revenue grew 10.0% in FY2024 while receivables grew 11.1%; DSO held near 45 days.",
+          "evidence": "S1 p.70, p.74"
+        },
+        {
+          "signal": "Inventory build",
+          "reading": "Inventory grew 8.0% in FY2024, below revenue growth; DIO eased to 55 days.",
+          "evidence": "S1 p.74"
+        },
+        {
+          "signal": "Non-recurring items",
+          "reading": "No material restructuring or one-off gains were identified in the three years reviewed.",
+          "evidence": "S1 p.71-73"
+        }
+      ]
+    },
+    "reportingQuality": {
+      "flags": [],
+      "note": "No material reporting flags identified in the reviewed statements; this is a synthetic example."
+    },
+    "management": {
+      "capitalAllocation": "Dividends were $37.6m, 30% of FY2024 net income and in line with the 30% payout assumed in forecasts; capex was 7.0% of revenue; net debt of $39.6m is 0.17x FY2024 EBITDA.",
+      "evidence": "S1 p.77-80"
+    },
+    "esg": {
+      "materialIssues": [
+        "Energy use in instrument manufacturing",
+        "Product take-back and e-waste",
+        "Supply-chain labour standards"
+      ],
+      "reading": "Scope 1 and 2 emissions disclosed for FY2024; no third-party assurance of the sustainability report was identified (synthetic example).",
+      "evidence": "S3 p.8-24"
+    },
+    "risks": [
+      {
+        "name": "Cyclical capex in industrial end-markets",
+        "severity": "high",
+        "note": "About 45% of instrument revenue is tied to industrial capital budgets (synthetic assumption).",
+        "evidence": "S1 p.14"
+      },
+      {
+        "name": "Consumables gross-margin pressure",
+        "severity": "medium",
+        "note": "A 100 bp decline in group gross margin lowers base-case value per share by roughly 2-3%; see DCF sensitivity grid 1 for WACC and growth interactions.",
+        "evidence": "S1 p.71"
+      },
+      {
+        "name": "Customer concentration",
+        "severity": "medium",
+        "note": "Top ten customers were 28% of revenue in FY2024.",
+        "evidence": "S1 p.15"
+      }
+    ],
+    "thesis": {
+      "bull": "Instrument growth sustains high single digits, consumables mix lifts gross margin toward 43%, and the stock re-rates toward 11x EV/EBITDA.",
+      "bear": "Industrial capex slows, gross margin slips, and the multiple compresses to about 8.5x EV/EBITDA on lower growth.",
+      "base": "Mid-single-digit to high-single-digit revenue growth with gradual margin expansion and steady cash conversion."
+    }
+  },
+  "assumptions": {
+    "drivers": {
+      "revenueGrowth": [
+        0.075,
+        0.07,
+        0.065,
+        0.055,
+        0.045
+      ],
+      "grossMargin": [
+        0.418,
+        0.423,
+        0.428,
+        0.431,
+        0.431
+      ],
+      "sgaPctRev": [
+        0.17,
+        0.168,
+        0.165,
+        0.163,
+        0.16
+      ],
+      "rndPctRev": [
+        0.078,
+        0.077,
+        0.076,
+        0.075,
+        0.075
+      ],
+      "otherOpexPctRev": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "daPctRev": [
+        0.05,
+        0.05,
+        0.049,
+        0.048,
+        0.048
+      ],
+      "capexPctRev": [
+        0.07,
+        0.068,
+        0.065,
+        0.062,
+        0.06
+      ],
+      "taxRate": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "dso": [
+        45.0,
+        45.0,
+        44.0,
+        44.0,
+        43.0
+      ],
+      "dio": [
+        55.0,
+        55.0,
+        54.0,
+        54.0,
+        53.0
+      ],
+      "dpo": [
+        43.0,
+        43.0,
+        43.0,
+        43.0,
+        43.0
+      ],
+      "interestRateDebt": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "interestYieldCash": [
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "payoutRatio": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "sharesOutstanding": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    "terminal": {
+      "growthRate": 0.025,
+      "exitMultiple": 10.0,
+      "gordonWeight": 0.5,
+      "exitWeight": 0.5
+    },
+    "waccInputs": {
+      "riskFree": 0.042,
+      "erp": 0.05,
+      "beta": 1.15,
+      "costOfDebtPreTax": 0.06,
+      "sharePrice": 31.5,
+      "dilutedShares": 50.0
+    },
+    "thresholds": {
+      "buyUpside": 0.15,
+      "sellUpside": -0.1
+    }
+  },
+  "peers": [
+    {
+      "ticker": "PEER1",
+      "exchange": "US",
+      "name": "Peer One Corp.",
+      "price": 45.0,
+      "shares": 20.0,
+      "netDebt": 100.0,
+      "revenue": 500.0,
+      "ebitda": 100.0,
+      "eps": 2.5,
+      "bvps": 20.0,
+      "dps": 0.8,
+      "source": "S2"
+    },
+    {
+      "ticker": "PEER2",
+      "exchange": "US",
+      "name": "Peer Two Inc.",
+      "price": 30.0,
+      "shares": 40.0,
+      "netDebt": 150.0,
+      "revenue": 650.0,
+      "ebitda": 135.0,
+      "eps": 1.6,
+      "bvps": 14.0,
+      "dps": 0.5,
+      "source": "S2"
+    },
+    {
+      "ticker": "PEER3",
+      "exchange": "US",
+      "name": "Peer Three Ltd.",
+      "price": 80.0,
+      "shares": 15.0,
+      "netDebt": 250.0,
+      "revenue": 720.0,
+      "ebitda": 145.0,
+      "eps": 4.0,
+      "bvps": 32.0,
+      "dps": 1.2,
+      "source": "S2"
+    },
+    {
+      "ticker": "PEER4",
+      "exchange": "US",
+      "name": "Peer Four Co.",
+      "price": 22.0,
+      "shares": 60.0,
+      "netDebt": 80.0,
+      "revenue": 610.0,
+      "ebitda": 133.0,
+      "eps": 1.4,
+      "bvps": 12.0,
+      "dps": 0.4,
+      "source": "S2"
+    },
+    {
+      "ticker": "PEER5",
+      "exchange": "US",
+      "name": "Peer Five Group",
+      "price": 55.0,
+      "shares": 25.0,
+      "netDebt": 120.0,
+      "revenue": 700.0,
+      "ebitda": 146.0,
+      "eps": 2.9,
+      "bvps": 24.0,
+      "dps": 0.9,
+      "source": "S2"
+    }
+  ],
+  "valuation": {
+    "method": "Probability-weighted scenario DCF (blended Gordon growth and exit multiple), cross-checked against peer multiples",
+    "currency": "USD",
+    "currentPrice": 31.5,
+    "perShare": {
+      "dcf": 51.5672,
+      "comps": 46.7907
+    },
+    "scenarios": [
+      {
+        "name": "Bear",
+        "probability": 0.25,
+        "value": 35.8899
+      },
+      {
+        "name": "Base",
+        "probability": 0.5,
+        "value": 51.5672
+      },
+      {
+        "name": "Bull",
+        "probability": 0.25,
+        "value": 69.6674
+      }
+    ],
+    "priceTarget": 52.1729,
+    "rating": "BUY",
+    "upside": 0.6563,
+    "wacc": 0.098209,
+    "waccDetail": {
+      "costOfEquity": 0.0995,
+      "afterTaxCostOfDebt": 0.0468,
+      "marketCap": 1575.0,
+      "netDebt": 39.558,
+      "enterpriseValue": 1614.558,
+      "equityWeight": 0.975499,
+      "debtWeight": 0.024501
+    },
+    "compsDetail": {
+      "medians": {
+        "pe": 18.75,
+        "ev_rev": 2.0769,
+        "ev_ebitda": 10.0,
+        "pb": 2.25
+      },
+      "methods": {
+        "ev_ebitda": 51.2388,
+        "pe": 54.8542,
+        "ev_rev": 53.24,
+        "pb": 27.8299
+      },
+      "targetBvps": 12.3688
+    },
+    "scenarioDeltas": {
+      "Bear": {
+        "revenueGrowth": -0.02,
+        "grossMargin": -0.015,
+        "sgaPctRev": 0.015,
+        "terminalGrowth": -0.005,
+        "exitMultiple": -1.5,
+        "probability": 0.25
+      },
+      "Base": {
+        "revenueGrowth": 0.0,
+        "grossMargin": 0.0,
+        "sgaPctRev": 0.0,
+        "terminalGrowth": 0.0,
+        "exitMultiple": 0.0,
+        "probability": 0.5
+      },
+      "Bull": {
+        "revenueGrowth": 0.02,
+        "grossMargin": 0.015,
+        "sgaPctRev": -0.01,
+        "terminalGrowth": 0.005,
+        "exitMultiple": 1.5,
+        "probability": 0.25
+      }
+    },
+    "notes": "Synthetic example. Target is the probability-weighted average of Bear, Base and Bull per-share DCF values. Rating: BUY if upside >= 15%, SELL if upside <= -10%, otherwise HOLD. Research convention, not investment advice."
+  },
+  "priorRun": null,
+  "gaps": [
+    {
+      "area": "Data provenance",
+      "detail": "All figures in this worked example are synthetic and exist only to exercise the skill; they do not describe a real company.",
+      "impact": "None for testing; do not cite in real research."
+    },
+    {
+      "area": "Debt terms",
+      "detail": "FY2025 annual report excerpt did not include the debt maturity schedule.",
+      "impact": "Interest-rate sensitivity remains approximated at a single 6.0% rate."
+    }
+  ],
+  "checks": {}
+}
