@@ -173,7 +173,8 @@ def check(run_dir: Path, analysis_path: Path | None = None) -> dict:
                 continue
             if target is not None and f"{target:,.2f}" not in text:
                 add("Critical", "traceability", f"{kind}: price target {target:,.2f} does not appear", run_dir)
-            if rating and rating.lower() not in text.lower():
+            if rating and re.search(rf"(?<![A-Za-z]){re.escape(rating)}(?![A-Za-z])", text, flags=re.I) is None:
+                # whole word only: "buyback" must not satisfy a BUY rating traceability check
                 add("Critical", "traceability", f"{kind}: rating {rating!r} does not appear", run_dir)
             if price is not None and f"{price:,.2f}" not in text:
                 add("Warning", "traceability", f"{kind}: current price {price:,.2f} does not appear verbatim", run_dir)

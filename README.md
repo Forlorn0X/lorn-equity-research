@@ -67,7 +67,26 @@ Paths can vary between CLI versions; each guide points at `SKILL.md` as the entr
 - **Python 3.10+** and `pip install -r requirements.txt`. That installs `openpyxl`, `PyMuPDF`, `pdfplumber`, `matplotlib`, `Markdown`, `Pillow`, `formulas`, `rapidocr_onnxruntime`, `pymupdf4llm` and `pytest`.
 - **Chrome, Edge or Chromium** for the PDF step; set `LORN_BROWSER` to point at one explicitly. Without a browser, the Markdown deliverables are still complete.
 - **LibreOffice (optional)** for recalculation. If it is missing, `formulas` recalculates the workbook in pure Python; if neither works, the run records an explicit skipped or error status instead of pretending success.
-- **The scripts make no network calls themselves.** Your agent gathers filings and market data with its own tools, or you supply the files.
+- **The classic scripts make no network calls themselves** (the opt-in batch script `fetch_sources.py` is the one exception: it downloads the sources listed in `sources.yaml`, politely). Otherwise your agent gathers filings and market data with its own tools, or you supply the files.
+
+## Batch fast path (opt-in)
+
+When you want the whole run driven by a few self-checking commands instead of calling each script by hand, ask for the batch path. Five idempotent scripts share one contract (`docs/pipeline-contract.md`), print one `@@lorn-step {...}` marker line each, and exit 0 ok / 2 bad input / 3 gate failed / 4 partial. They never edit `analysis.json`. Full flags and behaviour: [references/batch-pipeline.md](references/batch-pipeline.md).
+
+```bash
+RUN=lorn-output/NVDA/2026-12-19
+python scripts/bootstrap.py --run "$RUN"            # report capabilities; --install to pip install
+python scripts/fetch_sources.py --run "$RUN"        # sources.yaml -> downloads, text, verified page splits, index.json
+# ... read the sources, write analysis.json and the Markdown reports ...
+python scripts/extract_facts.py --run "$RUN"        # XBRL + page text -> facts.csv, quotes.json (10-figure spot-check gate)
+python scripts/explore.py --run "$RUN" --grid beta=1.8,2.1,2.36,2.6
+python scripts/explore.py --run "$RUN" --solve exitMultiple --solve-value 150
+python scripts/pipeline.py build "$RUN"             # build -> recalc -> validate; mismatch = field diff + exit 3, no auto-patch
+python scripts/pipeline.py docs "$RUN"              # text lint first, then charts, sequential PDFs, page counts, check_outputs
+python scripts/pipeline.py ship "$RUN"              # copy to Downloads (or --to DIR) and re-check the copy
+```
+
+`explore.py` replicates the workbook DCF in Python from the assumptions in `analysis.json` only; its parity gate fails (exit 3) if the recalculated workbook disagrees by more than one cent per share. The step-by-step phases above remain the default when the batch path is not requested.
 
 ## Quick start from the command line
 
@@ -146,6 +165,7 @@ Lorn Equity Research/
 |   |-- analysis-lenses.md, financial-model-spec.md, valuation-methods.md
 |   |-- report-standard.md, brief-standard.md, filing-digest-standard.md, update-standard.md
 |   |-- peer-screen.md, risk-and-compliance.md
+|   |-- batch-pipeline.md     opt-in batch fast path: flags, gates, exit codes, marker format
 |   |-- sector-packs/         banks.md, insurers.md, reits.md
 |   `-- install/              claude-code.md, codex.md, opencode.md, hermes.md, antigravity.md
 |-- scripts/
@@ -158,7 +178,13 @@ Lorn Equity Research/
 |   |-- render_pdf.py         Markdown to styled PDF via headless Chrome, Edge or Chromium
 |   |-- update_run.py         diff two analysis.json runs into an update note
 |   |-- check_outputs.py      bundle completeness and traceability check
-|   `-- lint_skill.py         portability and structure lint for the skill itself
+|   |-- lint_skill.py         portability and structure lint for the skill itself
+|   |-- _step.py              private helper shared by the batch steps (marker, cache, polite HTTP)
+|   |-- bootstrap.py          batch: report Python/packages/LibreOffice/browser/OCR (--install optional)
+|   |-- fetch_sources.py      batch: concurrent polite downloads, SHA-256 skip, HTML->text, verified page splits
+|   |-- extract_facts.py      batch: XBRL + page text -> facts.csv / quotes.json with page citations and spot-check
+|   |-- explore.py            batch: Python DCF replica, parity gate, assumption grid, solver
+|   `-- pipeline.py           batch: build | docs | ship with gates and one @@lorn-step marker per call
 |-- tests/                    pytest suite and synthetic fixtures
 `-- examples/acme/            synthetic complete run and synthetic update run
 ```

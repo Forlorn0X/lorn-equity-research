@@ -30,6 +30,11 @@ REQUIRED_FILES = [
     "assets/templates/company-idx.example.json",
     "scripts/extract_pdf.py", "scripts/build_model.py", "scripts/recalc.py", "scripts/validate_model.py",
     "scripts/build_charts.py", "scripts/render_pdf.py", "scripts/check_outputs.py", "scripts/update_run.py",
+    # Batch fast path (opt-in).  New files since 1.1; add only when present so an older checkout still lints.
+    *[p for p in (
+        "scripts/_step.py", "scripts/bootstrap.py", "scripts/fetch_sources.py", "scripts/extract_facts.py",
+        "scripts/explore.py", "scripts/pipeline.py", "references/batch-pipeline.md",
+    ) if (Path(__file__).resolve().parents[1] / p).exists()],
 ]
 FORBIDDEN_SKILL_PATTERNS = [
     (r"allowed-tools\s*:", "Claude-only frontmatter 'allowed-tools'"),

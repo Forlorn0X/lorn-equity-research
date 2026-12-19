@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Shared helpers for the batched Lorn pipeline steps (private module).
+
+Contract: ``docs/pipeline-contract.md`` section 1.  Every new pipeline script
+(``bootstrap.py``, ``fetch_sources.py``, ``extract_facts.py``, ``explore.py``,
+``pipeline.py``) imports this module.  It is never run directly.
+
+What lives here, once:
+
+* ``emit(script, status, counts, warnings, artifacts, duration_s)`` — prints the
+  single ``@@lorn-step`` marker line on stdout and returns the process exit code
+  (0 ok, 4 partial, 3 gate failed; bad input passes ``exit_code=2``).
+* ``cache_key(*parts)`` — sha256 hex, first 16 characters.  The only cache key
+  format used by pipeline scripts.
+* ``get_json(path, default)`` / ``write_json(path, obj)`` — UTF-8 JSON, atomic
+  write (temp file in the same folder + ``os.replace``), ``sort_keys=True``.
+* ``polite_get(url, ...)`` — HTTP GET with a contact ``User-Agent``, a 10 req/s
+  cap per host, and backoff on 429/503.  Returns a ``FetchResult``
+  (``content`` bytes + ``headers``), raises ``FetchError`` after the last try.
+
+Human-readable progress always goes to stderr; stdout carries only the marker.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+CONTRACT = "lorn.step/1"
+MARKER_PREFIX = "@@lorn-step "
+STATUS_EXIT = {"ok": 0, "partial": 4, "failed": 3}
+
+
+def _force_utf8_streams() -> None:
+    """Emit UTF-8 on stdout/stderr even when Windows pipes them with a legacy code page.
+
+    The marker line is JSON (ensure_ascii=False) and the human log quotes document text
+    (ellipsis, arrows, non-breaking spaces).  Under cp1252 a piped stdout would raise
+    UnicodeEncodeError or hand the caller bytes it cannot decode as UTF-8.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            enc = (getattr(stream, "encoding", None) or "").lower().replace("-", "")
+            if enc != "utf8" and hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # pragma: no cover - detached / replaced streams
+            pass
+
+
+_force_utf8_streams()
+
+#: Contact string sent as User-Agent (SEC asks for a way to reach the caller).
+#: Override with the LORN_USER_AGENT environment variable (e.g. your own name and
+#: e-mail) if you run this at scale.  Keep it to "name/version contact": SEC
+#: rejects generic browser strings and User-Agents that advertise a code host URL.
+USER_AGENT = os.environ.get(
+    "LORN_USER_AGENT",
+    "LornEquityResearch/1.0 research@lorn.example",
+)
+
+
+class FetchError(RuntimeError):
+    """A polite_get request failed after all retries (or with a non-retryable status)."""
+
+    def __init__(self, message: str, status: int | None = None, url: str = ""):
+        super().__init__(message)
+        self.status = status
+        self.url = url
+
+
+@dataclass
+class FetchResult:
+    content: bytes
+    headers: dict = field(default_factory=dict)
+    status: int = 200
+    url: str = ""
+
+    def header(self, name: str, default: str | None = None) -> str | None:
+        return self.headers.get(name.lower(), default)
+
+
+# --------------------------------------------------------------------------- marker
+def emit(script: str, status: str, counts: dict | None = None, warnings: list | None = None,
+         artifacts: list | None = None, duration_s: float = 0.0, *, exit_code: int | None = None) -> int:
+    """Print the one ``@@lorn-step`` marker line to stdout and return the exit code.
+
+    ``status`` is ``ok | partial | failed``; the return code is 0 / 4 / 3 and
+    must agree with it.  Bad input is ``status="failed", exit_code=2`` (a gate
+    did not run, the input was unusable).
+    """
+    if status not in STATUS_EXIT:
+        raise ValueError(f"status must be one of {sorted(STATUS_EXIT)}, got {status!r}")
+    code = STATUS_EXIT[status] if exit_code is None else int(exit_code)
+    if code not in (0, 2, 3, 4):
+        raise ValueError(f"exit code must be 0, 2, 3 or 4, got {code}")
+    if (code == 0) != (status == "ok") or (code == 4) != (status == "partial"):
+        raise ValueError(f"status {status!r} disagrees with exit code {code}")
+    try:
+        dur = round(float(duration_s), 2)
+    except (TypeError, ValueError):
+        dur = 0.0
+    marker = {
+        "contract": CONTRACT,
+        "script": script,
+        "status": status,
+        "counts": _jsonable(counts or {}),
+        "warnings": [str(w) for w in (warnings or [])],
+        "artifacts": [str(a) for a in (artifacts or [])],
+        "duration_s": dur,
+    }
+    sys.stdout.write(MARKER_PREFIX + json.dumps(marker, ensure_ascii=False, sort_keys=True) + "\n")
+    sys.stdout.flush()
+    return code
+
+
+def _jsonable(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {str(k): _jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if isinstance(obj, Path):
+        return str(obj)
+    if isinstance(obj, (str, int, float, bool)) or obj is None:
+        return obj
+    return str(obj)
+
+
+def log(script: str, message: str = "") -> None:
+    """Human progress: stderr only, never stdout."""
+    if message:
+        print(f"[{script}] {message}", file=sys.stderr)
+    else:
+        print(file=sys.stderr)
+    sys.stderr.flush()
+
+
+def parse_marker(stdout: str) -> dict | None:
+    """Return the parsed marker from captured stdout, or None if absent/corrupt."""
+    for line in reversed((stdout or "").splitlines()):
+        if line.startswith(MARKER_PREFIX):
+            try:
+                data = json.loads(line[len(MARKER_PREFIX):])
+            except ValueError:
+                return None
+            return data if isinstance(data, dict) and data.get("contract") == CONTRACT else None
+    return None
+
+
+# --------------------------------------------------------------------------- cache key
+def cache_key(*parts: Any) -> str:
+    """``sha256`` of the joined parts, hex, 16 characters."""
+    if not parts:
+        raise ValueError("cache_key needs at least one part")
+    joined = "\x1f".join("" if p is None else str(p) for p in parts)
+    return hashlib.sha256(joined.encode("utf-8")).hexdigest()[:16]
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path | str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# --------------------------------------------------------------------------- atomic JSON
+def get_json(path: Path | str, default: Any = None) -> Any:
+    """Read UTF-8 JSON; return ``default`` when the file is missing or unreadable."""
+    try:
+        with open(Path(path), "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path: Path | str, obj: Any) -> Path:
+    """Atomic UTF-8 JSON write (temp file in the same folder + os.replace), sorted keys."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(obj, fh, ensure_ascii=False, indent=1, sort_keys=True)
+            fh.write("\n")
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return path
+
+
+def cache_path(run_dir: Path | str) -> Path:
+    return Path(run_dir) / ".lorn" / "cache.json"
+
+
+def load_cache(run_dir: Path | str) -> dict:
+    """Disposable per-run cache: ``{cache_key: entry}``.  Missing/corrupt -> ``{}``."""
+    data = get_json(cache_path(run_dir), {})
+    return data if isinstance(data, dict) else {}
+
+
+def save_cache(run_dir: Path | str, cache: dict) -> Path:
+    return write_json(cache_path(run_dir), cache)
+
+
+# --------------------------------------------------------------------------- polite HTTP
+_RATE_LOCK = threading.Lock()
+_HOST_NEXT: dict[str, float] = {}
+_POLITE_DEBUG = bool(os.environ.get("LORN_POLITE_DEBUG"))
+
+
+def _wait_turn(host: str, rate: float) -> None:
+    """Reserve this thread a slot for ``host`` at most ``rate`` requests per second."""
+    interval = (1.0 / rate) if rate and rate > 0 else 0.0
+    with _RATE_LOCK:
+        now = time.monotonic()
+        start = max(now, _HOST_NEXT.get(host, 0.0))
+        _HOST_NEXT[host] = start + interval
+    delay = start - time.monotonic()
+    # time.sleep may wake early on some platforms (Windows timer granularity); never send before the slot
+    while delay > 0:
+        time.sleep(delay)
+        delay = start - time.monotonic()
+
+
+def _host_of(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").lower()
+
+
+def _sleep(seconds: float) -> None:
+    if seconds > 0:
+        time.sleep(seconds)
+
+
+def polite_get(url: str, headers: dict | None = None, *, timeout: float = 30.0, attempts: int = 3,
+               backoff: float = 1.0, rate: float = 10.0, method: str = "GET", data: bytes | None = None,
+               max_retry_after: float = 30.0, accept_encoding: str = "gzip, identity") -> FetchResult:
+    """Rate-limited, polite HTTP GET.
+
+    * at most ``rate`` requests per second per host (default 10),
+    * a contact ``User-Agent`` unless the caller overrides it,
+    * ``429`` / ``503`` (and transient 5xx / network errors) are retried with
+      exponential backoff (``backoff * 2**try``, or ``Retry-After`` when given),
+    * other 4xx fail immediately,
+    * returns ``FetchResult`` with raw bytes (gzip decoded when needed) and
+      lower-cased response headers.  Raises ``FetchError`` when all tries fail.
+    """
+    req_headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
+    if accept_encoding:
+        req_headers["Accept-Encoding"] = accept_encoding
+    if headers:
+        req_headers.update({k: v for k, v in headers.items() if v is not None})
+    host = _host_of(url)
+    last_err: Exception | None = None
+    last_status: int | None = None
+    tries = max(1, int(attempts))
+    for attempt in range(tries):
+        if host:
+            _wait_turn(host, rate)
+        req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
+        status = None
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                status = int(getattr(resp, "status", None) or resp.getcode() or 200)
+                hdrs = {k.lower(): v for k, v in resp.headers.items()}
+                enc = (hdrs.get("content-encoding") or "").lower()
+                if enc == "gzip" and raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                final_url = resp.geturl() or url
+            return FetchResult(content=raw, headers=hdrs, status=status, url=final_url)
+        except urllib.error.HTTPError as exc:
+            last_status = int(exc.code)
+            last_err = exc
+            try:
+                exc.read()
+            except Exception:  # pragma: no cover - best effort drain
+                pass
+            if last_status == 304:
+                # not an error: the caller's ETag / If-Modified-Since validators matched
+                hdrs = {k.lower(): v for k, v in (exc.headers.items() if exc.headers else [])}
+                return FetchResult(content=b"", headers=hdrs, status=304, url=url)
+            retryable = last_status in (429, 503) or 500 <= last_status < 600
+            if not retryable or attempt == tries - 1:
+                raise FetchError(f"HTTP {last_status} for {url}", status=last_status, url=url) from None
+            wait = backoff * (2 ** attempt)
+            ra = exc.headers.get("Retry-After") if exc.headers else None
+            if ra:
+                try:
+                    wait = max(wait, float(ra))
+                except ValueError:
+                    pass
+            wait = min(wait, max_retry_after)
+            if _POLITE_DEBUG:
+                print(f"[_step] HTTP {last_status} {url} -> retry in {wait:.2f}s", file=sys.stderr)
+            _sleep(wait)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+            last_status = None
+            if attempt == tries - 1:
+                raise FetchError(f"network error for {url}: {exc}", status=None, url=url) from None
+            wait = min(backoff * (2 ** attempt), max_retry_after)
+            if _POLITE_DEBUG:
+                print(f"[_step] network error {url} ({exc}) -> retry in {wait:.2f}s", file=sys.stderr)
+            _sleep(wait)
+    raise FetchError(f"request failed for {url}: {last_err}", status=last_status, url=url)
+
+
+if __name__ == "__main__":  # pragma: no cover - private helper, never invoked for real work
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print("usage: _step.py [-h]\n\nShared helpers for the Lorn pipeline scripts: marker emission, cache keys, atomic JSON,\nrate-limited HTTP (polite_get). Private module; import it, do not run it.\nThe pipeline entry points are bootstrap.py, fetch_sources.py, extract_facts.py,\nexplore.py and pipeline.py. Each answers --help on stdout with exit 0.")
+        raise SystemExit(0)
+    print("scripts/_step.py is a private helper imported by the pipeline scripts; do not run it directly. Use --help for details.", file=sys.stderr)
+    raise SystemExit(2)

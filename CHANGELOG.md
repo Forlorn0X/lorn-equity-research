@@ -8,6 +8,13 @@ All notable changes to the Lorn Equity Research skill. Format follows Keep a Cha
 
 - `tests/test_ci_guards.py`: each script's command-line entry point must answer `--help`, and the CI workflow must keep its gates (lint, tests, output check, model validation) and both Linux and Windows runners. A dropped check now fails CI instead of passing silently.
 - README: a note on what CI runs and what the new guard covers.
+- Batch fast path (opt-in), built to the frozen contract in `docs/pipeline-contract.md`: `scripts/bootstrap.py` (capability report; installs only with `--install`), `scripts/fetch_sources.py` (concurrent polite downloads, SHA-256 skip on rerun, HTML to text, page splits verified against printed page numbers, `sources/index.json`), `scripts/extract_facts.py` (`facts.csv` with page citations and `quotes.json` verbatim passages; XBRL verification layer with aggregate rows checked component by component; 10-figure spot-check gate), `scripts/explore.py` (Python replica of the workbook DCF with a one-cent parity gate, assumption grids, solver for the input that makes value equal price), `scripts/pipeline.py build|docs|ship` (field-level tie-out diff with no auto-patch; text lint before any chart or PDF; ship re-checks the copy). All five print one `@@lorn-step` marker on stdout (exit 0 ok, 2 bad input, 3 gate failed, 4 partial) and share `scripts/_step.py`. Documented in `references/batch-pipeline.md`; `SKILL.md` / README route to it only when the user opts in.
+- Tests: `tests/test_step.py`, `tests/test_bootstrap.py`, `tests/test_fetch_sources.py`, `tests/test_extract_facts.py`, `tests/test_explore.py`, `tests/test_pipeline.py`.
+
+### Changed
+
+- `scripts/check_outputs.py` and the `pipeline.py docs` text lint match the declared rating as a whole word, so "buyback" can no longer satisfy a BUY traceability check. The text lint also checks the declared rating and price target before rendering instead of after.
+- `SKILL.md`: the quick-start render loop calls `render_pdf.py` one file at a time (parallel browser launches are not supported); the batch fast path is opt-in beside the step-by-step phases.
 
 ## [1.0.1] - 2026-12-18
 

@@ -36,6 +36,13 @@ Everything is written in **English**. The rating convention is fixed: **BUY** if
 
 If the user does not name a mode, run `full` to completion. Do not stop to ask for permission between phases unless a **hard gate** fails (below).
 
+**Fast path (opt-in):** when the user asks for the batch/fast pipeline, use the
+five idempotent scripts in [references/batch-pipeline.md](references/batch-pipeline.md)
+(`bootstrap.py`, `fetch_sources.py`, `extract_facts.py`, `explore.py`,
+`pipeline.py build|docs|ship`). Each prints one `@@lorn-step {...}` marker line;
+read `status` (exit 0 ok, 2 bad input, 3 gate failed, 4 partial). They never edit
+`analysis.json`. Without an explicit opt-in the phases below stay the default.
+
 ## Quick start
 
 ```bash
@@ -49,8 +56,8 @@ python scripts/build_model.py analysis.json --out .
 python scripts/recalc.py Lorn_BBCA_Model_20261218.xlsx
 python scripts/validate_model.py analysis.json Lorn_BBCA_Model_20261218.xlsx
 python scripts/build_charts.py analysis.json --out charts
-python scripts/render_pdf.py *.md
-python scripts/check_outputs.py .
+for f in *.md; do python scripts/render_pdf.py "$f"; done   # one file at a time; never in parallel
+python scripts/check_outputs.py .                          # or: pipeline.py docs . (lint first, then render + check)
 python scripts/lint_skill.py            # only when editing the skill itself
 ```
 
@@ -201,7 +208,7 @@ DECISIONS.md                 locked design decisions
 assets/schema/               analysis.json schema
 assets/templates/            report, brief, digest, update, example JSON
 references/                  sourcing, IDX, lenses, model spec, valuation, standards, packs, install
-scripts/                     extract, idx_layout, model, recalc, validate, charts, PDF, checks, update, lint
+scripts/                     extract, idx_layout, model, recalc, validate, charts, PDF, checks, update, lint; batch steps: bootstrap, fetch_sources, extract_facts, explore, pipeline (+ private _step)
 tests/                       fixtures and pytest suite
 examples/acme/               synthetic end-to-end worked example
 ```
@@ -222,6 +229,7 @@ Read the reference that matches the phase before doing the work; do not load all
 | Peer screens | [peer-screen.md](references/peer-screen.md) |
 | Compliance, data safety, disclaimers | [risk-and-compliance.md](references/risk-and-compliance.md) |
 | Installing in another agent | [install notes](references/install/claude-code.md) |
+| Batch fast path (opt-in): bootstrap, fetch, facts, explore, build/docs/ship | [batch-pipeline.md](references/batch-pipeline.md), contract in [docs/pipeline-contract.md](docs/pipeline-contract.md) |
 
 ## Portability
 
