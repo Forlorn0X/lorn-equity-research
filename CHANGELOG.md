@@ -15,6 +15,7 @@ All notable changes to the Lorn Equity Research skill. Format follows Keep a Cha
 
 - `scripts/check_outputs.py` and the `pipeline.py docs` text lint match the declared rating as a whole word, so "buyback" can no longer satisfy a BUY traceability check. The text lint also checks the declared rating and price target before rendering instead of after.
 - `SKILL.md`: the quick-start render loop calls `render_pdf.py` one file at a time (parallel browser launches are not supported); the batch fast path is opt-in beside the step-by-step phases.
+- README and the five install guides now lead with a one-line prompt to paste into your agent ("Clone this skill into your skills folder as lorn-equity-research, then read its SKILL.md and get it ready to use: https://github.com/Forlorn0X/lorn-equity-research.git"). The per-agent table and each guide's clone command stay as the manual fallback. Guides now say `pip install -r requirements.txt` instead of listing a partial core set, and the Codex guide notes that the opt-in `fetch_sources.py` is the only script that uses the network.
 
 ## [1.0.1] - 2026-12-18
 

@@ -46,9 +46,23 @@ In the example workbook the master check (`Checks!B5`) reads TRUE, and the model
 
 ## Install in your agent
 
-Copy this whole folder into your agent's skills directory, keeping the folder name `lorn-equity-research` and `SKILL.md` at its root. Then ask for research in plain language: no plugin, slash command or MCP server is involved.
+The easiest way: let your agent do it. Paste this into Claude Code, Codex, OpenCode, Hermes or Antigravity:
 
-| Agent | Copy into | Guide |
+```text
+Clone this skill into your skills folder as lorn-equity-research, then read its SKILL.md and get it ready to use: https://github.com/Forlorn0X/lorn-equity-research.git
+```
+
+A coding agent normally clones the repository into the skills directory it reads, installs the Python requirements and checks the install with `scripts/lint_skill.py`. Keep the folder name `lorn-equity-research` with `SKILL.md` at its root. No plugin, slash command or MCP server is involved.
+
+Then ask for research in plain language:
+
+- "Run Lorn Equity Research on BBCA using the annual report in this folder."
+- "Use Lorn Equity Research to update NVDA coverage with the latest 10-Q."
+- "Digest this IDX financial statement PDF for TLKM."
+
+If your agent does not know where its skills folder is, give it the destination below, or copy the folder there yourself:
+
+| Agent | Copy or clone into | Guide |
 |---|---|---|
 | Claude Code | `~/.claude/skills/lorn-equity-research/` or `<project>/.claude/skills/lorn-equity-research/` | [claude-code.md](references/install/claude-code.md) |
 | Codex | `~/.codex/skills/lorn-equity-research/` or the skills path your build reads | [codex.md](references/install/codex.md) |
@@ -56,11 +70,7 @@ Copy this whole folder into your agent's skills directory, keeping the folder na
 | Hermes | `~/.hermes/skills/lorn-equity-research/` or the path your Hermes build reads | [hermes.md](references/install/hermes.md) |
 | Antigravity | `.agent/skills/lorn-equity-research/` inside your project | [antigravity.md](references/install/antigravity.md) |
 
-Paths can vary between CLI versions; each guide points at `SKILL.md` as the entry point. Useful requests once installed:
-
-- "Run Lorn Equity Research on BBCA using the annual report in this folder."
-- "Use Lorn Equity Research to update NVDA coverage with the latest 10-Q."
-- "Digest this IDX financial statement PDF for TLKM."
+Prefer the terminal? `git clone https://github.com/Forlorn0X/lorn-equity-research.git <destination from the table>`. Paths can vary between CLI versions; each guide points at `SKILL.md` as the entry point.
 
 ### Requirements
 
