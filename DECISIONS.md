@@ -24,6 +24,20 @@ Owner of this record: Forge. Sub-agents read this before starting any task.
 - No paid MCP connector or API key is required. Optional connectors may be used only if the user already has them.
 - Distribution: git repository with tagged releases, installed by copying or linking the skill folder into an agent's skills directory.
 
+## Decided 2026-12-19: batched run pipeline (Option C)
+
+Measured cause of the slow run: about 138 minutes and roughly 90 sequential tool calls, dominated by round trips, not by downloads, recalculation or PDF rendering. Decision: collapse the run into five idempotent scripts that do many steps per call, with caching and machine-readable gates. Interface contract: `PIPELINE_SCRIPTS_CONTRACT.md`, kept with the project notes until the scripts exist.
+
+| # | Topic | Decision | Guard |
+|---|---|---|---|
+| 8 | Run pipeline | `bootstrap.py`, `fetch_sources.py`, `extract_facts.py`, `explore.py`, `pipeline.py build\|docs\|ship` | Each prints one `SUMMARY` JSON line and exits non-zero on a gate failure, so a silent partial pass cannot happen. |
+| 9 | Validation repair | `pipeline.py build` never rewrites `analysis.json` from recalculated values on its own | It prints the diff and stops. A modelling error must not become a PASS. |
+| 10 | Assumption explorer | `explore.py` replicates the DCF formula chain for sweeps | It must match the workbook DCF to within one cent on the chosen case; a parity test against `validate_model.py` runs in CI. |
+| 11 | Setup | `bootstrap.py` checks and reports; it installs only on explicit `--install` | The capability report lists every dependency, its version, and LibreOffice and browser availability. |
+| 12 | Speed claim | 45-60 minutes stays a hypothesis until measured | A timing baseline on the NVDA run is recorded before any document repeats the number. |
+
+Existing scripts keep their flags; `extract_pdf.py` remains the tool for a user-supplied PDF and for IDX statement rebuilding. Docs (SKILL.md fast path, README, CHANGELOG, a new `references/batch-pipeline.md`) follow the implementation and are written against the real flags, not the plan.
+
 ## Build notes 2026-12-18 (implementation record; no locked decision reversed)
 
 | Topic | What was built |
