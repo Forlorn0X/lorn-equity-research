@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": "1.0",
+  "company": {
+    "name": "NVIDIA Corporation",
+    "ticker": "NVDA",
+    "tickerSource": "NVDA",
+    "exchange": "US",
+    "cik": "0001045810",
+    "lei": null,
+    "currency": "USD",
+    "units": "millions",
+    "rawUnitLabel": "in millions, except per share data",
+    "fiscalYearEnd": "01-31",
+    "industry": "Semiconductors and accelerated computing platforms",
+    "sectorPack": null
+  },
+  "run": {
+    "date": "2026-12-19",
+    "mode": "full",
+    "language": "en",
+    "audience": "generalist investor",
+    "recalculated": true,
+    "note": "Initiation. Market data as of the 18 December 2026 close. Latest filing: Q3 FY2027 Form 10-Q (period ended 25 October 2026)."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "annual_report",
+      "title": "NVIDIA Corporation Form 10-K for fiscal year ended 25 January 2026",
+      "originalLanguage": "en",
+      "fiscalYear": 2026,
+      "date": "2026-02-25",
+      "pagesUsed": "4,8,10,33,38-43,48-55,65,67,70",
+      "locator": "sources/NVDA_FY2026_10-K.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S2",
+      "kind": "quarterly_report",
+      "title": "NVIDIA Corporation Form 10-Q for quarterly period ended 25 October 2026",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-12-09",
+      "pagesUsed": "3-8,16-18,25-26,30,34,41",
+      "locator": "sources/NVDA_Q3_FY2027_10-Q.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S3",
+      "kind": "filing",
+      "title": "NVIDIA Q3 fiscal 2027 earnings press release (Form 8-K, filed 17 November 2026)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-11-17",
+      "pagesUsed": "1-4",
+      "locator": "sources/NVDA_Q3_FY2027_Earnings_PressRelease.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S4",
+      "kind": "other",
+      "title": "NVIDIA Q3 fiscal 2027 CFO commentary (Form 8-K exhibit)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-11-17",
+      "pagesUsed": "1-3",
+      "locator": "sources/NVDA_Q3_FY2027_CFO_Commentary.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S5",
+      "kind": "annual_report",
+      "title": "NVIDIA Corporation Form 10-K for fiscal year ended 26 January 2025",
+      "originalLanguage": "en",
+      "fiscalYear": 2025,
+      "date": "2025-02-26",
+      "pagesUsed": "41,44,52,54,56",
+      "locator": "sources/NVDA_FY2025_10-K.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S6",
+      "kind": "market_data",
+      "title": "NVDA and peer closing prices, S&P 500 and 10-year Treasury yield series (Yahoo Finance chart API)",
+      "originalLanguage": "en",
+      "fiscalYear": 2026,
+      "date": "2026-12-18",
+      "pagesUsed": "n/a",
+      "locator": "sources/market_quotes_2026-12-19.json; sources/market_history_2026-12-19.json",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S7",
+      "kind": "market_data",
+      "title": "Peer trailing statistics and multiples (Stock Analysis, company statistics pages)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-12-19",
+      "pagesUsed": "n/a",
+      "locator": "sources/stats_nvda_stockanalysis.json; sources/stats_amd_stockanalysis.json; sources/stats_avgo_stockanalysis.json; sources/stats_tsm_stockanalysis.json; sources/stats_asml_stockanalysis.json; sources/stats_mu_stockanalysis.json; sources/stats_mrvl_stockanalysis.json; sources/stats_qcom_stockanalysis.json",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S8",
+      "kind": "other",
+      "title": "NVIDIA Form 8-K: CEO resignation (12 November 2026), reinstatement (23 November 2026) and executive compensation (9 December 2026)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-11-23",
+      "pagesUsed": "1-3",
+      "locator": "sources/NVDA_CEO_Transition_8K.htm; sources/NVDA_Nov23_8K_PressRelease.htm; sources/NVDA_Dec7_8K.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S9",
+      "kind": "other",
+      "title": "NVIDIA Q1 and Q2 fiscal 2027 earnings releases and CFO commentary (Form 8-K exhibits)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-08-26",
+      "pagesUsed": "1-3",
+      "locator": "sources/NVDA_8K_000051_q1fy27pr.htm; sources/NVDA_8K_000051_q1fy27cfocommentary.htm; sources/NVDA_8K_000073_q2fy27pr.htm; sources/NVDA_8K_000073_q2fy27cfocommentary.htm",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S10",
+      "kind": "market_data",
+      "title": "NVDA analyst consensus estimates page (Stock Analysis; FY2027E revenue and EPS, 56 analysts)",
+      "originalLanguage": "en",
+      "fiscalYear": 2027,
+      "date": "2026-12-19",
+      "pagesUsed": "n/a",
+      "locator": "sources/stockanalysis_forecast_nvda.html",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S11",
+      "kind": "other",
+      "title": "NVIDIA SEC XBRL company facts (all primary statements, 2023-2026)",
+      "originalLanguage": "en",
+      "fiscalYear": 2026,
+      "date": "2026-12-19",
+      "pagesUsed": "n/a",
+      "locator": "sources/sec_companyfacts_NVDA.json",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "S12",
+      "kind": "annual_report",
+      "title": "NVIDIA Corporation Form 10-K for fiscal year ended 28 January 2024 (opening balance sheet)",
+      "originalLanguage": "en",
+      "fiscalYear": 2024,
+      "date": "2024-02-21",
+      "pagesUsed": "52",
+      "locator": "sources/NVDA_FY2024_10-K.htm",
+      "retrievedAt": "2026-12-19"
+    }
+  ],
+  "history": {
+    "periods": [
+      "FY2024A",
+      "FY2025A",
+      "FY2026A"
+    ],
+    "forecastYears": [
+      "FY2027E",
+      "FY2028E",
+      "FY2029E",
+      "FY2030E",
+      "FY2031E"
+    ],
+    "currency": "USD",
+    "units": "millions",
+    "defaultCitation": {
+      "source": "S1",
+      "page": "50-55",
+      "note": "Consolidated financial statements; FY2024-FY2026 as filed in the FY2026 Form 10-K."
+    },
+    "citations": {
+      "history.incomeStatement.revenue": {
+        "source": "S1",
+        "page": "51",
+        "note": "Consolidated Statements of Income; revenue is the sum of the two reportable segments (p.40)."
+      },
+      "history.incomeStatement.costOfRevenue": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.sga": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.rnd": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.otherOpex": {
+        "source": "S1",
+        "page": "51",
+        "note": "No separate other operating expense line; total opex equals R&D plus SG&A."
+      },
+      "history.incomeStatement.interestExpense": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.interestIncome": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.otherIncome": {
+        "source": "S1",
+        "page": "51",
+        "note": "Other income, net; FY2026 includes $9.0bn of mostly unrealised gains on equity securities."
+      },
+      "history.incomeStatement.tax": {
+        "source": "S1",
+        "page": "51"
+      },
+      "history.incomeStatement.shares": {
+        "source": "S1",
+        "page": "51",
+        "note": "Diluted weighted average shares (millions)."
+      },
+      "history.balanceSheet.opening.accountsReceivable": {
+        "source": "S12",
+        "page": "52",
+        "note": "Balance at 29 January 2023."
+      },
+      "history.balanceSheet.opening.inventory": {
+        "source": "S12",
+        "page": "52"
+      },
+      "history.balanceSheet.opening.accountsPayable": {
+        "source": "S12",
+        "page": "52"
+      },
+      "history.balanceSheet.cash": {
+        "source": "S1",
+        "page": "53",
+        "note": "Cash and cash equivalents; marketable securities are included in other current assets in this model."
+      },
+      "history.balanceSheet.accountsReceivable": {
+        "source": "S1",
+        "page": "53"
+      },
+      "history.balanceSheet.inventory": {
+        "source": "S1",
+        "page": "53"
+      },
+      "history.balanceSheet.otherCurrentAssets": {
+        "source": "S1",
+        "page": "53",
+        "note": "Prepaid expenses and other current assets plus marketable securities (debt and equity)."
+      },
+      "history.balanceSheet.ppeNet": {
+        "source": "S1",
+        "page": "53"
+      },
+      "history.balanceSheet.goodwillIntangibles": {
+        "source": "S1",
+        "page": "53",
+        "note": "Goodwill plus intangible assets, net."
+      },
+      "history.balanceSheet.otherNonCurrentAssets": {
+        "source": "S1",
+        "page": "53",
+        "note": "Operating lease assets, deferred tax assets, non-marketable equity securities and other non-current assets."
+      },
+      "history.balanceSheet.accountsPayable": {
+        "source": "S1",
+        "page": "53"
+      },
+      "history.balanceSheet.otherCurrentLiabilities": {
+        "source": "S1",
+        "page": "53",
+        "note": "Accrued and other current liabilities plus short-term debt."
+      },
+      "history.balanceSheet.longTermDebt": {
+        "source": "S1",
+        "page": "53",
+        "note": "Long-term debt only; the $1.0bn current portion at 25 January 2026 sits in other current liabilities. Forecast holds debt at the cash-flow model's long-term balance only."
+      },
+      "history.balanceSheet.otherNonCurrentLiabilities": {
+        "source": "S1",
+        "page": "53",
+        "note": "Long-term operating lease liabilities plus other long-term liabilities."
+      },
+      "history.balanceSheet.commonStockApic": {
+        "source": "S1",
+        "page": "53",
+        "note": "Common stock plus additional paid-in capital."
+      },
+      "history.balanceSheet.retainedEarnings": {
+        "source": "S1",
+        "page": "53"
+      },
+      "history.balanceSheet.otherEquity": {
+        "source": "S1",
+        "page": "53",
+        "note": "Accumulated other comprehensive income/(loss)."
+      },
+      "history.cashFlow.dna": {
+        "source": "S1",
+        "page": "55"
+      },
+      "history.cashFlow.capex": {
+        "source": "S1",
+        "page": "55",
+        "note": "Purchases related to property and equipment and intangible assets; shown negative."
+      },
+      "history.cashFlow.otherInvesting": {
+        "source": "S1",
+        "page": "55",
+        "note": "Balancing aggregate: reported investing cash flow less capex, including purchases/sales of marketable and non-marketable securities, acquisitions and the Groq licence payment, plus non-cash reconciling items absorbed by this simplified CFO build."
+      },
+      "history.cashFlow.dividends": {
+        "source": "S1",
+        "page": "55"
+      },
+      "history.cashFlow.netDebtIssuance": {
+        "source": "S1",
+        "page": "55",
+        "note": "Debt repayments shown negative; no new issuance in FY2024-FY2026."
+      },
+      "history.cashFlow.otherFinancing": {
+        "source": "S1",
+        "page": "55",
+        "note": "Balancing aggregate: share repurchases, employee tax withholding, stock-plan proceeds and other financing."
+      },
+      "history.cashFlow.beginningCash": {
+        "source": "S12",
+        "page": "52",
+        "note": "Cash and cash equivalents at 29 January 2023."
+      },
+      "history.segments.Compute & Networking": {
+        "source": "S1",
+        "page": "40"
+      },
+      "history.segments.Graphics": {
+        "source": "S1",
+        "page": "40"
+      }
+    },
+    "incomeStatement": {
+      "revenue": [
+        60922.0,
+        130497.0,
+        215938.0
+      ],
+      "costOfRevenue": [
+        16621.0,
+        32639.0,
+        62475.0
+      ],
+      "sga": [
+        2654.0,
+        3491.0,
+        4579.0
+      ],
+      "rnd": [
+        8675.0,
+        12914.0,
+        18497.0
+      ],
+      "otherOpex": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "interestExpense": [
+        257.0,
+        247.0,
+        259.0
+      ],
+      "interestIncome": [
+        866.0,
+        1786.0,
+        2300.0
+      ],
+      "otherIncome": [
+        237.0,
+        1034.0,
+        9022.0
+      ],
+      "tax": [
+        4058.0,
+        11146.0,
+        21383.0
+      ],
+      "shares": [
+        24940.0,
+        24804.0,
+        24514.0
+      ]
+    },
+    "balanceSheet": {
+      "opening": {
+        "accountsReceivable": 3827.0,
+        "inventory": 5159.0,
+        "accountsPayable": 1193.0
+      },
+      "cash": [
+        7280.0,
+        8589.0,
+        10605.0
+      ],
+      "accountsReceivable": [
+        9999.0,
+        23065.0,
+        38466.0
+      ],
+      "inventory": [
+        5282.0,
+        10080.0,
+        21403.0
+      ],
+      "otherCurrentAssets": [
+        21784.0,
+        38392.0,
+        55131.0
+      ],
+      "ppeNet": [
+        3914.0,
+        6283.0,
+        10383.0
+      ],
+      "goodwillIntangibles": [
+        5542.0,
+        5995.0,
+        24138.0
+      ],
+      "otherNonCurrentAssets": [
+        11927.0,
+        19197.0,
+        46677.0
+      ],
+      "accountsPayable": [
+        2699.0,
+        6310.0,
+        9812.0
+      ],
+      "otherCurrentLiabilities": [
+        7932.0,
+        11737.0,
+        22351.0
+      ],
+      "longTermDebt": [
+        8459.0,
+        8463.0,
+        7469.0
+      ],
+      "otherNonCurrentLiabilities": [
+        3660.0,
+        5764.0,
+        9878.0
+      ],
+      "commonStockApic": [
+        13134.0,
+        11261.0,
+        10142.0
+      ],
+      "retainedEarnings": [
+        29817.0,
+        68038.0,
+        146973.0
+      ],
+      "otherEquity": [
+        27.0,
+        28.0,
+        178.0
+      ]
+    },
+    "cashFlow": {
+      "dna": [
+        1508.0,
+        1864.0,
+        2843.0
+      ],
+      "capex": [
+        -1069.0,
+        -3236.0,
+        -6042.0
+      ],
+      "otherInvesting": [
+        -7886.0,
+        -13587.0,
+        -43156.0
+      ],
+      "dividends": [
+        -395.0,
+        -834.0,
+        -974.0
+      ],
+      "netDebtIssuance": [
+        -1250.0,
+        -1250.0,
+        0.0
+      ],
+      "otherFinancing": [
+        -11988.0,
+        -40275.0,
+        -47500.0
+      ],
+      "beginningCash": [
+        3389.0,
+        7280.0,
+        8589.0
+      ]
+    },
+    "segments": {
+      "names": [
+        "Compute & Networking",
+        "Graphics"
+      ],
+      "values": {
+        "Compute & Networking": [
+          47405.0,
+          116193.0,
+          193479.0
+        ],
+        "Graphics": [
+          13517.0,
+          14304.0,
+          22459.0
+        ]
+      }
+    }
+  },
+  "analysis": {
+    "businessModel": {
+      "summary": "NVIDIA designs accelerated computing platforms: GPUs, data centre CPUs, networking, systems (DGX/HGX/GB200/GB300/Vera Rubin racks) and software (CUDA, AI Enterprise, Omniverse, Isaac). It sells to hyperscalers, AI clouds, enterprises, governments and OEMs. Revenue is concentrated in Data Center: $107.6bn of $115.8bn in Q3 FY2027 (93%). The two reportable segments are Compute & Networking (93% of FY2027 nine-month revenue) and Graphics (7%).",
+      "mix": "FY2026: Compute & Networking $193.5bn (89.6%), Graphics $22.5bn (10.4%). FY2024: $47.4bn (77.8%) and $13.5bn (22.2%). Revenue is mostly product sales recognised on delivery, so it is not recurring; the moat is the installed CUDA software base and platform breadth rather than a subscription stream.",
+      "evidence": [
+        "S1 p.40",
+        "S2 p.32",
+        "S3 p.1",
+        "S1 p.4"
+      ]
+    },
+    "moat": {
+      "evidence": "S1 p.4, p.8; R&D spending from S1 p.51",
+      "reading": "Scale (FY2026 R&D $18.5bn, 8.6% of revenue; FY2027 nine-month R&D $20.8bn) and the CUDA ecosystem are the main barriers. Competition is explicit and rising: the filing says a significant source of competition is other GPU, CPU, DPU and interconnect providers, some with greater marketing and financial resources (S1 p.8). This is a high-margin but contestable position, not a regulated one."
+    },
+    "earningsQuality": {
+      "score": 5,
+      "scale": "1-10 (10 = highest quality)",
+      "signals": [
+        {
+          "signal": "Cash conversion",
+          "reading": "FY2026 CFO $102.7bn versus net income $120.1bn (0.86x); FY2025 0.88x; FY2024 0.94x. Nine-month FY2027 CFO $122.7bn versus net income $183.3bn (0.67x), so the gap widened as working capital absorbed cash.",
+          "evidence": "S1 p.55; S2 p.8"
+        },
+        {
+          "signal": "Receivables and inventory",
+          "reading": "At 25 October 2026 receivables were $81.0bn (DSO 64 days, up from 60 sequentially) and inventory $39.7bn, up from $31.6bn. Nine-month inventory rose $18.4bn and receivables $42.6bn against revenue growth of 99%.",
+          "evidence": "S4 p.1; S2 p.6, p.8"
+        },
+        {
+          "signal": "Non-operating income",
+          "reading": "Nine-month FY2027 other income, net was $25.6bn, including $25.5bn of gains from equity securities (Intel and other holdings). That is about 14% of pre-tax income and is non-cash; Q3 included a $1.8bn net gain.",
+          "evidence": "S2 p.16, p.8; S4 p.1"
+        },
+        {
+          "signal": "Tax rate",
+          "reading": "FY2026 effective tax rate 15.1% (13.3% FY2025); Q3 FY2027 17.4%; company guides 16-18% for FY2027. Below the 21% statutory rate, mainly from FDDEI, stock compensation and foreign income.",
+          "evidence": "S1 p.42; S4 p.1"
+        },
+        {
+          "signal": "Customer concentration",
+          "reading": "FY2026: one direct customer 22% and another 14% of revenue. Q3 FY2027: three direct customers at 14%, 11% and 11%. Indirect customers include several 10%+ names.",
+          "evidence": "S1 p.41; S2 p.34"
+        },
+        {
+          "signal": "One-offs",
+          "reading": "FY2026 included a $4.5bn H20 excess-inventory and purchase-obligation charge (Q1 FY2026) and $8.9bn of net gains on equity securities. Q3 FY2027 had a $2.4bn China Hopper shipment not in guidance.",
+          "evidence": "S1 p.41; S1 p.55; S4 p.1"
+        }
+      ]
+    },
+    "reportingQuality": {
+      "flags": [
+        "CEO resigned on 11 November 2026 for Code of Conduct and Conflict of Interest violations and was reinstated on 22 November 2026 after board review; an independent investigation, SEC/DOJ/Commerce/state inquiries and multiple securities and derivative suits are ongoing (S2 p.30; S8).",
+        "The Q3 FY2027 10-Q (filed 9 December 2026, period ended 25 October 2026) discloses the governance episode and ongoing litigation; the 8-K of 9 December 2026 records the CEO's forfeited unvested equity awards valued at about $189m and his reduced salary.",
+        "Three direct customers represented 14%, 11% and 11% of Q3 FY2027 revenue; one AI research and deployment company contributed a meaningful amount of first-nine-month revenue indirectly through cloud services (S2 p.34).",
+        "Historical CFO in this model is simplified (net income plus D&A plus working capital) and therefore below reported CFO ($99.7bn FY2026 in the model versus $102.7bn as filed); the difference sits in the other-investing/other-financing balancing lines and does not carry into forecasts."
+      ],
+      "note": "No auditor qualification: PwC issued an unqualified opinion on FY2026 financial statements and internal control (S1 p.48-50). The main reporting concerns are the related-party/governance episode and the large equity-investment gains, not the accounting policy itself."
+    },
+    "management": {
+      "capitalAllocation": "FY2026: buybacks $40.4bn, dividends $974m, capex $6.0bn, acquisitions $1.5bn, $17.5bn purchases of non-marketable equity securities and $13.0bn for a non-exclusive Groq licence. Nine-month FY2027: $61.2bn buybacks, $12.3bn dividends, $25.0bn senior notes issued in June 2026, $58.1bn purchases of equity securities. Remaining buyback authorisation $227.3bn at 25 October 2026, planned for use through FY2028. The dividend is $0.25 quarterly ($1.00 annualised).",
+      "leadership": "Jensen Huang resigned 11 November 2026 and returned as President and CEO on 22 November 2026; Harvey Jones became first Chair of the Board; a National Security and Export Control Committee was formed. The board's investigation of the CEO's relationships and possible export-control violations is ongoing. Under the December 2026 compensation decision the CEO's salary is $1 through FY2028 with no cash incentive and no new equity awards in the FY2028 cycle (S8).",
+      "incentives": "Chief financial officer Colette Kress was interim CEO during the 11-22 November period and received a $250,000 stipend and a $20m target RSU award; four other executives received $15m target RSU retention awards (S8).",
+      "evidence": [
+        "S1 p.43",
+        "S1 p.55",
+        "S2 p.8",
+        "S4 p.1",
+        "S8"
+      ]
+    },
+    "esg": {
+      "materialIssues": [
+        "Energy and water use of AI data centres",
+        "Supply-chain concentration in Asia and export controls",
+        "Board oversight and related-party governance"
+      ],
+      "reading": "Export controls are the most material ESG-adjacent issue: the company is effectively unable to serve China data centre compute, and Q3 guidance assumes no China Data Center compute revenue (S3 p.2). The FY2026 10-K discloses export-control risks and the $4.5bn H20 charge (S1 p.10). No third-party assurance report was reviewed; no ESG score is used in the valuation. Governance is material following the CEO resignation and reinstatement; we treat it as a risk to the multiple (see risks), not as a separate forecast driver.",
+      "evidence": [
+        "S1 p.10",
+        "S3 p.2",
+        "S2 p.30"
+      ]
+    },
+    "risks": [
+      {
+        "name": "AI infrastructure spending cycle",
+        "severity": "high",
+        "note": "Revenue is concentrated in a handful of hyperscale and AI-cloud customers. Q3 FY2027 direct customers at 14%, 11% and 11% of revenue. A pause in data-centre capex would hit revenue and margins at the same time.",
+        "evidence": "S2 p.34"
+      },
+      {
+        "name": "Supplier, lease and guarantee commitments",
+        "severity": "high",
+        "note": "Supply and capacity commitments $390bn (from $279bn in Q2), cloud service agreements and uncommenced data-centre leases $102bn, equity investment commitments $20bn; total future commitments $518bn. Guarantees maximum gross exposure $118bn, including $105bn of credit support for SB Energy's Ohio campus leased to OpenAI. These are contingent at October 2026, but a counterparty failure could require cash payments.",
+        "evidence": "S4 p.2-3; S2 p.18-19"
+      },
+      {
+        "name": "Governance and legal overhang",
+        "severity": "high",
+        "note": "CEO resignation and reinstatement, ongoing independent investigation, SEC/DOJ/Commerce/state inquiries and securities and derivative suits; a material adverse finding could remove management, trigger fines or force board changes.",
+        "evidence": "S2 p.30; S8"
+      },
+      {
+        "name": "Export controls and China",
+        "severity": "high",
+        "note": "Q3 FY2027 guidance excludes China Data Center compute. Q3 included $2.4bn of Hopper shipments to China. H200 licences had generated no revenue as of the FY2026 10-K. New restrictions, licence conditions or Chinese countermeasures could remove more revenue.",
+        "evidence": "S1 p.10, p.36; S3 p.2; S4 p.1"
+      },
+      {
+        "name": "Customer financing and circular demand",
+        "severity": "medium",
+        "note": "The company invests in customers and provides guarantees and neocloud support; if AI-cloud customers cannot finance purchases, reported demand could weaken. The Q3 10-Q says one AI research and deployment company contributed a meaningful amount of revenue indirectly.",
+        "evidence": "S2 p.34; S4 p.2-3"
+      },
+      {
+        "name": "Working-capital intensity",
+        "severity": "medium",
+        "note": "Receivables $81.0bn, DSO 64 days, inventory $39.7bn at Q3 FY2027. Continued receivables growth ahead of revenue would signal channel or collection stress.",
+        "evidence": "S4 p.1; S2 p.6, p.8"
+      },
+      {
+        "name": "Valuation and beta",
+        "severity": "medium",
+        "note": "The model uses a 16.79% WACC from a 2.36 regression beta; a beta of 1.9 would lift base value to about $202 per share and a beta of 1.5 to about $230. The share price has fallen from a 52-week high of $243.37 to $141.22.",
+        "evidence": "S6; S2 p.41"
+      },
+      {
+        "name": "Model limitation: no buyback row",
+        "severity": "medium",
+        "note": "The fixed Lorn model has no share-repurchase line; forecast cash accumulates to $1.7tn by FY2031E and shares are held flat. This overstates forecast cash and interest income and understates EPS growth from buybacks. The unlevered DCF is not affected.",
+        "evidence": "Model design; S1 p.43; S2 p.8"
+      }
+    ],
+    "thesis": {
+      "bull": "AI infrastructure spending continues to grow through FY2028; NVIDIA holds its share; gross margin stays near 73% and the model's base revenue reaches $1.06tn by FY2031. A beta closer to 1.6-1.9 would produce values of $202-230.",
+      "base": "Revenue grows 45% in FY2028 and decelerates to 12% by FY2031; gross margin 72-73%; EBIT margin about 65%; WACC 16.79%; exit multiple 14x; value $177.00.",
+      "bear": "AI capex digests, growth slows faster, gross margin falls 250bp, the terminal multiple is 11x and terminal growth is 2.5%; value $107.50.",
+      "variant": "At $141.22 the market capitalises NVIDIA at about 12.1x FY2027E EV/EBITDA and 14.9x FY2027E EPS (model forecasts). Our base case discounts unlevered cash flow at 16.79% and blends a 14x terminal exit multiple with 3% perpetuity growth; the weighted target of $176.80 implies 25.2% upside. The variant view is that the market is pricing a permanent decline in returns on capital and a high probability of the governance and China risks, while the filing evidence shows gross margin near 73-75% and third-quarter revenue growth of 103%. The base case itself is conservative against sell-side consensus FY2027 revenue of $423.2bn (it matches) but assumes sharp deceleration thereafter."
+    }
+  },
+  "assumptions": {
+    "drivers": {
+      "revenueGrowth": [
+        0.9621,
+        0.45,
+        0.3,
+        0.18,
+        0.12
+      ],
+      "grossMargin": [
+        0.7386,
+        0.72,
+        0.725,
+        0.73,
+        0.73
+      ],
+      "sgaPctRev": [
+        0.014,
+        0.0145,
+        0.014,
+        0.0135,
+        0.013
+      ],
+      "rndPctRev": [
+        0.0714,
+        0.07,
+        0.068,
+        0.066,
+        0.065
+      ],
+      "otherOpexPctRev": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "daPctRev": [
+        0.0115,
+        0.0135,
+        0.0155,
+        0.017,
+        0.018
+      ],
+      "capexPctRev": [
+        0.0268,
+        0.031,
+        0.033,
+        0.035,
+        0.036
+      ],
+      "taxRate": [
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17
+      ],
+      "dso": [
+        64.0,
+        64.0,
+        63.0,
+        62.0,
+        62.0
+      ],
+      "dio": [
+        124.0,
+        118.0,
+        112.0,
+        108.0,
+        105.0
+      ],
+      "dpo": [
+        66.0,
+        64.0,
+        62.0,
+        60.0,
+        60.0
+      ],
+      "interestRateDebt": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "interestYieldCash": [
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035
+      ],
+      "payoutRatio": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "sharesOutstanding": [
+        24186.0,
+        24186.0,
+        24186.0,
+        24186.0,
+        24186.0
+      ]
+    },
+    "terminal": {
+      "growthRate": 0.03,
+      "exitMultiple": 14.0,
+      "gordonWeight": 0.5,
+      "exitWeight": 0.5
+    },
+    "waccInputs": {
+      "riskFree": 0.0498,
+      "erp": 0.05,
+      "beta": 2.36,
+      "costOfDebtPreTax": 0.0444,
+      "sharePrice": 141.22,
+      "dilutedShares": 24186.0
+    },
+    "thresholds": {
+      "buyUpside": 0.15,
+      "sellUpside": -0.1
+    }
+  },
+  "peers": [
+    {
+      "ticker": "AMD",
+      "exchange": "US",
+      "name": "Advanced Micro Devices, Inc.",
+      "price": 512.84,
+      "shares": 1660.0,
+      "netDebt": -6570.0,
+      "revenue": 45440.0,
+      "ebitda": 11140.0,
+      "eps": 4.61,
+      "bvps": 41.7,
+      "dps": 0.0,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "AVGO",
+      "exchange": "US",
+      "name": "Broadcom Inc.",
+      "price": 391.05,
+      "shares": 4776.0,
+      "netDebt": 28770.0,
+      "revenue": 106530.0,
+      "ebitda": 63880.0,
+      "eps": 9.31,
+      "bvps": 23.51,
+      "dps": 2.88,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "TSM",
+      "exchange": "US",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited (ADR)",
+      "price": 355.06,
+      "shares": 4675.0,
+      "netDebt": -92480.0,
+      "revenue": 155160.0,
+      "ebitda": 112970.0,
+      "eps": 14.72,
+      "bvps": 42.34,
+      "dps": 4.46,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "ASML",
+      "exchange": "US",
+      "name": "ASML Holding N.V. (ADR)",
+      "price": 1434.43,
+      "shares": 375.2,
+      "netDebt": -12280.0,
+      "revenue": 44980.0,
+      "ebitda": 18440.0,
+      "eps": 37.32,
+      "bvps": 65.63,
+      "dps": 7.91,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "MU",
+      "exchange": "US",
+      "name": "Micron Technology, Inc.",
+      "price": 806.37,
+      "shares": 1135.0,
+      "netDebt": -114390.0,
+      "revenue": 183160.0,
+      "ebitda": 155850.0,
+      "eps": 110.85,
+      "bvps": 162.43,
+      "dps": 0.6,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "MRVL",
+      "exchange": "US",
+      "name": "Marvell Technology, Inc.",
+      "price": 175.2,
+      "shares": 878.2,
+      "netDebt": 1370.0,
+      "revenue": 10530.0,
+      "ebitda": 3150.0,
+      "eps": 1.6,
+      "bvps": 21.71,
+      "dps": 0.24,
+      "source": "S6; S7"
+    },
+    {
+      "ticker": "QCOM",
+      "exchange": "US",
+      "name": "QUALCOMM Incorporated",
+      "price": 168.85,
+      "shares": 1070.0,
+      "netDebt": 8310.0,
+      "revenue": 43120.0,
+      "ebitda": 10620.0,
+      "eps": 12.7,
+      "bvps": 28.36,
+      "dps": 3.68,
+      "source": "S6; S7"
+    }
+  ],
+  "valuation": {
+    "method": "Probability-weighted scenario DCF (blended Gordon growth and exit multiple), cross-checked against peer multiples",
+    "currency": "USD",
+    "currentPrice": 141.22,
+    "perShare": {
+      "dcf": 177.0029,
+      "comps": 239.0092
+    },
+    "scenarios": [
+      {
+        "name": "Bear",
+        "probability": 0.3,
+        "value": 107.5025
+      },
+      {
+        "name": "Base",
+        "probability": 0.5,
+        "value": 177.0029
+      },
+      {
+        "name": "Bull",
+        "probability": 0.2,
+        "value": 280.2282
+      }
+    ],
+    "priceTarget": 176.7978,
+    "rating": "BUY",
+    "upside": 0.251932,
+    "wacc": 0.16792,
+    "waccDetail": {
+      "costOfEquity": 0.1678,
+      "afterTaxCostOfDebt": 0.036852,
+      "marketCap": 3415546.92,
+      "netDebt": -3136.0,
+      "enterpriseValue": 3412410.92,
+      "equityWeight": 1.000919,
+      "debtWeight": -0.000919
+    },
+    "scenarioDeltas": {
+      "Bear": {
+        "revenueGrowth": -0.1,
+        "grossMargin": -0.025,
+        "sgaPctRev": 0.005,
+        "terminalGrowth": -0.005,
+        "exitMultiple": -3.0,
+        "probability": 0.3
+      },
+      "Base": {
+        "revenueGrowth": 0.0,
+        "grossMargin": 0.0,
+        "sgaPctRev": 0.0,
+        "terminalGrowth": 0.0,
+        "exitMultiple": 0.0,
+        "probability": 0.5
+      },
+      "Bull": {
+        "revenueGrowth": 0.1,
+        "grossMargin": 0.015,
+        "sgaPctRev": -0.002,
+        "terminalGrowth": 0.005,
+        "exitMultiple": 3.0,
+        "probability": 0.2
+      }
+    },
+    "notes": "Target is the probability-weighted average of the Bear, Base and Bull per-share DCF values: 0.30 x 107.5025 + 0.50 x 177.0029 + 0.20 x 280.2282 = 176.7978. Upside 25.19% exceeds the 15% BUY threshold. Net debt in the WACC and equity bridge uses cash and cash equivalents of $10.6bn less long-term debt of $7.5bn (the model's BS row 18 excludes $1.0bn of short-term notes inside other current liabilities). Comps implied value of 239.01 applies trailing peer medians to FY2027E target metrics; it is distorted upward by 96% FY2027 revenue growth and is not used to set the target.",
+    "compsDetail": {
+      "medians": {
+        "pe": 38.44,
+        "ev_rev": 11.69,
+        "ev_ebitda": 28.52,
+        "pb": 8.39
+      },
+      "methods": {
+        "ev_ebitda": 332.23,
+        "pe": 365.04,
+        "ev_rev": 204.96,
+        "pb": 53.81
+      },
+      "targetBvps": 6.414,
+      "note": "Trailing peer medians applied to FY2027E target metrics; target BVPS uses FY2026 equity / diluted shares."
+    }
+  },
+  "priorRun": null,
+  "gaps": [
+    {
+      "area": "Model structure and buybacks",
+      "detail": "The fixed 12-tab model has no share-repurchase or marketable-securities row. FY2026-FY2027 buybacks of $40-61bn are in historical other-financing only; forecast buybacks are zero and diluted shares are held at 24,186m. Cash and marketable securities sit in other current assets and are held flat in forecasts; the WACC and equity bridge use cash and cash equivalents only.",
+      "impact": "Forecast cash of $1.74tn by FY2031E and interest income are overstated; EPS growth is understated relative to a model with buybacks. DCF enterprise value is unaffected because it is unlevered."
+    },
+    {
+      "area": "Segment forecasting",
+      "detail": "The Revenue tab grows both reportable segments at the group rate; no separate Compute & Networking and Graphics drivers.",
+      "impact": "Segment mix is fixed at the FY2026 level in the forecast; a Graphics recovery or Data Center slowdown would not show in the segment build."
+    },
+    {
+      "area": "Quarterly consensus",
+      "detail": "Only the FY2027E consensus (revenue $423.2bn, EPS $9.65, 56 analysts) was available from a free source; FY2028-FY2031 consensus was not accessible.",
+      "impact": "The later forecast years are the analyst's assumptions, not a consensus comparison."
+    },
+    {
+      "area": "Peer data",
+      "detail": "Peer multiples use trailing twelve-month metrics from Stock Analysis (retrieved 19 December 2026); forward estimates for peers were not available. ARM is excluded from the seven-peer set because its IP-licensing model and 220x trailing P/E distort the median.",
+      "impact": "The comps implied value is not comparable with a forward-growth company; it is presented but not used to set the target."
+    },
+    {
+      "area": "Segments and geography",
+      "detail": "FY2026 10-K reports two reportable segments (Compute & Networking, Graphics) but revenue by market platform and geography only for quarterly disclosure; FY2026 Data Center revenue is not separately stated in the annual report's segment table.",
+      "impact": "Market-platform analysis uses Q3 FY2027 disclosures only."
+    },
+    {
+      "area": "ESG assurance",
+      "detail": "No third-party assurance statement for sustainability data was reviewed.",
+      "impact": "ESG findings are limited to governance and export-control disclosures in the filings."
+    }
+  ],
+  "checks": {}
+}

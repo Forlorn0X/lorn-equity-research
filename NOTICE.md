@@ -28,6 +28,7 @@ Attribution is for ideas. If a future version copies actual code from any of the
 
 ## This package
 
+- Licence scope: the MIT licence in `LICENSE` covers the skill's own code and text. The source skills and repositories that informed its design are attributed above and remain under their own licences. Nothing produced with this skill is investment, legal, tax or accounting advice.
 - Code in `scripts/` and tests in `tests/`: original, written for Lorn Equity Research.
 - Text in `SKILL.md`, `references/`, `assets/`: original synthesis; standard accounting identities and public regulatory terminology (SEC, OJK, IDX) are used descriptively.
 - `examples/acme/` is entirely synthetic. Acme Instruments Inc. is not a real company; its filings, page numbers, prices and peers are invented for testing and must never be presented as real research.

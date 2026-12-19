@@ -7,9 +7,13 @@
 
 **Filings in. An auditable equity research bundle out.**
 
-Lorn Equity Research is an open-source Agent Skill (a folder of instructions and Python tools an AI coding agent can load) that turns raw company filings into equity research you can check line by line. Give it a US 10-K or 10-Q, or an Indonesian company's annual report or financial statements from the Indonesia Stock Exchange (IDX). It extracts the evidence first, writes one structured `analysis.json`, builds a live 12-tab Excel model, values the business with a scenario-based discounted cash flow (DCF) and a peer cross-check, then packages the result as a detailed report, a plain-language brief, a filing digest, seven charts and PDFs. It is built to run in Claude Code, Codex, OpenCode, Hermes and Antigravity. No paid connector or API key is required.
+Lorn Equity Research is an open-source Agent Skill (a folder of instructions and Python tools an AI coding agent can load) that turns raw company filings into equity research you can check line by line. Give it a US 10-K or 10-Q, or an Indonesian company's annual report or financial statements from the Indonesia Stock Exchange (IDX). It extracts the evidence first, writes one structured `analysis.json`, builds a live 12-tab Excel model, values the business with a scenario-based discounted cash flow (DCF) and a peer cross-check, then packages the result as a detailed report, a plain-language brief, a filing digest, seven charts and PDFs. It is built to run in any AI agent that can load a skill folder (Markdown instructions plus Python tools), such as Claude Code, Codex, OpenCode, Hermes or Antigravity. No paid connector or API key is required.
 
 **The rule that shapes everything:** never invent a number. Historical figures trace to a source page or table; missing evidence becomes an explicit gap, and a hard gate stops the run rather than filling the hole with a guess.
+
+![Page 1 of the NVDA detailed report: rating, probability-weighted target and summary table](docs/screenshots/nvda-detailed-report-page1.png)
+
+*Page 1 of a real run's detailed report (NVDA, 19 December 2026). The full bundle is in [Real sample output](#real-sample-output).*
 
 ## What one run produces
 
@@ -44,6 +48,16 @@ All deliverables are written in English. The rating rule is fixed: **BUY** when 
 
 In the example workbook the master check (`Checks!B5`) reads TRUE, and the model lands on BUY with a $54.01 probability-weighted target against a $28.00 share price. That is a test of the plumbing, not a stock idea.
 
+### Real sample output
+
+A dated demonstration, not a stock pick: **NVIDIA Corporation (NVDA)**, run on **19 December 2026** from public SEC filings and market data as of the 18 December 2026 close. The BUY rating and USD 176.80 probability-weighted target are the model's output at that date, not a current recommendation. It is not investment advice, and figures may be stale.
+
+- [Detailed report (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.md)
+- [Plain-language brief (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.md)
+- [Filing digest (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.md)
+- [Live Excel model](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Model_20261219.xlsx) and [analysis.json](examples/nvda/Lorn_NVDA_20261219/analysis.json)
+- [Seven-chart pack](examples/nvda/Lorn_NVDA_20261219/charts)
+
 ## Install in your agent
 
 The easiest way: let your agent do it. Paste this into Claude Code, Codex, OpenCode, Hermes or Antigravity:
@@ -60,7 +74,7 @@ Then ask for research in plain language:
 - "Use Lorn Equity Research to update NVDA coverage with the latest 10-Q."
 - "Digest this IDX financial statement PDF for TLKM."
 
-If your agent does not know where its skills folder is, give it the destination below, or copy the folder there yourself:
+If your agent does not know where its skills folder is, give it the destination below, or copy the folder there yourself (these are the common locations; any AI agent that reads a skills folder works, and each guide points at `SKILL.md` as the entry point):
 
 | Agent | Copy or clone into | Guide |
 |---|---|---|

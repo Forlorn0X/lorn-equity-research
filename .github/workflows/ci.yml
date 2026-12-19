@@ -61,3 +61,12 @@ jobs:
           python scripts/validate_model.py
           examples/acme/Lorn_ACME_20261218/analysis.json
           examples/acme/Lorn_ACME_20261218/Lorn_ACME_Model_20261218.xlsx
+
+      - name: Check NVDA sample outputs
+        run: python scripts/check_outputs.py examples/nvda/Lorn_NVDA_20261219
+
+      - name: Validate NVDA sample model
+        run: >-
+          python scripts/validate_model.py
+          examples/nvda/Lorn_NVDA_20261219/analysis.json
+          examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Model_20261219.xlsx

@@ -235,6 +235,6 @@ Read the reference that matches the phase before doing the work; do not load all
 
 ## Portability
 
-The skill uses Markdown, JSON and Python only. No slash commands, no Claude-only frontmatter, no MCP requirement, no Office JS. Install notes for Claude Code, Codex, OpenCode, Hermes and Antigravity are in `references/install/`. The same folder works as a repository skill or a personal skill; keep the directory name `lorn-equity-research`.
+The skill uses Markdown, JSON and Python only. No slash commands, no Claude-only frontmatter, no MCP requirement, no Office JS. It runs in any AI agent that can load a skill folder; setup notes for Claude Code, Codex, OpenCode, Hermes and Antigravity are in `references/install/`. The same folder works as a repository skill or a personal skill; keep the directory name `lorn-equity-research`.
 
 *Research and educational analysis only — not investment advice.*
