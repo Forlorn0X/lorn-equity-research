@@ -134,6 +134,22 @@ def check_package(req: dict) -> dict:
             "importable": spec is not None, "installed": version}
 
 
+def _import_error(module: str) -> str | None:
+    """Import ``module`` in a child process and return the error text, or None when it imports.
+
+    A child process is used so a broken optional package (or one that prints on import)
+    cannot pollute this process or crash the report.
+    """
+    code = f"import importlib, sys\ntry:\n    importlib.import_module({module!r})\nexcept BaseException as exc:\n    print(type(exc).__name__ + ': ' + str(exc)[:300])\n    sys.exit(1)\n"
+    try:
+        proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return f"{type(exc).__name__}: {exc}"
+    if proc.returncode == 0:
+        return None
+    return ((proc.stdout or "") + (proc.stderr or "")).strip().splitlines()[-1] if ((proc.stdout or "") + (proc.stderr or "")).strip() else f"import exited {proc.returncode}"
+
+
 def find_libreoffice() -> str | None:
     """Locate ``soffice`` the same way recalc.py does, plus the usual install folders."""
     for exe in ("soffice", "soffice.exe", "libreoffice"):
@@ -222,6 +238,11 @@ def capability_report(requirements: Path | None = None, deep_ocr: bool = False, 
     if not reqs:
         raise BadInput(f"requirements file has no packages: {req_path}")
     packages = [check_package(r) for r in reqs]
+    for p in packages:
+        # A dist-info can exist while its import package is empty or broken (e.g. pymupdf4llm 2.0
+        # on Python 3.10 installs metadata only).  Verify the import itself for every required package.
+        p["import_error"] = _import_error(p["module"]) if p["importable"] else None
+        p["importable"] = p["importable"] and p["import_error"] is None
     for extra in extras or []:
         packages.append(extra)
     missing = [p for p in packages if p.get("required", True) and not p["importable"]]
