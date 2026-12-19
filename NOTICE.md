@@ -10,6 +10,22 @@ Lorn Equity Research is an original, self-contained skill. Its design drew on th
 
 No source code, prompts or text from those skills are reproduced verbatim in this package. Where the licences require attribution or licence notices to accompany derivative distribution, the originals' own licence files remain in their folders; anyone redistributing Lorn together with material from those skills must comply with those licences (Apache 2.0 NOTICE requirements; MIT copyright notice).
 
+## Finance repositories whose ideas informed the sub-skills
+
+Added 2026-12-20. The sub-skills absorb methodology and documentation ideas only. No repository is vendored, cloned into this package, or required at runtime, and none of its code is copied. Each licence below was checked against the repository's own licence file on the date of writing; the URL is the one checked.
+
+| Repository | Licence (verified) | What informed Lorn |
+|---|---|---|
+| [Microsoft Qlib](https://github.com/microsoft/qlib) | MIT | Factor evaluation conventions in `lorn-factor-eval`: point-in-time discipline, label/horizon alignment, IC / RankIC / ICIR, factor decay, cost-aware backtest framing, the lookahead checklist. |
+| [Microsoft RD-Agent](https://github.com/microsoft/RD-Agent) | MIT | The hypothesis → experiment → evaluate → record loop, one change at a time, keeping failed experiments, in `lorn-factor-eval`. |
+| [Goldman Sachs gs-quant](https://github.com/goldmansachs/gs-quant) | Apache-2.0 | Date arithmetic and day-count conventions, entity-name normalisation and scenario-stress framing for the conditional `lorn-risk-analytics` sub-skill (documented, not built). |
+| [Man Group ArcticDB](https://github.com/man-group/ArcticDB) | Business Source License 1.1, converting to Apache-2.0 for each version two years after its release (see the repo's `LICENSE.txt`) | Content-addressed, versioned snapshots of inputs and the "a run is reproducible from its snapshot id" idea, in `lorn-data-versioning`. No ArcticDB code or dependency is used; snapshots are plain JSON with SHA-256. |
+| [Man Group D-Tale](https://github.com/man-group/dtale) | LGPL-2.1 | Only the "profile columns before modelling" idea, as a three-line tip in `references/data-sourcing.md`. |
+| [JPMorgan Chase python-training](https://github.com/jpmorganchase/python-training) | Apache-2.0 | Nothing. Reviewed and deliberately not used: general Python pedagogy that adds nothing to a finance skill. Listed so the review is on record. |
+| [Jane Street agent_skills](https://github.com/janestreet/agent_skills) | MIT | How a good skill is shaped: narrow trigger, one job, explicit input/output contract, worked example, failure modes. Applied to how the sub-skills are written. |
+
+Attribution is for ideas. If a future version copies actual code from any of these repositories, that code must keep its original licence and copyright notice, and the BSL term of ArcticDB requires extra care on redistribution.
+
 ## This package
 
 - Code in `scripts/` and tests in `tests/`: original, written for Lorn Equity Research.

@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "asOf": "2026-12-18",
+  "currency": "USD",
+  "sharePrice": 42.5,
+  "dilutedShares": 10.0,
+  "note": "Invented quote for the demo fixture only."
+}

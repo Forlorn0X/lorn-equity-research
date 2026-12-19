@@ -22,6 +22,8 @@ Use the highest rung that answers the question. Never let a lower rung silently 
 - Per-share data are always in currency units, not scaled.
 - Round for presentation only, never in the model inputs.
 
+**Column-profile tip (3 lines).** Before trusting any peer or vendor table, profile each column: `python -c "import pandas as pd; d=pd.read_csv('peers.csv'); print(d.dtypes); print(d.describe(include='all').T)"`. Check `dtype` per column (a number read as `object` means a stray label or a thousands separator), `min`/`max` for a scale error (IDR million vs billion is a 1,000x jump), and `count` for blanks before any ranking runs.
+
 ## Missing data
 
 A missing item is a `gaps[]` entry with three fields: `area`, `detail`, `impact`. Examples:

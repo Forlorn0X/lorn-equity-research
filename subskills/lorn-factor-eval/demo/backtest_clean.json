@@ -1,0 +1,44 @@
+{
+  "schema": "lorn.backtest-hygiene/1.0",
+  "name": "synthetic_revision_top_half",
+  "status": "PASS",
+  "passed": 7,
+  "failed": 0,
+  "rules": [
+    {
+      "rule": "period_defined",
+      "status": "PASS",
+      "detail": "period 2025-01-02 to 2025-06-30"
+    },
+    {
+      "rule": "data_history_covers_lookback",
+      "status": "PASS",
+      "detail": "data 2024-01-02 to 2025-06-30 covers the period with 366 calendar day(s) before start for 20 lookback bar(s)"
+    },
+    {
+      "rule": "rebalance_within_data_frequency",
+      "status": "PASS",
+      "detail": "weekly rebalance every 5 bar(s) on daily data"
+    },
+    {
+      "rule": "costs_declared",
+      "status": "PASS",
+      "detail": "commission 5 bps + slippage 10 bps + borrow 0 bps = 15 bps"
+    },
+    {
+      "rule": "no_same_bar_trade",
+      "status": "PASS",
+      "detail": "execution lag 1 bar(s) after the signal"
+    },
+    {
+      "rule": "universe_point_in_time",
+      "status": "PASS",
+      "detail": "universe defined as of 2024-12-31, on or before period start 2025-01-02"
+    },
+    {
+      "rule": "delisted_names_retained",
+      "status": "PASS",
+      "detail": "delisting.retain_delisted is true"
+    }
+  ]
+}

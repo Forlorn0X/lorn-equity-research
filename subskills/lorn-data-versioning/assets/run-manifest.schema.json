@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lorn.example/schemas/run-manifest.schema.json",
+  "title": "Lorn run manifest (lorn.run-manifest/1)",
+  "description": "Links a run's snapshot_id to the outputs present in the run folder when the manifest was written. Outputs are relative paths, strictly sorted; sources/**, snapshots/**, .lorn/**, __pycache__/**, *.tmp, the snapshot file and the manifest itself are never listed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "snapshot_id", "snapshot_file", "snapshot_file_sha256", "output_count", "total_bytes", "outputs"],
+  "properties": {
+    "schema": {"const": "lorn.run-manifest/1"},
+    "snapshot_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "snapshot_file": {
+      "type": "string",
+      "pattern": "^(snapshot\\.json|snapshots/.+)$",
+      "description": "Relative path of the snapshot file inside the run folder."
+    },
+    "snapshot_file_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the snapshot file's bytes as written."
+    },
+    "output_count": {"type": "integer", "minimum": 1, "description": "Must equal outputs length."},
+    "total_bytes": {"type": "integer", "minimum": 0, "description": "Must equal the sum of outputs[].size_bytes."},
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Strictly sorted by path; no duplicates.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "lorn.run-manifest/1",
+  "snapshot_id": "sha256:7561e596ba67801cd6b4d8073b216b4216e3c464fbd241017d965bc578b80a84",
+  "snapshot_file": "snapshot.json",
+  "snapshot_file_sha256": "f89c190b328034a72ed5ba1bdff2681996d35812d63a2db83c1af56c4a4ecf73",
+  "output_count": 3,
+  "total_bytes": 1111,
+  "outputs": [
+    {
+      "path": "Lorn_DEMO_Plain_Brief_2026-12-18.md",
+      "sha256": "8a92eadbe6bfe039a4155bb79fe5161aa0020800d1c5257239c4ace7180be429",
+      "size_bytes": 352
+    },
+    {
+      "path": "analysis.json",
+      "sha256": "4c891a658e2af2477c87df9e89556bd15eff086a1bf3bd114b71bc27db9c0caf",
+      "size_bytes": 409
+    },
+    {
+      "path": "notes/run_notes.md",
+      "sha256": "2fe5198a6a4a9dd7303bb26dd5d6dda007c22ee47652491e077128678778fcd5",
+      "size_bytes": 350
+    }
+  ]
+}

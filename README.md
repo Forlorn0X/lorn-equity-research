@@ -156,6 +156,19 @@ A run continues without asking for approval unless a hard gate fails: missing cr
 | `model-only` | Only the Excel workbook and validation are wanted |
 | `step-by-step` | You want to review each phase before the next one |
 
+## Sub-skills (loaded only when the task needs them)
+
+The main router stays the only always-loaded file. A sub-skill is a small, separate skill that loads only when its trigger matches; the full pipeline never loads one by default. The index with triggers and do-not-load conditions is `references/core-subskills.md`.
+
+| Sub-skill | Ask for it when | What it does |
+|---|---|---|
+| `lorn-factor-eval` | You want to know whether a factor or signal works, or want a backtest config checked | IC, RankIC, ICIR, factor decay and coverage on a tidy panel; PASS/FAIL hygiene rules; an append-only experiment log |
+| `lorn-data-versioning` | Runs repeat on the same inputs, or a prior run must be reproduced | SHA-256 snapshot id of the inputs, a run manifest linking it to outputs, `--verify` tamper check |
+| Peer screen (`scripts/peer_screen.py`) | You are screening peers or checking a peer set for mixed currencies or periods | Ranks peers on aligned metrics with a tier and reason per peer; refuses mixed currencies without a dated FX table and never imputes |
+| `lorn-risk-analytics` | A name has material derivatives or rate exposure | Not built yet: a documented stub with its trigger |
+
+Each built sub-skill lives twice: as a sibling folder (`../lorn-factor-eval/`) and inside this skill (`subskills/lorn-factor-eval/`), so it can be found relative to the router and loaded by the agent. To evaluate a factor, for example, ask "is this momentum factor worth using?" and the agent loads `lorn-factor-eval` instead of the modelling pipeline.
+
 ## Repository map
 
 ```text
@@ -175,6 +188,7 @@ Lorn Equity Research/
 |   |-- analysis-lenses.md, financial-model-spec.md, valuation-methods.md
 |   |-- report-standard.md, brief-standard.md, filing-digest-standard.md, update-standard.md
 |   |-- peer-screen.md, risk-and-compliance.md
+|   |-- core-subskills.md     index of the sub-skills: triggers, do-not-load rules, status
 |   |-- batch-pipeline.md     opt-in batch fast path: flags, gates, exit codes, marker format
 |   |-- sector-packs/         banks.md, insurers.md, reits.md
 |   `-- install/              claude-code.md, codex.md, opencode.md, hermes.md, antigravity.md
@@ -187,6 +201,7 @@ Lorn Equity Research/
 |   |-- build_charts.py       seven-chart PNG pack
 |   |-- render_pdf.py         Markdown to styled PDF via headless Chrome, Edge or Chromium
 |   |-- update_run.py         diff two analysis.json runs into an update note
+|   |-- peer_screen.py       rank peers on aligned metrics; tier + reason per peer
 |   |-- check_outputs.py      bundle completeness and traceability check
 |   |-- lint_skill.py         portability and structure lint for the skill itself
 |   |-- _step.py              private helper shared by the batch steps (marker, cache, polite HTTP)
@@ -195,6 +210,7 @@ Lorn Equity Research/
 |   |-- extract_facts.py      batch: XBRL + page text -> facts.csv / quotes.json with page citations and spot-check
 |   |-- explore.py            batch: Python DCF replica, parity gate, assumption grid, solver
 |   `-- pipeline.py           batch: build | docs | ship with gates and one @@lorn-step marker per call
+|-- subskills/                lorn-factor-eval/, lorn-data-versioning/ (twins of the sibling folders)
 |-- tests/                    pytest suite and synthetic fixtures
 `-- examples/acme/            synthetic complete run and synthetic update run
 ```
@@ -230,7 +246,7 @@ CI (GitHub Actions, Linux and Windows) runs all four commands above on every pus
 
 ## Licence, credits and disclaimer
 
-MIT for this skill's own code and text; see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) records the three source skills whose ideas informed this package (`cc-equity-research` by prof-little-bear, `claude-equity-research` by carolinacherry, `financial-services` by Anthropic) and their declared licences; no source code, prompts or text from them is reproduced verbatim.
+MIT for this skill's own code and text; see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) records the three source skills whose ideas informed this package (`cc-equity-research` by prof-little-bear, `claude-equity-research` by carolinacherry, `financial-services` by Anthropic), the seven finance repositories whose methodology shaped the sub-skills (Qlib, RD-Agent, gs-quant, ArcticDB, D-Tale, JPMorgan python-training, Jane Street agent_skills) with each verified licence, and their declared licences; no source code, prompts or text from them is reproduced verbatim.
 
 Third-party Python packages are not bundled; install them from `requirements.txt`. `NOTICE.md` lists their licences and flags that PyMuPDF is AGPL-3.0 or commercial, which matters if you redistribute software that includes it.
 

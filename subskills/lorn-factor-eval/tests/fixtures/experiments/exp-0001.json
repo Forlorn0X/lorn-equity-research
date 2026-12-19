@@ -1,0 +1,15 @@
+{
+  "id": "exp-0001",
+  "date": "2025-01-10",
+  "hypothesis": "Ranking synthetic panel names on earnings_revision predicts 1-day forward returns.",
+  "change": "Baseline: cross-sectional rank of earnings_revision; long the top half, 1-day horizon.",
+  "data_snapshot": "factors-v1:2025-01-02..2025-01-07",
+  "metrics": {
+    "mean_ic": 0.968692,
+    "mean_rank_ic": 0.957143,
+    "icir": 93.481815,
+    "n_dates": 4
+  },
+  "verdict": "promising",
+  "notes": "Only 4 decision dates: direction is consistent on every date, but ICIR is a descriptive ratio here, not evidence of a durable premium."
+}

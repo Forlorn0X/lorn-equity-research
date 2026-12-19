@@ -1,0 +1,15 @@
+{
+  "name": "synthetic_revision_top_half",
+  "period": {"start": "2025-01-02", "end": "2025-06-30"},
+  "data": {"start": "2024-01-02", "end": "2025-06-30", "frequency": "daily"},
+  "lookback": {"bars": 20},
+  "rebalance": {"frequency": "weekly", "every_bars": 5},
+  "signal": {"horizon_bars": 5, "execution_lag_bars": 1},
+  "costs": {"commission_bps": 5.0, "slippage_bps": 10.0, "borrow_bps": 0.0},
+  "universe": {
+    "point_in_time": true,
+    "as_of": "2024-12-31",
+    "definition": "Synthetic panel names listed on the exchange on as_of with 60 trading days of history"
+  },
+  "delisting": {"retain_delisted": true, "handling": "last close, then zero return after delisting"}
+}

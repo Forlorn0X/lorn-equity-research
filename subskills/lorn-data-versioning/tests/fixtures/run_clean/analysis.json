@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0",
+  "synthetic": true,
+  "company": {"name": "Fixture Clean Co", "ticker": "FIX", "exchange": "US", "currency": "USD", "units": "millions"},
+  "run": {"date": "2026-12-18", "mode": "full"}
+}

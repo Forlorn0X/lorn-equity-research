@@ -1,0 +1,16 @@
+ticker,exchange,currency,period_end,metric,value,source
+AMRT,JK,IDR,2025-12-31,ev_ebitda,5.51,AMRT FIXED model comps
+AMRT,JK,IDR,2025-12-31,pe,18.4,AMRT FIXED model comps
+AMRT,JK,IDR,2025-12-31,roe,17.6,AMRT FIXED model BS
+MIDI,JK,IDR,2025-12-31,ev_ebitda,4.20,StockAnalysis snapshot
+MIDI,JK,IDR,2025-12-31,pe,14.1,StockAnalysis snapshot
+MIDI,JK,IDR,2025-12-31,roe,21.0,StockAnalysis snapshot
+ACES,JK,IDR,2025-12-31,ev_ebitda,6.80,StockAnalysis snapshot
+ACES,JK,IDR,2025-12-31,pe,22.5,StockAnalysis snapshot
+ACES,JK,IDR,2025-12-31,roe,12.4,StockAnalysis snapshot
+RALS,JK,IDR,2025-12-31,ev_ebitda,5.10,StockAnalysis snapshot
+RALS,JK,IDR,2025-12-31,pe,16.9,StockAnalysis snapshot
+RALS,JK,IDR,2025-12-31,roe,14.8,StockAnalysis snapshot
+MAPI,JK,IDR,2025-12-31,ev_ebitda,7.40,StockAnalysis snapshot
+MAPI,JK,IDR,2025-12-31,pe,25.2,StockAnalysis snapshot
+MAPI,JK,IDR,2025-12-31,roe,9.9,StockAnalysis snapshot

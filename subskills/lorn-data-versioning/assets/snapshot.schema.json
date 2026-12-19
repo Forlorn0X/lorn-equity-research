@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lorn.example/schemas/snapshot.schema.json",
+  "title": "Lorn input snapshot (lorn.snapshot/1)",
+  "description": "Content-addressed snapshot of a run folder's analysis.json and every file under sources/. The snapshot_id is 'sha256:' + SHA-256 of the UTF-8 payload built from the files sorted by path: for each file, path + NUL + sha256 + LF. Documents are canonical JSON: 2-space indent, UTF-8, LF newline, no timestamps and no absolute paths.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "algorithm", "snapshot_id", "file_count", "total_bytes", "files"],
+  "properties": {
+    "schema": {"const": "lorn.snapshot/1"},
+    "algorithm": {"const": "sha256"},
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 over the sorted (path, sha256) list in canonical line form."
+    },
+    "file_count": {"type": "integer", "minimum": 2, "description": "Must equal files length: analysis.json plus at least one file under sources/."},
+    "total_bytes": {"type": "integer", "minimum": 0, "description": "Must equal the sum of files[].size_bytes."},
+    "files": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Strictly sorted by path; no duplicates. Paths are relative, forward-slash, with no '.' or '..' segments.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(analysis\\.json|sources/[^\\\\\\r\\n\\u0000]+)$",
+            "description": "analysis.json or a file below sources/."
+          },
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

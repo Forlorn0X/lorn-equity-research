@@ -1,0 +1,15 @@
+{
+  "id": "exp-0003",
+  "date": "2025-01-13",
+  "hypothesis": "A 20-day holding period keeps the earnings_revision signal after 15 bps of declared costs.",
+  "change": "Extend the horizon from 1 and 5 days to 20 days and add the declared cost assumption before scoring.",
+  "data_snapshot": "factors-v1:2025-01-02..2025-01-07",
+  "metrics": {
+    "cost_bps": 15,
+    "mean_ic_5d": 0.930275,
+    "n_dates": 4,
+    "panel_max_horizon_days": 5
+  },
+  "verdict": "inconclusive",
+  "notes": "The panel has no 20-day forward return yet, so the cost question is untested. Extend the panel before running this trial; do not read this as support."
+}

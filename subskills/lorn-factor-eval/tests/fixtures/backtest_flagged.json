@@ -1,0 +1,15 @@
+{
+  "name": "flagged_rebalancing_august_hindsight",
+  "period": {"start": "2025-01-02", "end": "2025-06-30"},
+  "data": {"start": "2025-01-02", "end": "2025-05-30", "frequency": "monthly"},
+  "lookback": {"bars": 20},
+  "rebalance": {"frequency": "daily", "every_bars": 1},
+  "signal": {"horizon_bars": 1, "execution_lag_bars": 0},
+  "costs": {"commission_bps": 0.0, "slippage_bps": 0.0, "borrow_bps": 0.0},
+  "universe": {
+    "point_in_time": false,
+    "as_of": "2025-07-15",
+    "definition": ""
+  },
+  "delisting": {"retain_delisted": false, "handling": "drop delisted names from history"}
+}

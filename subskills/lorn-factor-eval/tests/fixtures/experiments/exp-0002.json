@@ -1,0 +1,15 @@
+{
+  "id": "exp-0002",
+  "date": "2025-01-10",
+  "hypothesis": "Price momentum adds a positive 5-day signal on top of earnings revision in the synthetic panel.",
+  "change": "Add price_momentum exposure at the 5-day horizon alongside earnings_revision.",
+  "data_snapshot": "factors-v1:2025-01-02..2025-01-07",
+  "metrics": {
+    "mean_ic": -0.111324,
+    "mean_rank_ic": -0.121428,
+    "icir": -0.193875,
+    "n_dates": 4
+  },
+  "verdict": "rejected",
+  "notes": "Mean IC and RankIC are negative at both horizons and the sign flips by date; do not retry unchanged. Kept on file so the same idea is not rediscovered as new."
+}

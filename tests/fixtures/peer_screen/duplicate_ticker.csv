@@ -1,0 +1,4 @@
+ticker,exchange,currency,period_end,metric,value,source
+AMRT,JK,IDR,2025-12-31,ev_ebitda,5.51,AMRT FIXED model comps
+MIDI,JK,IDR,2025-12-31,ev_ebitda,4.20,StockAnalysis snapshot
+AMRT,JK,IDR,2025-12-31,ev_ebitda,5.60,Second vendor snapshot

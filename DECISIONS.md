@@ -4,6 +4,36 @@ Project: Lorn Equity Research, a portable equity research Agent Skill.
 Plan: `LORN_EQUITY_RESEARCH_IMPLEMENTATION_PLAN.md` (v1.1), kept with the project notes outside this package
 Owner of this record: Forge. Sub-agents read this before starting any task.
 
+## Locked 2026-12-20: upgrade from seven finance repositories
+
+Plan: `lorn-equity-research-upgrade-plan.md` (19 Dec 2026). Baseline before any change, recorded in Phase 0:
+
+| Item | Baseline value |
+|---|---|
+| Test suite | `python -m pytest tests -q`: 156 passed, 1 warning (~4 min) |
+| Lint | `python scripts/lint_skill.py`: PASS, 0 errors, 0 warnings |
+| Example output check | `python scripts/check_outputs.py examples/acme/Lorn_ACME_20261218`: PASS, 0 critical, 0 warnings |
+| Router size | `SKILL.md` 238 lines |
+| Reference size | 1,089 lines across `references/**/*.md` |
+| Baseline copy | `../lorn-equity-research.baseline-2026-12-20/` (read-only reference) |
+
+Note: the plan's command `check_outputs.py examples/acme/` fails; the script needs the run folder, not the example root.
+
+| # | Topic | Decision | Consequence |
+|---|---|---|---|
+| 8 | Sub-skill location | Each sub-skill is both a sibling folder (`Finance Skill/lorn-<name>/`) and a folder inside this skill (`subskills/lorn-<name>/`), with a junction in `~/.config/opencode/skills` | The router can point to it by relative path, and the agent can load it. Only the main skill was linked before, so sibling-only folders would never load. |
+| 9 | Vendoring | None. Methodology and documentation ideas only, credited in `NOTICE.md` | No third-party source trees; licences checked at writing time. |
+| 10 | Runtime libraries | stdlib + numpy/pandas (already present). Qlib, gs-quant or ArcticDB are optional extras, never required | Every new script runs without them. |
+| 11 | Sub-skill B (risk analytics) | Stub now with its trigger; build only for a derivatives- or rate-heavy name | No dead weight in the current universe. |
+| 12 | Snapshot format | Plain JSON with SHA-256, not ArcticDB | Nothing to install; an ArcticDB backend can be added later behind the same schema. |
+| 13 | Pipeline change | Only an optional `--snapshot` flag on `build_model.py`, default off | Output without the flag stays byte-identical to baseline. |
+| 14 | Licence verification | Each licence in `NOTICE.md` checked against the repository's own licence file (2026-12-20), not taken from the plan | Qlib MIT, RD-Agent MIT, gs-quant Apache-2.0, ArcticDB BSL 1.1 (to Apache-2.0 per version after its change date), D-Tale LGPL-2.1, JPMorgan python-training Apache-2.0, Jane Street agent_skills MIT. The plan's list was correct for every one. |
+| 15 | Router budget | The router grows from 238 to 240 lines, well under the +40 cap and lint's 500-line cap | Two sub-skill rows only; the detail lives in `core-subskills.md` and the sub-skills. |
+| 16 | Sub-skill tests | Each sub-skill keeps its own suite beside it (`lorn-factor-eval/tests/`, `lorn-data-versioning/tests/`, also under `subskills/`), run separately; the main `pytest tests` (176) does not collect them | Main-suite coverage of the new work is via `tests/test_peer_screen.py`; the sub-skill suites (81 and 69 tests) must be run explicitly, so CI will not catch a regression in them unless a step is added |
+| 19 | Example calc cache drift | `examples/acme/.../Lorn_ACME_Model_20261218.calc.json` is a committed snapshot that differs from a fresh run in `recalculated_at`, `elapsed_seconds`, and cached label strings (DCF period labels say FY2031E/FY2027E-2031E, which is off by two years) | No numeric value differs (51 label-only cells). The cache is a snapshot, not a gate: `validate_model.py` PASS and `check_outputs.py` PASS on a fresh run. The labels in the committed file are stale and should be regenerated when the example is next rebuilt. |
+| 17 | ArcticDB licence placement | `NOTICE.md` states BSL 1.1 with the per-version conversion to Apache-2.0 | `references/arcticdb-concepts.md` said only "BSL 1.1 to Apache 2.0"; the verified text is per-version with a two-year change date. No ArcticDB code is used, so no notice obligation arises. |
+| 18 | Sub-skill junctions | `~/.config/opencode/skills` has junctions for `lorn-factor-eval` and `lorn-data-versioning` beside the main skill | Without them the sibling folders would never load (see #8). The junctions live outside the repo and are not part of the package. |
+
 ## Locked 2026-12-18
 
 | # | Topic | Decision | Consequence |

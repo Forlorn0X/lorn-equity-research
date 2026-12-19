@@ -230,6 +230,8 @@ Read the reference that matches the phase before doing the work; do not load all
 | Compliance, data safety, disclaimers | [risk-and-compliance.md](references/risk-and-compliance.md) |
 | Installing in another agent | [install notes](references/install/claude-code.md) |
 | Batch fast path (opt-in): bootstrap, fetch, facts, explore, build/docs/ship | [batch-pipeline.md](references/batch-pipeline.md), contract in [docs/pipeline-contract.md](docs/pipeline-contract.md) |
+| Evaluating a factor or signal (IC, RankIC, ICIR, decay, backtest hygiene, experiment log) | [core-subskills.md](references/core-subskills.md), [lorn-factor-eval](subskills/lorn-factor-eval/SKILL.md) |
+| Reproducible runs: input snapshot id, output manifest, tamper check | [core-subskills.md](references/core-subskills.md), [lorn-data-versioning](subskills/lorn-data-versioning/SKILL.md) |
 
 ## Portability
 

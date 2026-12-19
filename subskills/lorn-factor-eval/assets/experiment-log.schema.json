@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lorn:experiment-log:1.0",
+  "title": "Lorn experiment log entry",
+  "description": "One record in an append-only JSONL experiment log (lorn-factor-eval). Each line of the .jsonl file is one object that validates against this schema. Records are appended in order, never edited or deleted; rejected experiments stay on file as evidence. Field order in written lines: id, date, hypothesis, change, data_snapshot, metrics, verdict, notes.",
+  "type": "object",
+  "required": [
+    "id",
+    "date",
+    "hypothesis",
+    "change",
+    "data_snapshot",
+    "metrics",
+    "verdict",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "description": "Unique id within the log; never reused."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the trial was recorded (YYYY-MM-DD)."
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The single falsifiable claim being tested."
+    },
+    "change": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The one change from the prior experiment or baseline."
+    },
+    "data_snapshot": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the input data used (for example a snapshot id or dated panel label)."
+    },
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Numeric results of the trial; finite numbers only."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "promising",
+        "rejected",
+        "inconclusive"
+      ],
+      "description": "promising = worth a follow-up trial; rejected = do not retry unchanged; inconclusive = not enough data to decide."
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What was learned, caveats, and what the next trial must change."
+    }
+  },
+  "x-jsonl": {
+    "encoding": "utf-8",
+    "one_entry_per_line": true,
+    "append_only": true,
+    "canonical_field_order": [
+      "id",
+      "date",
+      "hypothesis",
+      "change",
+      "data_snapshot",
+      "metrics",
+      "verdict",
+      "notes"
+    ],
+    "metric_keys_sorted": true,
+    "line_ending": "\\n"
+  }
+}

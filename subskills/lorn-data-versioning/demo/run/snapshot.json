@@ -1,0 +1,29 @@
+{
+  "schema": "lorn.snapshot/1",
+  "algorithm": "sha256",
+  "snapshot_id": "sha256:7561e596ba67801cd6b4d8073b216b4216e3c464fbd241017d965bc578b80a84",
+  "file_count": 4,
+  "total_bytes": 894,
+  "files": [
+    {
+      "path": "analysis.json",
+      "sha256": "4c891a658e2af2477c87df9e89556bd15eff086a1bf3bd114b71bc27db9c0caf",
+      "size_bytes": 409
+    },
+    {
+      "path": "sources/README.md",
+      "sha256": "cdf82248cecd975c5670391b16611e48bab5bfe78f38aaa1db9208c30d529bf7",
+      "size_bytes": 151
+    },
+    {
+      "path": "sources/S1_demo-2024-annual-extract.md",
+      "sha256": "39f09468356391af63859024ecf26d2af92a2e1623a9de09036ff8b830f8e5b7",
+      "size_bytes": 163
+    },
+    {
+      "path": "sources/S2_market-data.json",
+      "sha256": "ae59b2d95aa2227896498e4741b20e2e92afc7596c6a6b3b067b4eb7e01f881e",
+      "size_bytes": 171
+    }
+  ]
+}

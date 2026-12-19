@@ -1,0 +1,16 @@
+date,ticker,factor,factor_name,horizon,forward_return,window_days
+2025-01-02,AAA,1,hand_factor,1,0.01,1
+2025-01-02,BBB,2,hand_factor,1,0.02,1
+2025-01-02,CCC,3,hand_factor,1,0.03,1
+2025-01-02,DDD,4,hand_factor,1,0.04,1
+2025-01-02,EEE,5,hand_factor,1,0.05,1
+2025-01-03,AAA,1,hand_factor,1,0.05,1
+2025-01-03,BBB,2,hand_factor,1,0.04,1
+2025-01-03,CCC,3,hand_factor,1,0.03,1
+2025-01-03,DDD,4,hand_factor,1,0.02,1
+2025-01-03,EEE,5,hand_factor,1,0.01,1
+2025-01-06,AAA,1,hand_factor,1,0.01,1
+2025-01-06,BBB,2,hand_factor,1,0.02,1
+2025-01-06,CCC,3,hand_factor,1,0.03,1
+2025-01-06,DDD,4,hand_factor,1,0.04,1
+2025-01-06,EEE,5,hand_factor,1,0.50,1

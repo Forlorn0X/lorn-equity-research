@@ -1285,15 +1285,51 @@ def build(analysis: dict, out_dir: Path, date_override: str | None = None) -> Pa
     return path
 
 
+def _write_snapshot_bundle(analysis_path: Path, out_dir: Path) -> int:
+    """Optional --snapshot hook: write snapshot.json and run.manifest.json for the run folder."""
+    run_dir = out_dir.resolve()
+    if analysis_path.resolve().parent != run_dir or analysis_path.name != "analysis.json":
+        print("build_model: --snapshot needs --out to be the folder that holds analysis.json and sources/",
+              file=sys.stderr)
+        return 3
+    scripts = Path(__file__).resolve().parents[1] / "subskills" / "lorn-data-versioning" / "scripts"
+    if not (scripts / "snapshot_inputs.py").is_file() or not (scripts / "run_manifest.py").is_file():
+        print("build_model: --snapshot needs subskills/lorn-data-versioning/scripts next to scripts/",
+              file=sys.stderr)
+        return 2
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    import run_manifest
+    import snapshot_inputs
+    try:
+        snapshot = snapshot_inputs.snapshot_run(run_dir)
+        snapshot_inputs.write_snapshot(snapshot, run_dir / "snapshot.json")
+        run_manifest.write_manifest(run_dir, run_dir / "snapshot.json", refresh=True)
+    except (snapshot_inputs.SnapshotError, run_manifest.ManifestError) as exc:
+        print(f"build_model: --snapshot failed: {exc}", file=sys.stderr)
+        return 3
+    except OSError as exc:
+        print(f"build_model: --snapshot failed: {exc}", file=sys.stderr)
+        return 2
+    print(f"snapshot_id: {snapshot['snapshot_id']}")
+    print("manifest: run.manifest.json")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build the Lorn Equity Research Excel model from analysis.json")
     ap.add_argument("analysis", help="path to analysis.json")
     ap.add_argument("--out", default=".", help="output directory")
     ap.add_argument("--date", default=None, help="override run.date for the file name")
+    ap.add_argument("--snapshot", action="store_true",
+                    help="after a successful build, write snapshot.json and run.manifest.json in the --out run "
+                         "folder (default off; requires analysis.json and sources/ in --out)")
     args = ap.parse_args(argv)
     analysis = json.loads(Path(args.analysis).read_text(encoding="utf-8"))
     path = build(analysis, Path(args.out), args.date)
     print(path)
+    if args.snapshot:
+        return _write_snapshot_bundle(Path(args.analysis), Path(args.out))
     return 0
 
 
