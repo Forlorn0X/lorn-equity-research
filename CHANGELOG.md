@@ -2,6 +2,13 @@
 
 All notable changes to the Lorn Equity Research skill. Format follows Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Added
+
+- `tests/test_ci_guards.py`: each script's command-line entry point must answer `--help`, and the CI workflow must keep its gates (lint, tests, output check, model validation) and both Linux and Windows runners. A dropped check now fails CI instead of passing silently.
+- README: a note on what CI runs and what the new guard covers.
+
 ## [1.0.1] - 2026-12-18
 
 Post-review fixes found in the final check before publishing.

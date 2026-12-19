@@ -174,6 +174,8 @@ python scripts/validate_model.py examples/acme/Lorn_ACME_20261218/analysis.json 
 
 The suite covers extraction, IDX layout rebuilding, model build, recalculation and validation, update diffs, output checks, linting and PDF rendering helpers. `lint_skill.py` also checks portability rules: portable frontmatter, no Claude-only keys, no slash-command style invocation and no Office JS dependency.
 
+CI (GitHub Actions, Linux and Windows) runs all four commands above on every push and pull request. `tests/test_ci_guards.py` guards the pipeline itself: every script must still answer `--help`, and the workflow must keep each gate and both operating systems, so a silently dropped check turns the badge red.
+
 ## FAQ
 
 **Do I need an API key or a paid account?** No. Nothing in the package requires a paid MCP connector or API key. Your agent brings its own tools for fetching filings and market data; optional connectors are used only if you already have them.
