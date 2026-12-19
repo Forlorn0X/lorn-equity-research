@@ -1,4 +1,4 @@
-﻿"""Tests for scripts/pipeline.py: text lint before render, field-level build diff, ship + re-check."""
+"""Tests for scripts/pipeline.py: text lint before render, field-level build diff, ship + re-check."""
 from __future__ import annotations
 
 import json

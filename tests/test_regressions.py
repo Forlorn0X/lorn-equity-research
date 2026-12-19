@@ -15,6 +15,7 @@ from conftest import EXAMPLE, ROOT, SCRIPTS, run_script
 
 sys.path.insert(0, str(SCRIPTS))
 import check_outputs  # noqa: E402
+import recalc  # noqa: E402
 import render_pdf  # noqa: E402
 
 
@@ -63,8 +64,13 @@ def test_check_outputs_reports_null_valuation_and_sources(tmp_path):
 
 # ---------- recalc: calc cache stores file names, never absolute paths ----------
 
-def test_calc_cache_has_no_absolute_paths(built_run):
-    calc = built_run["calc"]
+def test_calc_cache_has_no_absolute_paths(tmp_path):
+    """Recalculate a copy of the shipped workbook and inspect the cache it writes."""
+    xlsx = tmp_path / EXAMPLE.joinpath("Lorn_ACME_Model_20261218.xlsx").name
+    shutil.copy2(EXAMPLE / "Lorn_ACME_Model_20261218.xlsx", xlsx)
+    values = recalc.recalc(xlsx, timeout=240)
+    assert values, "recalculation returned nothing"
+    calc = json.loads((tmp_path / (xlsx.stem + ".calc.json")).read_text(encoding="utf-8"))
     for key in ("xlsx", "calc_json"):
         value = calc.get(key) or ""
         assert ":" not in value and "\\" not in value and "/" not in value, f"{key} leaks a path: {value!r}"
