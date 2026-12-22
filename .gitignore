@@ -21,6 +21,7 @@ htmlcov/
 # Render and recalc scratch
 *.tmp
 *.calc.json.tmp
+.lorn/
 
 # Editors and OS
 .vscode/

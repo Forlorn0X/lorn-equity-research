@@ -1,0 +1,74 @@
+{
+ "files": {
+  "Lorn_NVDA_Detailed_Report_2026-12-19.md": {
+   "bytes": 44571,
+   "sha256": "7a61ebc58b77e310e7331eebff73dc9b598ed94e7bb2e5464bb7ff713bed2638"
+  },
+  "Lorn_NVDA_Detailed_Report_2026-12-19.pdf": {
+   "bytes": 1105164,
+   "sha256": "cb5f5f4c1d03a924a2016e9425988ddc1452705fe93e339386aed1ac1a86c4d2"
+  },
+  "Lorn_NVDA_Filing_Digest_2026-12-19.md": {
+   "bytes": 13328,
+   "sha256": "e44e1bd756f6d6abd70f76d8303c662c8dddf340d8c9b83005d675cee91ca3dd"
+  },
+  "Lorn_NVDA_Filing_Digest_2026-12-19.pdf": {
+   "bytes": 271600,
+   "sha256": "ed5c91f636331205ec6b03ceb66b039d566aa3d054cb073aa8268e34a2ce0e3c"
+  },
+  "Lorn_NVDA_Model_20261219.xlsx": {
+   "bytes": 58712,
+   "sha256": "626391db9d52c551420f1e844269b35398ddf2b57222571af9c0c54a1decbf16"
+  },
+  "Lorn_NVDA_Plain_Brief_2026-12-19.md": {
+   "bytes": 7769,
+   "sha256": "6f64ec2bada1e2fe8adfb5f52e951edff3e855dabc74b2134e41c0c9926d6b03"
+  },
+  "Lorn_NVDA_Plain_Brief_2026-12-19.pdf": {
+   "bytes": 164368,
+   "sha256": "8e975722cd661a146dcda7b88ab8f52d214107f845e2f7cbb43f1f1c852195ac"
+  },
+  "charts/01_revenue_trend.png": {
+   "bytes": 60644,
+   "sha256": "46cb8ebfabef808d3d0a12f90a8eec1e9512e2a19cee9be7220bdbd16937d136"
+  },
+  "charts/02_margin_trend.png": {
+   "bytes": 76468,
+   "sha256": "2d55833bdeab0bda1e52c493787a2ebcf6f4abe1681ae1a5c905c9f0b2bf5a6a"
+  },
+  "charts/03_unlevered_fcf.png": {
+   "bytes": 51430,
+   "sha256": "2e5ef7b744d97ee0d8bd51b276663d2bda6adb247eff93559d2a2fd9d50dcc76"
+  },
+  "charts/04_scenario_valuation.png": {
+   "bytes": 62064,
+   "sha256": "b57653f2d32c992d4692fc38a8ad60633f2a1c142e0aee28aab425dc3bca1bd9"
+  },
+  "charts/05_comps_ev_ebitda.png": {
+   "bytes": 59777,
+   "sha256": "290b65c29c975148ee1b5bd42efee19cd4c256aa8160368ebf582319a828ac73"
+  },
+  "charts/06_dcf_sensitivity.png": {
+   "bytes": 110957,
+   "sha256": "a4af0301923847bf92fc5bbc8b3446c85221868d53239db10881a0a80a391d9c"
+  },
+  "charts/07_valuation_football_field.png": {
+   "bytes": 56832,
+   "sha256": "aa0f92c1d454af773fcf3c93ea8f54b5ef2b99f27f8984da4405d2e35f6624a6"
+  },
+  "charts/index.json": {
+   "bytes": 1620,
+   "sha256": "14a2b3e29e054acaf3dca63fe5fea2c53845229e9f513985cae466d8abae5b31"
+  }
+ },
+ "generator": {
+  "requirements.txt": "c21c9007ca971cb7e1b63dc5048064a108d2573894f2be5140968dfc7d823fa6",
+  "scripts/build_charts.py": "1c62f9d2e39c5538f50def7295335d7689b02d05257fea3399bd5e8c0c21a605",
+  "scripts/render_pdf.py": "ebc4787e776144f528d573b116bf381c363ceaaaf7db0ec2faf013b0f2b41f33"
+ },
+ "generatorVersion": "1",
+ "runDate": "2026-12-19",
+ "schema": "lorn.bundle/1",
+ "sourceFingerprint": "ce33fb7ac33441a8866405db20db4e75563b68726987c62048422978b151907f",
+ "ticker": "NVDA"
+}

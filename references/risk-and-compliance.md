@@ -49,4 +49,5 @@ Standards that must be respected:
 
 - Prior runs are immutable. Update mode writes a new dated folder and a diff note.
 - Every run folder is self-describing: `analysis.json`, model, documents, charts, sources, validation and check reports. Keep `check_outputs.py` and `validate_model.py` output with the run for audit.
+- `bundle_manifest.json` (written by `pipeline.py docs`) records the source fingerprint and a SHA-256 for every deliverable. A hash proves where a file came from, not that it looks right: read the charts and the PDF pages too.
 - If an error is found in a delivered run, do not silently edit it: issue a new dated run and record the correction in the update note.

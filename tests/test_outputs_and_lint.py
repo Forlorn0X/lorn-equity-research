@@ -65,6 +65,105 @@ def test_check_outputs_passes_on_example():
     assert res["critical"] == 0
 
 
+def _reseal(run_dir: Path) -> None:
+    """Write a valid seal for a copied bundle (the example's seal covers the example itself)."""
+    import _step
+    analysis = json.loads((run_dir / "analysis.json").read_text(encoding="utf-8"))
+    calc = next(json.loads(p.read_text(encoding="utf-8")) for p in run_dir.glob("*.calc.json"))
+    _step.write_manifest(run_dir, _step.build_manifest(run_dir, analysis, calc))
+
+
+def _copy_example(tmp_path: Path) -> Path:
+    dest = tmp_path / EXAMPLE.name
+    shutil.copytree(EXAMPLE, dest, ignore=shutil.ignore_patterns(".lorn", "__pycache__"))
+    return dest
+
+
+def test_check_outputs_fails_without_a_seal(tmp_path):
+    run = _copy_example(tmp_path)
+    (run / "bundle_manifest.json").unlink()
+    res = check_outputs.check(run)
+    assert res["status"] == "fail"
+    msgs = " ".join(f["message"] for f in res["findings"])
+    assert "unsealed" in msgs and "pipeline.py docs" in msgs
+
+
+def test_check_outputs_fails_when_a_source_value_changes_after_sealing(tmp_path):
+    run = _copy_example(tmp_path)
+    a = json.loads((run / "analysis.json").read_text(encoding="utf-8"))
+    a["valuation"]["priceTarget"] = round(float(a["valuation"]["priceTarget"]) + 1.0, 4)
+    (run / "analysis.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "source fingerprint changed" in msgs
+
+
+def test_check_outputs_fails_when_a_calc_value_changes_after_sealing(tmp_path):
+    run = _copy_example(tmp_path)
+    calc_path = next(run.glob("*.calc.json"))
+    c = json.loads(calc_path.read_text(encoding="utf-8"))
+    key = sorted(c["values"])[0]
+    c["values"][key] = 123.456
+    calc_path.write_text(json.dumps(c), encoding="utf-8")
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "source fingerprint changed" in msgs
+
+
+@pytest.mark.parametrize("damage", ["truncate", "delete", "extra"])
+def test_check_outputs_fails_on_changed_or_extra_charts(tmp_path, damage):
+    run = _copy_example(tmp_path)
+    chart = run / "charts" / "01_revenue_trend.png"
+    if damage == "truncate":
+        chart.write_bytes(b"broken")
+    elif damage == "delete":
+        chart.unlink()
+    else:
+        shutil.copy2(chart, run / "charts" / "08_extra_chart.png")
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "01_revenue_trend.png" in msgs or "08_extra_chart.png" in msgs
+    assert "pipeline.py docs" in msgs
+
+
+def test_check_outputs_fails_on_edited_report_and_pdf(tmp_path):
+    run = _copy_example(tmp_path)
+    md = next(run.glob("*_Plain_Brief_*.md"))
+    md.write_text(md.read_text(encoding="utf-8") + "\n\nOne more line.\n", encoding="utf-8")
+    pdf = next(run.glob("*_Detailed_Report_*.pdf"))
+    data = bytearray(pdf.read_bytes())
+    data[-2] ^= 0xFF
+    pdf.write_bytes(bytes(data))
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert md.name in msgs and pdf.name in msgs
+    assert "SHA-256 mismatch" in msgs
+
+
+def test_check_outputs_fails_on_corrupt_seal_and_passes_after_reseal(tmp_path):
+    run = _copy_example(tmp_path)
+    (run / "bundle_manifest.json").write_text("{not json", encoding="utf-8")
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "unreadable" in msgs
+    _reseal(run)
+    assert check_outputs.check(run)["status"] == "pass"
+
+
+def test_check_outputs_requires_the_seven_standard_charts(tmp_path):
+    run = _copy_example(tmp_path)
+    (run / "charts" / "07_valuation_football_field.png").unlink()
+    _reseal(run)  # even a valid seal cannot hide a missing chart
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "07_valuation_football_field.png is missing" in msgs
+
+
+def test_check_outputs_flags_a_chart_manifest_without_calculations(tmp_path):
+    run = _copy_example(tmp_path)
+    idx = run / "charts" / "index.json"
+    data = json.loads(idx.read_text(encoding="utf-8"))
+    data["usesCalculatedWorkbook"] = False
+    idx.write_text(json.dumps(data), encoding="utf-8")
+    _reseal(run)
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "calculations were unavailable" in msgs
+
+
 def test_check_outputs_fails_when_brief_missing(tmp_path):
     # Copy only a couple of files: required files are missing → critical failure.
     shutil.copy2(EXAMPLE / "analysis.json", tmp_path / "analysis.json")

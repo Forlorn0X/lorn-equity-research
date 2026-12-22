@@ -108,4 +108,4 @@ The detailed report may add: "not legal, tax or accounting advice; figures are i
 - [ ] No banned words, no placeholders, no unresolved source references (S3 exists if cited).
 - [ ] WACC, terminal-value share and sensitivity numbers match the recalculated workbook.
 - [ ] PDF rendered and at least one page visually checked for layout.
-- [ ] `python scripts/check_outputs.py <run_dir>` reports PASS.
+- [ ] `python scripts/pipeline.py docs <run_dir>` sealed the bundle, and `python scripts/check_outputs.py <run_dir>` reports PASS.

@@ -6,6 +6,7 @@ All notable changes to the Lorn Equity Research skill. Format follows Keep a Cha
 
 ### Added
 
+- Bundle seal: `pipeline.py docs` writes `bundle_manifest.json` (schema `lorn.bundle/1`): a source fingerprint (SHA-256 over `analysis.json`, the recalculated `values`, and `scripts/build_charts.py`, `scripts/render_pdf.py`, `requirements.txt`) plus the SHA-256 and size of every deliverable. `check_outputs.py` verifies it, so a changed source value, a generator edit, an edited, deleted or added chart, report or PDF, or an incomplete seven-chart pack now fails with the repair command `python scripts/pipeline.py docs <RUN_DIR>`. Both example bundles were regenerated and re-sealed.
 - `tests/test_ci_guards.py`: each script's command-line entry point must answer `--help`, and the CI workflow must keep its gates (lint, tests, output check, model validation) and both Linux and Windows runners. A dropped check now fails CI instead of passing silently.
 - README: a note on what CI runs and what the new guard covers.
 - Batch fast path (opt-in), built to the frozen contract in `docs/pipeline-contract.md`: `scripts/bootstrap.py` (capability report; installs only with `--install`), `scripts/fetch_sources.py` (concurrent polite downloads, SHA-256 skip on rerun, HTML to text, page splits verified against printed page numbers, `sources/index.json`), `scripts/extract_facts.py` (`facts.csv` with page citations and `quotes.json` verbatim passages; XBRL verification layer with aggregate rows checked component by component; 10-figure spot-check gate), `scripts/explore.py` (Python replica of the workbook DCF with a one-cent parity gate, assumption grids, solver for the input that makes value equal price), `scripts/pipeline.py build|docs|ship` (field-level tie-out diff with no auto-patch; text lint before any chart or PDF; ship re-checks the copy). All five print one `@@lorn-step` marker on stdout (exit 0 ok, 2 bad input, 3 gate failed, 4 partial) and share `scripts/_step.py`. Documented in `references/batch-pipeline.md`; `SKILL.md` / README route to it only when the user opts in.
@@ -19,6 +20,8 @@ All notable changes to the Lorn Equity Research skill. Format follows Keep a Cha
 
 ### Changed
 
+- `scripts/check_outputs.py` is now a freshness gate, not only a presence check. Existing bundles without a seal fail until re-sealed once with `pipeline.py docs`.
+- Chart 04 (scenario valuation) puts the Current and Target values in a legend below the axes, so the label can no longer overlap a bar label.
 - PDF layout is now black and white. The cover band, headings, table headers and rules use black, white and grey instead of the navy palette.
 - README: starts with a workflow diagram and adds four plain sections (what it is, what it means, what it is used for, benefits). The market wording is general: US, China, Indonesia and other listed markets, not IDX only.
 - `SKILL.md`: adds a routing diagram and the exchange-agnostic description; both point to `docs/workflow.md`.

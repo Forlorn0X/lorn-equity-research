@@ -18,6 +18,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
@@ -174,15 +175,21 @@ def build_charts(analysis: dict, out_dir: Path, calc: dict | None = None) -> dic
     bars = ax.bar(names, svals, color=sc_cols, width=0.55)
     for b, x in zip(bars, svals):
         ax.annotate(f"{cur} {x:,.2f}", (b.get_x() + b.get_width() / 2, x), ha="center", va="bottom", fontsize=9.5, color=INK, xytext=(0, 3), textcoords="offset points", fontweight="bold")
+    # Current and target are named in a legend under the axes, never inside the
+    # bars: a label placed in the plotting area can collide with a bar label
+    # whenever the values are close (the NVDA Bear bar is near the current price).
+    handles = []
     if target is not None:
         ax.axhline(target, color=AMBER, linewidth=2, linestyle="-")
-        ax.text(len(names) - 0.42, target + max(svals + [target]) * 0.025, f"Target {cur} {target:,.2f}", color="#8a6400", ha="right", va="bottom", fontsize=8.6, fontweight="bold")
+        handles.append(Line2D([0], [0], color=AMBER, linewidth=2, label=f"Target {cur} {target:,.2f}"))
     if price is not None:
         ax.axhline(price, color=GREY, linewidth=1.3, linestyle="--")
-        ax.text(-0.42, price - max(svals + [target or 0, price]) * 0.055, f"Current {cur} {price:,.2f}", color="#5b6472", ha="left", va="top", fontsize=8.4)
-    ax.set_ylim(0, max(svals + [target or 0, price or 0]) * 1.22)
+        handles.append(Line2D([0], [0], color=GREY, linewidth=1.3, linestyle="--", label=f"Current {cur} {price:,.2f}"))
+    ax.set_ylim(0, max(svals + [target or 0, price or 0]) * 1.18)
     ax.set_ylabel(f"{cur} per share")
     ax.set_title(f"Scenario value per share — {co['ticker']} ({val.get('rating', '')})")
+    if handles:
+        ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.10), ncol=len(handles), frameon=False, fontsize=9)
     _source_note(fig, src + " Scenario probabilities: " + ", ".join(f"{s['name']} {s['probability']:.0%}" for s in sc))
     charts.append(_save(fig, out_dir / "04_scenario_valuation.png", {"title": "Scenario valuation", "description": "Bear / Base / Bull per-share values, probability-weighted target and current price."}))
 

@@ -17,6 +17,11 @@ What lives here, once:
 * ``polite_get(url, ...)`` — HTTP GET with a contact ``User-Agent``, a 10 req/s
   cap per host, and backoff on 429/503.  Returns a ``FetchResult``
   (``content`` bytes + ``headers``), raises ``FetchError`` after the last try.
+* ``source_fingerprint`` / ``build_manifest`` / ``write_manifest`` /
+  ``load_manifest`` — the bundle seal (``bundle_manifest.json``): a SHA-256 of
+  analysis.json, the recalculated values and the generator files, plus a hash
+  and size for every deliverable.  ``pipeline.py docs`` writes it and
+  ``check_outputs.py`` verifies it.
 
 Human-readable progress always goes to stderr; stdout carries only the marker.
 """
@@ -207,6 +212,125 @@ def write_json(path: Path | str, obj: Any) -> Path:
     return path
 
 
+# --------------------------------------------------------------------------- bundle seal
+#: The seal written by ``pipeline.py docs`` and checked by ``check_outputs.py``.
+SEAL_NAME = "bundle_manifest.json"
+SEAL_SCHEMA = "lorn.bundle/1"
+#: Bumped when the seal format or the fingerprint inputs change.
+GENERATOR_VERSION = "1"
+#: The standard chart pack. A bundle with one of these missing is incomplete.
+EXPECTED_CHARTS = (
+    "01_revenue_trend.png",
+    "02_margin_trend.png",
+    "03_unlevered_fcf.png",
+    "04_scenario_valuation.png",
+    "05_comps_ev_ebitda.png",
+    "06_dcf_sensitivity.png",
+    "07_valuation_football_field.png",
+)
+#: Scripts and inputs whose hash is part of the generator fingerprint.
+GENERATOR_FILES = ("scripts/build_charts.py", "scripts/render_pdf.py", "requirements.txt")
+#: Files sealed in the ``files`` map (by name pattern or folder).
+SEAL_DOC_SUFFIXES = (".md", ".pdf", ".xlsx")
+SEAL_CHART_DIRS = ("charts",)
+
+
+def canonical_json(obj: Any) -> bytes:
+    """Compact, sorted UTF-8 JSON: the bytes that are hashed."""
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def generator_fingerprint(root: Path | str | None = None) -> dict:
+    """SHA-256 of each generator file, keyed by its repository-relative path."""
+    base = Path(root) if root else Path(__file__).resolve().parents[1]
+    out = {}
+    for rel in GENERATOR_FILES:
+        p = base / rel
+        out[rel] = sha256_file(p) if p.is_file() else "missing"
+    return out
+
+
+def calc_values(calc: dict | None) -> dict:
+    """The recalculated ``values`` map, without volatile fields such as ``recalculated_at``."""
+    values = (calc or {}).get("values")
+    return values if isinstance(values, dict) else {}
+
+
+def source_fingerprint(analysis: dict, calc: dict | None, root: Path | str | None = None) -> str:
+    """SHA-256 over analysis.json, the recalculated values and the generator files.
+
+    Any change to a declared number, a recalculated number, or a generator script
+    changes the fingerprint, so an old seal no longer matches a new output.
+    """
+    payload = {
+        "analysis": analysis,
+        "calc_values": calc_values(calc),
+        "generator": generator_fingerprint(root),
+        "generator_version": GENERATOR_VERSION,
+        "schema": SEAL_SCHEMA,
+    }
+    return hashlib.sha256(canonical_json(payload)).hexdigest()
+
+
+def seal_files(run_dir: Path | str) -> list[Path]:
+    """The deliverables that the seal covers, relative to ``run_dir`` (sorted)."""
+    run_dir = Path(run_dir)
+    out: list[Path] = []
+    if not run_dir.is_dir():
+        return out
+    for p in sorted(run_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(run_dir)
+        if any(part in (".lorn", "__pycache__") for part in rel.parts):
+            continue
+        if rel.name == SEAL_NAME or rel.suffix in (".tmp",) or rel.name.endswith(".recalc.xlsx"):
+            continue
+        in_charts = rel.parts[0] in SEAL_CHART_DIRS
+        if (len(rel.parts) == 1 and rel.suffix in SEAL_DOC_SUFFIXES) or in_charts:
+            out.append(rel)
+    return out
+
+
+def build_manifest(run_dir: Path | str, analysis: dict, calc: dict | None, root: Path | str | None = None) -> dict:
+    """The seal object: schema, ticker, run date, source fingerprint and file hashes."""
+    run_dir = Path(run_dir)
+    files = {}
+    for rel in seal_files(run_dir):
+        p = run_dir / rel
+        files[rel.as_posix()] = {"sha256": sha256_file(p), "bytes": p.stat().st_size}
+    run = analysis.get("run") or {}
+    company = analysis.get("company") or {}
+    return {
+        "schema": SEAL_SCHEMA,
+        "generatorVersion": GENERATOR_VERSION,
+        "ticker": company.get("ticker"),
+        "runDate": run.get("date"),
+        "sourceFingerprint": source_fingerprint(analysis, calc, root),
+        "generator": generator_fingerprint(root),
+        "files": files,
+    }
+
+
+def write_manifest(run_dir: Path | str, manifest: dict) -> Path:
+    """Write the seal atomically (temp file + os.replace)."""
+    return write_json(Path(run_dir) / SEAL_NAME, manifest)
+
+
+def load_manifest(run_dir: Path | str) -> tuple[dict | None, str]:
+    """Return ``(seal, error)``; ``seal`` is None when it is missing or malformed."""
+    path = Path(run_dir) / SEAL_NAME
+    if not path.is_file():
+        return None, f"{SEAL_NAME} is missing"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return None, f"{SEAL_NAME} is unreadable: {exc}"
+    if not isinstance(data, dict) or data.get("schema") != SEAL_SCHEMA or not isinstance(data.get("files"), dict):
+        return None, f"{SEAL_NAME} is malformed (expected schema {SEAL_SCHEMA} with a files map)"
+    return data, ""
+
+
 def cache_path(run_dir: Path | str) -> Path:
     return Path(run_dir) / ".lorn" / "cache.json"
 
@@ -326,7 +450,7 @@ def polite_get(url: str, headers: dict | None = None, *, timeout: float = 30.0, 
 
 if __name__ == "__main__":  # pragma: no cover - private helper, never invoked for real work
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
-        print("usage: _step.py [-h]\n\nShared helpers for the Lorn pipeline scripts: marker emission, cache keys, atomic JSON,\nrate-limited HTTP (polite_get). Private module; import it, do not run it.\nThe pipeline entry points are bootstrap.py, fetch_sources.py, extract_facts.py,\nexplore.py and pipeline.py. Each answers --help on stdout with exit 0.")
+        print("usage: _step.py [-h]\n\nShared helpers for the Lorn pipeline scripts: marker emission, cache keys, atomic JSON,\nrate-limited HTTP (polite_get) and the bundle seal (bundle_manifest.json). Private module; import it, do not run it.\nThe pipeline entry points are bootstrap.py, fetch_sources.py, extract_facts.py,\nexplore.py and pipeline.py. Each answers --help on stdout with exit 0.")
         raise SystemExit(0)
     print("scripts/_step.py is a private helper imported by the pipeline scripts; do not run it directly. Use --help for details.", file=sys.stderr)
     raise SystemExit(2)

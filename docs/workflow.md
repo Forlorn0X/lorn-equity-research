@@ -11,7 +11,8 @@ flowchart TD
     D --> E["4. Build<br/>analysis.json to Excel"]
     E --> F["5. Value<br/>DCF, comps, scenarios"]
     F --> G["6. Write<br/>reports, charts, PDFs"]
-    G --> H{"check_outputs.py<br/>passes?"}
+    G --> S["Seal<br/>bundle_manifest.json"]
+    S --> H{"check_outputs.py<br/>passes?"}
     H -->|"no"| G
     H -->|"yes"| I["Output bundle<br/>lorn-output/TICKER/DATE"]
 
@@ -46,4 +47,5 @@ flowchart TD
 
 1. **Write:** the detailed report, the plain brief, the filing digest, seven charts and PDFs.
 2. **Render:** `render_pdf.py` turns Markdown into a black-and-white PDF. Mermaid diagrams in the Markdown are drawn as inline images.
-3. **Check:** `check_outputs.py` verifies the files, the required sections, the PDFs, and that the target, rating, price and DCF value appear exactly.
+3. **Seal:** `pipeline.py docs` writes `bundle_manifest.json`: a source fingerprint (analysis.json, the recalculated values and the generator scripts) plus the SHA-256 and size of every deliverable.
+4. **Check:** `check_outputs.py` verifies the seal, the files, the required sections, the PDFs, and that the target, rating, price and DCF value appear exactly. A changed source value, an edited or missing chart, or an extra unsealed file fails the check with the repair command `python scripts/pipeline.py docs <RUN_DIR>`.

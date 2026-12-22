@@ -90,8 +90,11 @@ are never dropped: a missing figure that disappears silently is how a wrong numb
    one thing here that can quietly disagree with the model.
 4. `pipeline.py build`: prints the recalculated-vs-`analysis.json` diff and exits 3. It does **not**
    rewrite `analysis.json`. A modelling error must not become a PASS.
-5. `pipeline.py docs`: text lint before rendering, then render, then `check_outputs.py`. Tone and
-   placeholder fixes happen once, not three times.
+5. `pipeline.py docs`: text lint before rendering, then render, then the seal
+   (`bundle_manifest.json`), then `check_outputs.py`. Tone and placeholder fixes happen once,
+   not three times. The seal is the freshness gate: a changed analysis.json value, a changed
+   recalculated value, a generator edit, an edited or missing deliverable, or an extra unsealed
+   file fails the check. A failed run never leaves a valid new seal.
 
 `explore.py` reads its assumptions from `analysis.json`. It never carries its own defaults, or the
 sweep silently answers a different question than the model.

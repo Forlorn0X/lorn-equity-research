@@ -1,0 +1,74 @@
+{
+ "files": {
+  "Lorn_ACME_Detailed_Report_2026-12-18.md": {
+   "bytes": 30773,
+   "sha256": "9be4274c381528e043431728b940e197e2e40c1eaa3f64dfa16d69fcecbe967d"
+  },
+  "Lorn_ACME_Detailed_Report_2026-12-18.pdf": {
+   "bytes": 1130928,
+   "sha256": "50b78ded15337baa48086dd41934752a3179cf063d731a10902a578aa5f6fdf3"
+  },
+  "Lorn_ACME_Filing_Digest_2026-12-18.md": {
+   "bytes": 12520,
+   "sha256": "80bc4474205099616352556a9fb2932f79d2ea1bce0677096225886ff46818c8"
+  },
+  "Lorn_ACME_Filing_Digest_2026-12-18.pdf": {
+   "bytes": 315807,
+   "sha256": "80868f9fe65444ea599db85d2dc4672ce4e626dae9ce0ba4d88cf869483d3025"
+  },
+  "Lorn_ACME_Model_20261218.xlsx": {
+   "bytes": 56519,
+   "sha256": "15d38e3f684efe0f5a7c9f56a131f0bfd854083f9f45867e4c3cb63c59dc8360"
+  },
+  "Lorn_ACME_Plain_Brief_2026-12-18.md": {
+   "bytes": 5963,
+   "sha256": "907bffbc85ad46d488671ec14e4164be30c0890bfb41bef7ec01d07ad05436f6"
+  },
+  "Lorn_ACME_Plain_Brief_2026-12-18.pdf": {
+   "bytes": 244523,
+   "sha256": "3a4252d048df4edfbd6c380b1dba098c3f2dd893549b3c6f7457b49b3562e47d"
+  },
+  "charts/01_revenue_trend.png": {
+   "bytes": 49693,
+   "sha256": "f26f9d03b80629d4df6221b1cfe897670ffd5c59b609762343cf74b305fa2acf"
+  },
+  "charts/02_margin_trend.png": {
+   "bytes": 60755,
+   "sha256": "4ffc76611a1980d16ce82b33ce852174595dc2d0763a39c9f3482de18e2d50ba"
+  },
+  "charts/03_unlevered_fcf.png": {
+   "bytes": 40799,
+   "sha256": "404042c851bb3c0a1f017a5218f47c548efbbbebe8e5b604fc0a6d28909ea055"
+  },
+  "charts/04_scenario_valuation.png": {
+   "bytes": 61328,
+   "sha256": "b6fe1c9436cf87c4228e44401097ead78a5812156b04b29851cd7fd8f138e971"
+  },
+  "charts/05_comps_ev_ebitda.png": {
+   "bytes": 50247,
+   "sha256": "1156a8a63ba7a6dbabdd7f26c2f837bf6b561260df1a732394a4efca82c81653"
+  },
+  "charts/06_dcf_sensitivity.png": {
+   "bytes": 109104,
+   "sha256": "2808ba9dc48077c5ceec46827bd6e7fcf9c609851e2e33287dfdff983a45b716"
+  },
+  "charts/07_valuation_football_field.png": {
+   "bytes": 56249,
+   "sha256": "ee81a8be9b09ad88da5ab752e0f8ef6c1094ec8d8d9abb0e7e936be5f1176cc1"
+  },
+  "charts/index.json": {
+   "bytes": 1620,
+   "sha256": "a713021a1bbd5b45c1613064519b749d16eb2fc5e8489d97c32e56f438cff523"
+  }
+ },
+ "generator": {
+  "requirements.txt": "c21c9007ca971cb7e1b63dc5048064a108d2573894f2be5140968dfc7d823fa6",
+  "scripts/build_charts.py": "1c62f9d2e39c5538f50def7295335d7689b02d05257fea3399bd5e8c0c21a605",
+  "scripts/render_pdf.py": "ebc4787e776144f528d573b116bf381c363ceaaaf7db0ec2faf013b0f2b41f33"
+ },
+ "generatorVersion": "1",
+ "runDate": "2026-12-18",
+ "schema": "lorn.bundle/1",
+ "sourceFingerprint": "721b0046438083457f1b06acf1069667fe23de055055f270624e836a72a0ef87",
+ "ticker": "ACME"
+}

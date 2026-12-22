@@ -24,7 +24,8 @@ def _marker(proc) -> dict:
 
 def _copy_example(tmp_path: Path, name: str = "Lorn_ACME_20261218") -> Path:
     dest = tmp_path / name
-    shutil.copytree(EXAMPLE, dest)
+    # .lorn/ is run scratch written by a previous docs run; a fresh copy must not carry it.
+    shutil.copytree(EXAMPLE, dest, ignore=shutil.ignore_patterns(".lorn", "__pycache__"))
     return dest
 
 
@@ -291,9 +292,60 @@ def test_build_mismatch_exits_3_prints_field_diff_and_never_patches_analysis(tmp
     assert any("build-diff.json" in a_ for a_ in m["artifacts"])
 
 
+def _reseal(run: Path) -> None:
+    """Write a valid seal for a copied bundle (the example's seal covers the example itself)."""
+    analysis = _analysis(run)
+    calc = next(json.loads(p.read_text(encoding="utf-8")) for p in run.glob("*.calc.json"))
+    _step.write_manifest(run, _step.build_manifest(run, analysis, calc))
+
+
+# ------------------------------------------------------------------ seal
+def test_docs_seals_the_bundle_and_the_checker_passes(tmp_path):
+    run = _copy_example(tmp_path)
+    _reseal(run)
+    seal = json.loads((run / "bundle_manifest.json").read_text(encoding="utf-8"))
+    # Re-sealing after a change gives a new fingerprint and the check passes again.
+    a = _analysis(run)
+    a["valuation"]["priceTarget"] = round(float(a["valuation"]["priceTarget"]) + 1.0, 4)
+    (run / "analysis.json").write_text(json.dumps(a, indent=1), encoding="utf-8")
+    assert _step.source_fingerprint(a, None) != seal["sourceFingerprint"]
+    _reseal(run)
+    seal2 = json.loads((run / "bundle_manifest.json").read_text(encoding="utf-8"))
+    assert seal2["sourceFingerprint"] != seal["sourceFingerprint"]
+    assert seal2["schema"] == _step.SEAL_SCHEMA and seal2["ticker"] == "ACME"
+
+
+def test_generator_change_invalidates_the_fingerprint(monkeypatch):
+    a = _analysis(EXAMPLE)
+    before = _step.source_fingerprint(a, None)
+    monkeypatch.setattr(_step, "generator_fingerprint", lambda root=None: {"scripts/build_charts.py": "changed"})
+    assert _step.source_fingerprint(a, None) != before
+
+
+def test_docs_lint_only_and_no_render_never_seal(tmp_path):
+    run = _copy_example(tmp_path)
+    (run / "bundle_manifest.json").unlink()
+    for flag in ("--lint-only", "--no-render"):
+        p = _cli("docs", str(run), flag)
+        assert p.returncode in (0, 4), p.stdout + p.stderr
+        assert not (run / "bundle_manifest.json").exists(), flag
+
+
+def test_docs_without_a_valid_calc_json_does_not_seal(tmp_path):
+    run = _copy_example(tmp_path)
+    (run / "bundle_manifest.json").unlink()
+    for p_ in run.glob("*.calc.json"):
+        p_.unlink()
+    p = _cli("docs", str(run))
+    assert p.returncode == 3, p.stdout + p.stderr
+    assert not (run / "bundle_manifest.json").exists()
+    assert "not sealed" in p.stderr
+
+
 # ------------------------------------------------------------------ ship
 def test_ship_copies_bundle_to_dest_and_rechecks_the_copy(tmp_path):
     run = _copy_example(tmp_path)
+    _reseal(run)
     # seed run-local noise that must not ship
     (run / ".lorn").mkdir(exist_ok=True)
     (run / ".lorn" / "docs.json").write_text("{}", encoding="utf-8")
@@ -315,6 +367,7 @@ def test_ship_copies_bundle_to_dest_and_rechecks_the_copy(tmp_path):
 
 def test_ship_refuses_non_empty_destination_without_force_and_accepts_force(tmp_path):
     run = _copy_example(tmp_path)
+    _reseal(run)
     dest = tmp_path / "shipped"
     dest.mkdir()
     (dest / "keep.txt").write_text("existing", encoding="utf-8")

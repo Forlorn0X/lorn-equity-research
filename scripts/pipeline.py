@@ -11,9 +11,13 @@ machine-readable ``@@lorn-step`` marker line on stdout (human detail on stderr):
   docs   text-lint the Markdown reports first (banned phrases, placeholders,
          required sections, target/rating traceability) and stop with exit 3
          before anything is rendered; then build charts, render every PDF
-         sequentially, check page counts, and run check_outputs.py logic.
+         sequentially, check page counts, seal the bundle
+         (bundle_manifest.json), and run check_outputs.py logic.
+         docs is the only command that writes the seal. It needs a valid
+         recalculated .calc.json and a chart manifest built from it.
+         --lint-only, --dry-run and --no-render never write a seal.
   ship   copy the bundle to ~/Downloads/<run folder> (or --to DEST) and
-         re-run the output checker on the copy.
+         re-run the output checker on the copy (the seal is copied too).
 
 Usage:
     python scripts/pipeline.py build RUN_DIR [--no-rebuild] [--timeout 240] [--dry-run]
@@ -510,21 +514,49 @@ def cmd_docs(args, t0: float) -> int:
         artifacts.append(str(out))
         return _step.emit(SCRIPT, "failed", counts, warnings + failed, artifacts, time.time() - t0)
     if args.no_render:
-        summary["note"] = "--no-render: existing PDFs were not regenerated"
+        summary["note"] = "--no-render: existing PDFs were not regenerated; the bundle was not sealed"
         out = run_dir / ".lorn" / "docs.json"
         _step.write_json(out, summary)
         artifacts.append(str(out))
         return _step.emit(SCRIPT, "ok", counts, warnings, artifacts, time.time() - t0)
 
-    # ---- stage 4: the output checker on the finished bundle
+    # ---- stage 4: seal the finished bundle, then check it
+    # Only a complete, verified run is sealed: a valid recalculated workbook and a chart
+    # manifest that says it used the calculated values. If the final check fails, the new
+    # seal is removed, so a failed run never leaves a seal that looks valid.
+    seal_path = run_dir / _step.SEAL_NAME
+    if calc_json is None or calc is None:
+        msg = f"no valid recalculated .calc.json in {run_dir.name}; the bundle is not sealed. Run pipeline.py build first."
+        _step.log(SCRIPT, f"GATE FAILED: {msg}")
+        return _step.emit(SCRIPT, "failed", counts, warnings + [msg], artifacts, time.time() - t0)
+    chart_index = _step.get_json(charts_dir / "index.json", {})
+    if not isinstance(chart_index, dict) or chart_index.get("usesCalculatedWorkbook") is not True:
+        msg = "charts/index.json does not say it used the calculated workbook; the bundle is not sealed"
+        _step.log(SCRIPT, f"GATE FAILED: {msg}")
+        return _step.emit(SCRIPT, "failed", counts, warnings + [msg], artifacts, time.time() - t0)
+    try:
+        manifest = _step.build_manifest(run_dir, analysis, calc)
+        _step.write_manifest(run_dir, manifest)
+    except OSError as exc:
+        msg = f"could not write {_step.SEAL_NAME}: {exc}"
+        _step.log(SCRIPT, f"GATE FAILED: {msg}")
+        return _step.emit(SCRIPT, "failed", counts, warnings + [msg], artifacts, time.time() - t0)
+    artifacts.append(str(seal_path))
+    counts["sealed_files"] = len(manifest.get("files") or {})
+    _step.log(SCRIPT, f"docs: sealed {counts['sealed_files']} deliverable(s) in {_step.SEAL_NAME} (source fingerprint {str(manifest.get('sourceFingerprint'))[:12]})")
     res = co.check(run_dir)
     out = run_dir / ".lorn" / "docs.json"
-    _step.write_json(out, {**summary, "check": res})
+    _step.write_json(out, {**summary, "seal": {k: manifest.get(k) for k in ("schema", "generatorVersion", "sourceFingerprint", "ticker", "runDate")}, "check": res})
     artifacts.append(str(out))
     out_warnings = [f"{Path(str(f.get('path') or '')).name + ': ' if f.get('path') else ''}{f.get('message')}" for f in res.get("findings", []) if f.get("severity") == "Warning"]
     counts["check_criticals"] = res.get("critical", 0)
     counts["check_warnings"] = res.get("warning", 0)
     if res.get("status") != "pass":
+        try:
+            seal_path.unlink()
+            _step.log(SCRIPT, f"docs: removed the new {_step.SEAL_NAME} because the final check failed")
+        except OSError:
+            pass
         _step.log(SCRIPT, f"GATE FAILED: check_outputs found {res.get('critical')} critical issue(s) after rendering:")
         for f in res.get("findings", []):
             if f.get("severity") == "Critical":
@@ -645,7 +677,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="pipeline.py",
         description="Batched, self-checking Lorn pipeline steps: build (build -> recalc -> validate, no auto-patch), "
-                    "docs (text lint -> charts -> sequential PDF render -> page counts -> output check), "
+                    "docs (text lint -> charts -> sequential PDF render -> page counts -> seal -> output check), "
                     "ship (copy bundle to Downloads and re-check the copy). Every subcommand prints one @@lorn-step marker line.",
     )
     sub = ap.add_subparsers(dest="command", required=True, metavar="{build,docs,ship}")
@@ -657,11 +689,11 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
     b.set_defaults(func=cmd_build)
 
-    d = sub.add_parser("docs", help="text-lint the reports first, then build charts, render PDFs sequentially, check page counts and run the output checker")
+    d = sub.add_parser("docs", help="text-lint the reports first, then build charts, render PDFs sequentially, check page counts, seal the bundle (bundle_manifest.json) and run the output checker")
     d.add_argument("run", help="run folder containing analysis.json and the Markdown reports")
-    d.add_argument("--lint-only", action="store_true", help="stop after the text lint (no charts, no renders)")
-    d.add_argument("--dry-run", action="store_true", help="run the text lint only; render and write nothing")
-    d.add_argument("--no-render", action="store_true", help="skip the PDF renders (charts and lint still run) and do not run the output checker")
+    d.add_argument("--lint-only", action="store_true", help="stop after the text lint (no charts, no renders, no seal)")
+    d.add_argument("--dry-run", action="store_true", help="run the text lint only; render and write nothing (no seal)")
+    d.add_argument("--no-render", action="store_true", help="skip the PDF renders (charts and lint still run); no seal and no output check")
     d.add_argument("--timeout", type=int, default=90, help="per-PDF browser timeout in seconds (default 90)")
     d.add_argument("--browser", default=None, help="path to the Chrome/Edge executable (default: first found by render_pdf)")
     d.set_defaults(func=cmd_docs)

@@ -126,8 +126,15 @@ and writes no `--json-out`.
   lints the Markdown first (banned promotional phrases, placeholders, required
   sections, target/rating/price traceability). A Critical finding exits 3 before
   any chart or PDF is written. Then charts, sequential PDF renders (one browser
-  at a time), page-count checks and `check_outputs.py`. A missing browser is
-  exit 4 and leaves existing PDFs untouched.
+  at a time), page-count checks, the bundle seal and `check_outputs.py`. A
+  missing browser is exit 4 and leaves existing PDFs untouched.
+  The seal is `bundle_manifest.json`: a source fingerprint (SHA-256 over
+  `analysis.json`, the recalculated `values`, and `build_charts.py`,
+  `render_pdf.py`, `requirements.txt`) plus the SHA-256 and size of every
+  deliverable. Only a run with a valid `.calc.json` and a chart manifest built
+  from it is sealed. `--lint-only`, `--dry-run` and `--no-render` never seal.
+  If the final check fails, the new seal is removed. Editing a generator file
+  invalidates old seals, so regenerate the example bundles in the same change.
 - `pipeline.py ship RUN [--to DEST] [--force] [--dry-run]` copies the bundle to
   `~/Downloads/<run folder>` or `--to DEST`, then re-runs `check_outputs.py` on
   the copy. Run-local noise (`.lorn/`, temporary files) is not copied. An

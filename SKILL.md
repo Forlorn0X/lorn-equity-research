@@ -78,7 +78,8 @@ python scripts/recalc.py Lorn_BBCA_Model_20261218.xlsx
 python scripts/validate_model.py analysis.json Lorn_BBCA_Model_20261218.xlsx
 python scripts/build_charts.py analysis.json --out charts
 for f in *.md; do python scripts/render_pdf.py "$f"; done   # one file at a time; never in parallel
-python scripts/check_outputs.py .                          # or: pipeline.py docs . (lint first, then render + check)
+python scripts/pipeline.py docs .                          # lint, charts, PDFs, seal (bundle_manifest.json), check
+python scripts/check_outputs.py .                          # re-check a sealed bundle
 python scripts/lint_skill.py            # only when editing the skill itself
 ```
 
@@ -167,12 +168,12 @@ Every document opens with a band containing ticker, exchange, date, rating and t
 
 **Tone:** direct, specific, verifiable. No promotional language, no adjectives doing the work of evidence, no invented precision. If the data support only a range, give a range.
 
-**Gate 4:** required sections present, no placeholders, no banned phrases, PDFs valid, target/rating/current price appear verbatim, and `check_outputs.py` passes.
+**Gate 4:** required sections present, no placeholders, no banned phrases, PDFs valid, target/rating/current price appear verbatim, and `check_outputs.py` passes on a bundle sealed by `pipeline.py docs` (`bundle_manifest.json` matches the current analysis.json, the recalculated values and the generator files, and every deliverable hash matches its seal).
 
 ## Phase 6 — Package and report
 
 1. Confirm the bundle layout and file names exactly (see the table at the top).
-2. Run `check_outputs.py` and keep its report with the run.
+2. Run `pipeline.py docs` (it seals the bundle) and `check_outputs.py`, and keep their reports with the run.
 3. Summarise for the user: rating, target, current price, upside, the three scenario values, the two or three evidence points that drive the call, the main risk, data gaps, and where the files are.
 4. In `update` mode, also run `update_run.py prior/analysis.json new/analysis.json` and include the diff note.
 
