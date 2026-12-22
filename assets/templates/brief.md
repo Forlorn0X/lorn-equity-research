@@ -11,7 +11,7 @@ Target 700-1000 words, 1-3 PDF pages. Same numbers as analysis.json and the deta
 
 ## The one-paragraph version
 
-{{FIVE_OR_SIX_SENTENCES: what the company does, the record, the price versus value, the target, the rating rule. No jargon.}}
+{{FIVE_OR_SIX_SENTENCES: what the company does, the record, the price versus value, the target, the rating rule. No jargon; gloss any acronym the first time.}}
 
 ## What the company does
 

@@ -1,4 +1,4 @@
-# Sector pack — Insurers (IDX and US)
+# Sector pack — Insurers (any market)
 
 Insurers earn a return on float and on capital by pricing risk, investing premiums, and reserving for claims. The two families differ:
 

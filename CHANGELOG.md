@@ -14,9 +14,15 @@ All notable changes to the Lorn Equity Research skill. Format follows Keep a Cha
 - `scripts/peer_screen.py` and its reference rewrite: refuses mixed currencies without a dated FX table, flags periods beyond 45 days, never imputes, and gives every peer a tier and a reason.
 - Optional `build_model.py --snapshot`: writes a snapshot id and run manifest after a build. Off by default; the workbook bytes without the flag are unchanged.
 - `NOTICE.md`: verified licence lines for the seven finance repositories the sub-skills drew on. No code is vendored.
+- `docs/workflow.md`: the whole workflow in one place, with a Mermaid diagram: how the skill collects information, processes it, analyses the numbers and prints the results.
+- `scripts/render_pdf.py` draws fenced `mermaid` flowchart blocks as inline SVG, so a diagram in a Markdown report prints inside the PDF with no JavaScript, network access or extra fonts. Supported: `flowchart`/`graph` with `LR`, `RL`, `TD`, `TB`; node shapes `[]`, `()`, `(( ))`, `{}`; labelled edges.
 
 ### Changed
 
+- PDF layout is now black and white. The cover band, headings, table headers and rules use black, white and grey instead of the navy palette.
+- README: starts with a workflow diagram and adds four plain sections (what it is, what it means, what it is used for, benefits). The market wording is general: US, China, Indonesia and other listed markets, not IDX only.
+- `SKILL.md`: adds a routing diagram and the exchange-agnostic description; both point to `docs/workflow.md`.
+- Executive summary: the report standard now asks for a detailed but short summary with plain labels, a gloss for each acronym, and no new number.
 - `scripts/check_outputs.py` and the `pipeline.py docs` text lint match the declared rating as a whole word, so "buyback" can no longer satisfy a BUY traceability check. The text lint also checks the declared rating and price target before rendering instead of after.
 - `SKILL.md`: the quick-start render loop calls `render_pdf.py` one file at a time (parallel browser launches are not supported); the batch fast path is opt-in beside the step-by-step phases.
 - README and the five install guides now lead with a one-line prompt to paste into your agent ("Clone this skill into your skills folder as lorn-equity-research, then read its SKILL.md and get it ready to use: https://github.com/Forlorn0X/lorn-equity-research.git"). The per-agent table and each guide's clone command stay as the manual fallback. Guides now say `pip install -r requirements.txt` instead of listing a partial core set, and the Codex guide notes that the opt-in `fetch_sources.py` is the only script that uses the network.

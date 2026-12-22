@@ -13,9 +13,21 @@ Every per-share figure must match analysis.json exactly (two decimals). No promo
 
 ## 1. Executive summary
 
-{{THREE_TO_FOUR_SENTENCES: what the company is, what the price implies, what we assume, the target and the rating rule.}}
+**{{RATING}} · Value target {{CURRENCY}} {{TARGET}} · Current price {{CURRENCY}} {{PRICE}} · Upside {{UPSIDE}}**
 
-| Key numbers | Value |
+### In plain words
+
+{{THREE_TO_FIVE_SHORT_SENTENCES: 1) what the company does and how it earns money; 2) what the share price already implies; 3) what we assume and why it is reasonable; 4) the target and the rating rule in one clause. Gloss every acronym the first time.}}
+
+**Why this rating.** {{ONE_OR_TWO_STRONGEST_EVIDENCE_POINTS_WITH_NUMBERS}}.
+
+**Main risk.** {{THE_SINGLE_LARGEST_RISK_AND_ITS_CONSEQUENCE_IN_A_NUMBER}}.
+
+**What would change the view.** {{PRICE_TRIGGER_AND_TWO_OPERATING_TRIGGERS}}.
+
+### Key numbers
+
+| Item | Value |
 |---|---:|
 | Current price | {{CURRENCY}} {{PRICE}} |
 | Probability-weighted value target | {{CURRENCY}} {{TARGET}} |
@@ -23,13 +35,11 @@ Every per-share figure must match analysis.json exactly (two decimals). No promo
 | DCF Base value per share | {{CURRENCY}} {{DCF_BASE}} |
 | Bear / Base / Bull value per share | {{BEAR}} / {{BASE}} / {{BULL}} |
 | Peer cross-check per share | {{CURRENCY}} {{COMPS}} |
-| WACC | {{WACC}} |
+| WACC (discount rate we use) | {{WACC}} |
 | Market capitalisation | {{CURRENCY}} {{MKT_CAP}} {{UNITS}} |
 | Net debt / (net cash) | {{CURRENCY}} {{NET_DEBT}} {{UNITS}} |
-| Enterprise value | {{CURRENCY}} {{EV}} {{UNITS}} |
+| Enterprise value (company value including debt) | {{CURRENCY}} {{EV}} {{UNITS}} |
 | Rating | **{{RATING}}** |
-
-**What would change the view:** {{PRICE_TRIGGER_AND_OPERATING_TRIGGERS}}
 
 ## 2. Company and business model
 
@@ -125,6 +135,21 @@ Every per-share figure must match analysis.json exactly (two decimals). No promo
 {{FOOTBALL_FIELD_SUMMARY_IN_ONE_SENTENCE; FINAL_RATING_AND_RULE.}}
 
 ## 12. Sources, gaps and method
+
+**How this document was made** (the skill's workflow, drawn into the PDF):
+
+```mermaid
+flowchart TD
+    A["Filings and market data"] --> B["Extract and normalise"]
+    B --> C["Read the business"]
+    C --> D["analysis.json"]
+    D --> E["Excel model"]
+    E --> F["Value: DCF, comps, scenarios"]
+    F --> G["This report, charts, PDF"]
+    G --> H{"Output check passes?"}
+    H -->|"no"| G
+    H -->|"yes"| I["Bundle delivered"]
+```
 
 | ID | Source | Date | Locator | Pages used |
 |---|---|---|---|---|

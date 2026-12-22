@@ -7,7 +7,7 @@ The brief is for a smart reader who is not a professional analyst: a board membe
 1. **Title:** `# <Company name> — Plain-Language Brief`.
 2. **Band line:** ticker, exchange, date, rating, value target and current price with upside, in one bold line.
 3. **Status blockquote:** "synthetic example" or "initiation" plus the fixed sentence: research and educational analysis only — not investment advice.
-4. **The one-paragraph version** — the heading must contain the word "one-paragraph". Five or six sentences: what the company does, the record, the price versus value, the target, the rating rule.
+4. **The one-paragraph version** — the heading must contain the word "one-paragraph". Five or six sentences: what the company does, the record, the price versus value, the target, the rating rule. It is the executive summary of the brief: keep it short, and gloss every acronym the first time ("the discount rate we use" for WACC, "the value of the future cash" for DCF).
 5. **What the company does** — plain description, two or three bullets, no jargon.
 6. **Why we like it (or don't)** — three or four numbered points, each with one number a non-specialist can hold onto (cash conversion, margin, net debt, what the price implies).
 7. **What we assume** — one small table of the key Base-case drivers for the forecast years and two sentences on why they are reasonable.

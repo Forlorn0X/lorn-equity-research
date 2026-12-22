@@ -7,9 +7,78 @@
 
 **Filings in. An auditable equity research bundle out.**
 
-Lorn Equity Research is an open-source Agent Skill (a folder of instructions and Python tools an AI coding agent can load) that turns raw company filings into equity research you can check line by line. Give it a US 10-K or 10-Q, or an Indonesian company's annual report or financial statements from the Indonesia Stock Exchange (IDX). It extracts the evidence first, writes one structured `analysis.json`, builds a live 12-tab Excel model, values the business with a scenario-based discounted cash flow (DCF) and a peer cross-check, then packages the result as a detailed report, a plain-language brief, a filing digest, seven charts and PDFs. It is built to run in any AI agent that can load a skill folder (Markdown instructions plus Python tools), such as Claude Code, Codex, OpenCode, Hermes or Antigravity. No paid connector or API key is required.
+```mermaid
+flowchart LR
+    A["Markets: US, China, Indonesia<br/>and other listed markets"] --> B["Filings: 10-K, 10-Q, annual report,<br/>laporan keuangan, A-share filings"]
+    B --> N["Extract and normalise<br/>one statement model, units confirmed"]
+    N --> C["Read the business"]
+    C --> D["Build the Excel model"]
+    D --> E["Value: DCF, comps, scenarios"]
+    E --> F["Write reports, charts, PDFs"]
+    F --> G{"Output check passes?"}
+    G -->|"no"| F
+    G -->|"yes"| H["Bundle ready"]
+```
 
-**The rule that shapes everything:** never invent a number. Historical figures trace to a source page or table; missing evidence becomes an explicit gap, and a hard gate stops the run rather than filling the hole with a guess.
+*The whole skill in one line: sources go in at the left, checked research comes out at the right. It is not tied to one market: US, China, Indonesia and other listed markets use the same statement model. Each step is explained in [How a run works](#how-a-run-works) and in [docs/workflow.md](docs/workflow.md).*
+
+The second diagram shows the lineage: the same pipeline serves US, China and Indonesia filings, and the workflow ideas come from Microsoft Qlib and RD-Agent, Goldman Sachs gs-quant, Man Group ArcticDB, JPMorgan python-training and Jane Street agent_skills. Each one informed a part, and none is required at runtime. [NOTICE.md](NOTICE.md) records each source and its licence.
+
+```mermaid
+flowchart TD
+    M1["US: 10-K, 10-Q, SEC XBRL"] --> P["One statement model<br/>then the Lorn Equity Research pipeline"]
+    M2["China: A-share and HK annual reports"] --> P
+    M3["Indonesia: IDX annual report,<br/>laporan keuangan"] --> P
+    L1["Microsoft Qlib<br/>factor evaluation"] -.-> P
+    L2["Microsoft RD-Agent<br/>hypothesis to experiment loop"] -.-> P
+    L3["Goldman Sachs gs-quant<br/>date math, scenarios"] -.-> P
+    L4["Man Group ArcticDB<br/>versioned snapshots"] -.-> P
+    L5["JPMorgan python-training<br/>reviewed, not used"] -.-> P
+    L6["Jane Street agent_skills<br/>how a skill is shaped"] -.-> P
+    P --> O["Reports, Excel model, PDFs"]
+```
+
+## What is it?
+
+Lorn Equity Research is an open-source Agent Skill: a folder of instructions and Python tools that an AI coding agent can load. It turns raw company filings into equity research that you can check line by line.
+
+You give it filings from almost any listed market: a US 10-K or 10-Q, a Chinese A-share annual report, an Indonesian annual report from the Indonesia Stock Exchange (IDX), or documents from another market. It extracts the evidence first, writes one structured `analysis.json`, builds a live 12-tab Excel model, values the business with a scenario-based discounted cash flow (DCF) and a peer cross-check, and packages the result as a detailed report, a plain-language brief, a filing digest, seven charts and black-and-white PDFs.
+
+It runs in any AI agent that can load a skill folder (Markdown instructions plus Python tools), such as Claude Code, Codex, OpenCode, Hermes or Antigravity. No paid connector or API key is required.
+
+## What does it mean?
+
+The output means one thing: a defensible view of a company's value, with every number traceable.
+
+- **Rating:** BUY, HOLD or SELL, from a fixed rule. BUY when the probability-weighted upside is at least +15%, SELL at -10% or below.
+- **Value target:** the probability-weighted average of the Bear, Base and Bull per-share values. It is not a promise of the share price.
+- **Upside:** the value target compared with the current price.
+- **Confidence:** the model's own assumption ranges, shown in the sensitivity grids, not a hidden score.
+
+**The rule that shapes everything:** never invent a number. Historical figures trace to a source page or table. Missing evidence becomes an explicit gap, and a hard gate stops the run rather than filling the hole with a guess.
+
+## What is it used for?
+
+- **Initiating coverage** of a company from its filings, for a first full research pass.
+- **Updating a prior run** when a new filing, price or estimate arrives, with a diff note.
+- **Screening peers** on aligned, same-currency, same-period metrics.
+- **Reading a filing** when you only need the digest: what it says, what it hides, what to ask next.
+- **Checking a factor or signal** with the `lorn-factor-eval` sub-skill: does it work, and does the backtest have lookahead?
+- **Reproducing a run** with the `lorn-data-versioning` sub-skill: a snapshot id ties the inputs to the outputs.
+- **Producing an investment-committee pack** from the detailed report, the model and the charts.
+
+## Benefits
+
+| Benefit | Why it matters |
+|---|---|
+| Every number is traceable | Each historical figure carries a source ID and a page or table. You can audit the report. |
+| No invented data | A missing item becomes a gap. A hard gate stops the run instead of guessing. |
+| Deterministic math, AI for language only | The AI writes the narrative from precomputed figures. It never calculates the ratios or the DCF. |
+| One analysis object, all outputs | The Markdown report, the dashboard and the Excel model read the same `analysis.json`, so they cannot disagree. |
+| Market-neutral by design | US, China, Indonesia and other markets share one statement model. The sector packs add the right method for banks, insurers and REITs. |
+| Local and private | It runs on your machine with your files. No account and no hosted service. |
+| Works without an AI key | The full numeric pipeline runs without one. A key only adds narrative. |
+| Portable | Markdown, JSON and Python only. It runs in most agents that load a skill folder. |
 
 ![Page 1 of the NVDA detailed report: rating, probability-weighted target and summary table](docs/screenshots/nvda-detailed-report-page1.png)
 
@@ -152,7 +221,16 @@ flowchart TD
     H -->|no| G
 ```
 
-1. **Intake and market detection.** Locks ticker, exchange (US or IDX), reporting currency, units, fiscal year end and sources. Source ladder: user files, then official filings and company IR, then public market data, then optional connectors. A lower rung never overrides a higher one.
+The same workflow in four questions, with a longer diagram:
+
+| Question | Short answer | Read |
+|---|---|---|
+| How does it collect information? | You supply files, or the agent finds them on a fixed source ladder. Every source gets an ID. | [docs/workflow.md](docs/workflow.md#how-it-collects-information) |
+| How does it process information? | Extract, normalise, read, then build one `analysis.json`. | [docs/workflow.md](docs/workflow.md#how-it-processes-information) |
+| How does it analyse numbers? | Deterministic code for ratios, DCF and scenarios, then a one-cent gate against the workbook. | [docs/workflow.md](docs/workflow.md#how-it-analyses-numbers) |
+| How does it print results? | It writes the documents, renders black-and-white PDFs, and checks the bundle. | [docs/workflow.md](docs/workflow.md#how-it-prints-the-results) |
+
+1. **Intake and market detection.** Locks ticker, exchange, reporting currency, units, fiscal year end and sources. Source ladder: user files, then official filings and company IR, then public market data, then optional connectors. A lower rung never overrides a higher one.
 2. **Extract the filing.** PyMuPDF plus pdfplumber for text and tables; hybrid RapidOCR for pages without a usable text layer and for image-heavy pages; optional page renders. Every page gets a coverage status, and any unaccounted page makes the script exit with code 3. For IDX statements without ruling lines, `idx_layout.py` rebuilds label, note and value rows from word positions and checks word completeness.
 3. **Read the business.** An evidence-linked view of the business model, moat, earnings quality, reporting quality, management and capital allocation, material ESG issues, risks, and a bull, base and bear thesis.
 4. **Build the model.** `analysis.json` comes first. The workbook has three historical years and five forecast years with forecast cells as formulas, a 20-row Checks tab, a WACC build, a DCF with three 5x5 sensitivity grids, a comps tab and three scenario blocks. It is recalculated and validated against `analysis.json` to within one cent.
@@ -194,6 +272,9 @@ Lorn Equity Research/
 |-- DECISIONS.md
 |-- LICENSE                   MIT
 |-- requirements.txt
+|-- docs/
+|   |-- workflow.md           how it collects, processes, analyses and prints
+|   `-- pipeline-contract.md  frozen contract for the batch steps
 |-- assets/
 |   |-- schema/analysis.schema.json
 |   `-- templates/            report, brief, digest, update, example JSON

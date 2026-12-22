@@ -1,4 +1,4 @@
-# Sector pack — REITs and listed property (IDX and US)
+# Sector pack — REITs and listed property (any market)
 
 For REITs and property companies, accounting earnings are distorted by depreciation and by gains on property revaluation; cash flow, occupancy and asset value are the relevant measures. In Indonesia, most listed property companies are not REITs in the US sense; they are developers and landlords, and a small but growing group of listed REITs (DIRE) exists. Use this pack for: US REITs, IDX listed REITs, and property/landlord companies whose value is mainly rental income. Pure development companies (presales-driven) need an NAV approach focused on land bank and project margins; use this pack as far as applicable and say so.
 

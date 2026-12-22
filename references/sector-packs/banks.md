@@ -1,4 +1,4 @@
-# Sector pack — Banks (IDX and US)
+# Sector pack — Banks (any market)
 
 Banks are leveraged businesses: interest is cost of goods sold, deposit funding is raw material, and regulation sets the capital rules. An unlevered FCF DCF is meaningless here (interest is an operating cost, and "debt" is the business model). Use this pack **before** Phase 2 whenever the issuer's primary business is banking (IDX: *bank umum*; US: commercial/regional banks, bank holding companies). If the issuer is a diversified financial with insurance or fintech arms, use this pack for the banking core and disclose the mismatch.
 

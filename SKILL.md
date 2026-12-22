@@ -1,12 +1,33 @@
 ---
 name: lorn-equity-research
-description: Institutional-grade equity research for US-listed and Indonesia Stock Exchange (IDX) companies. Builds a live Excel model (3-statement, WACC, DCF, comps, scenarios, checks), a detailed report, a plain-language brief, a filing digest, charts and analysis.json in English, with a rating and probability-weighted price target. Use for initiating coverage, updating a prior run, screening peers, extracting IDX PDF filings, or producing an investment committee pack.
+description: Institutional-grade equity research for listed companies in any market (US SEC filings, Chinese A-share and HK filings, Indonesia Stock Exchange (IDX) filings, and others). Builds a live Excel model (3-statement, WACC, DCF, comps, scenarios, checks), a detailed report, a plain-language brief, a filing digest, charts and analysis.json in English, with a rating and probability-weighted price target. Use for initiating coverage, updating a prior run, screening peers, extracting PDF filings, or producing an investment committee pack.
 license: MIT
 ---
 
 # Lorn Equity Research
 
-One skill, one pipeline: filings in, a defensible rating out. It works for US filers (10-K/10-Q, SEC XBRL, IR decks) and Indonesian issuers (IDX annual reports, *laporan keuangan*, scan-heavy PDFs), and it never invents a number.
+One skill, one pipeline: filings in, a defensible rating out. It works for listed issuers in any market: US filers (10-K/10-Q, SEC XBRL, IR decks), Chinese A-share and HK filers, Indonesian issuers (IDX annual reports, *laporan keuangan*, scan-heavy PDFs), and others. It never invents a number.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Source documents"] --> B["Router reads the request"]
+    B --> C{"Task type?"}
+    C -->|"Modelling pipeline"| D["Six phases: intake, extract, read,<br/>build, value, write"]
+    C -->|"Factor or signal question"| E["Sub-skill: lorn-factor-eval"]
+    C -->|"Reproduce a run"| F["Sub-skill: lorn-data-versioning"]
+    C -->|"Peer comparison"| G["Peer screen script"]
+    D --> H["analysis.json + Excel model"]
+    H --> I["Reports, charts, black-and-white PDFs"]
+    E --> J["Factor verdict + experiment log"]
+    F --> K["Snapshot id + run manifest"]
+    G --> L["Ranked peer table"]
+    I --> M["check_outputs.py gate"]
+    L --> M
+```
+
+The router decides the route first. The six-phase pipeline is the default. A sub-skill loads only when its trigger matches. The longer explanation, with how it collects, processes, analyses and prints, is in [docs/workflow.md](docs/workflow.md).
 
 **Deliverables** for a run in `lorn-output/<TICKER>/<YYYY-MM-DD>/`:
 
@@ -46,7 +67,7 @@ read `status` (exit 0 ok, 2 bad input, 3 gate failed, 4 partial). They never edi
 ## Quick start
 
 ```bash
-# 1. Extract a filing (works for US and IDX PDFs)
+# 1. Extract a filing (works for any market's PDF: US, China, Indonesia)
 python scripts/extract_pdf.py "sources/AR2024.pdf" --out "sources/extract/AR2024"
 # IDX statements without ruling lines: rebuild rows from word geometry
 python scripts/idx_layout.py "sources/AR2024.pdf" --out "sources/extract/AR2024_idxlayout"
@@ -205,6 +226,7 @@ SKILL.md                     this router
 README.md                    install and quick start
 NOTICE.md                    attribution for the source skills
 DECISIONS.md                 locked design decisions
+docs/workflow.md             how the skill collects, processes, analyses and prints
 assets/schema/               analysis.json schema
 assets/templates/            report, brief, digest, update, example JSON
 references/                  sourcing, IDX, lenses, model spec, valuation, standards, packs, install
@@ -229,6 +251,7 @@ Read the reference that matches the phase before doing the work; do not load all
 | Peer screens | [peer-screen.md](references/peer-screen.md) |
 | Compliance, data safety, disclaimers | [risk-and-compliance.md](references/risk-and-compliance.md) |
 | Installing in another agent | [install notes](references/install/claude-code.md) |
+| The whole workflow: collect, process, analyse, print | [docs/workflow.md](docs/workflow.md) |
 | Batch fast path (opt-in): bootstrap, fetch, facts, explore, build/docs/ship | [batch-pipeline.md](references/batch-pipeline.md), contract in [docs/pipeline-contract.md](docs/pipeline-contract.md) |
 | Evaluating a factor or signal (IC, RankIC, ICIR, decay, backtest hygiene, experiment log) | [core-subskills.md](references/core-subskills.md), [lorn-factor-eval](subskills/lorn-factor-eval/SKILL.md) |
 | Reproducible runs: input snapshot id, output manifest, tamper check | [core-subskills.md](references/core-subskills.md), [lorn-data-versioning](subskills/lorn-data-versioning/SKILL.md) |
