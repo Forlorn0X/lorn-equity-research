@@ -7,36 +7,11 @@
 
 **Filings in. An auditable equity research bundle out.**
 
-```mermaid
-flowchart LR
-    A["Markets: US, China, Indonesia<br/>and other listed markets"] --> B["Filings: 10-K, 10-Q, annual report,<br/>laporan keuangan, A-share filings"]
-    B --> N["Extract and normalise<br/>one statement model, units confirmed"]
-    N --> C["Read the business"]
-    C --> D["Build the Excel model"]
-    D --> E["Value: DCF, comps, scenarios"]
-    E --> F["Write reports, charts, PDFs"]
-    F --> G{"Output check passes?"}
-    G -->|"no"| F
-    G -->|"yes"| H["Bundle ready"]
-```
+![Page 1 of the NVDA detailed report: rating, probability-weighted target and summary table](docs/screenshots/nvda-detailed-report-page1.png)
 
-*The whole skill in one line: sources go in at the left, checked research comes out at the right. It is not tied to one market: US, China, Indonesia and other listed markets use the same statement model. Each step is explained in [How a run works](#how-a-run-works) and in [docs/workflow.md](docs/workflow.md).*
+*Page 1 of a real dated run: NVIDIA Corporation (NVDA), 19 December 2026. It is a demonstration of the output, not investment advice.*
 
-The second diagram shows the lineage: the same pipeline serves US, China and Indonesia filings, and the workflow ideas come from Microsoft Qlib and RD-Agent, Goldman Sachs gs-quant, Man Group ArcticDB, JPMorgan python-training and Jane Street agent_skills. Each one informed a part, and none is required at runtime. [NOTICE.md](NOTICE.md) records each source and its licence.
-
-```mermaid
-flowchart TD
-    M1["US: 10-K, 10-Q, SEC XBRL"] --> P["One statement model<br/>then the Lorn Equity Research pipeline"]
-    M2["China: A-share and HK annual reports"] --> P
-    M3["Indonesia: IDX annual report,<br/>laporan keuangan"] --> P
-    L1["Microsoft Qlib<br/>factor evaluation"] -.-> P
-    L2["Microsoft RD-Agent<br/>hypothesis to experiment loop"] -.-> P
-    L3["Goldman Sachs gs-quant<br/>date math, scenarios"] -.-> P
-    L4["Man Group ArcticDB<br/>versioned snapshots"] -.-> P
-    L5["JPMorgan python-training<br/>reviewed, not used"] -.-> P
-    L6["Jane Street agent_skills<br/>how a skill is shaped"] -.-> P
-    P --> O["Reports, Excel model, PDFs"]
-```
+The whole skill in one line: sources go in, checked research comes out. US, China, Indonesia and other listed markets use the same statement model. Each step is explained in [How a run works](#how-a-run-works) and in [docs/workflow.md](docs/workflow.md).
 
 ## What is it?
 
@@ -80,10 +55,6 @@ The output means one thing: a defensible view of a company's value, with every n
 | Works without an AI key | The full numeric pipeline runs without one. A key only adds narrative. |
 | Portable | Markdown, JSON and Python only. It runs in most agents that load a skill folder. |
 
-![Page 1 of the NVDA detailed report: rating, probability-weighted target and summary table](docs/screenshots/nvda-detailed-report-page1.png)
-
-*Page 1 of a real run's detailed report (NVDA, 19 December 2026). The full bundle is in [Real sample output](#real-sample-output).*
-
 ## What one run produces
 
 Everything lands in `lorn-output/<TICKER>/<YYYY-MM-DD>/`:
@@ -97,13 +68,26 @@ Everything lands in `lorn-output/<TICKER>/<YYYY-MM-DD>/`:
 | `Lorn_<TICKER>_Filing_Digest_<date>.md` / `.pdf` | What the filing says, what it hides, what to ask next |
 | `Lorn_<TICKER>_Update_<date>.md` / `.pdf` | Update mode only: a diff against the prior run |
 | `charts/*.png` + `index.json` | Seven-chart pack embedded in the reports |
+| `bundle_manifest.json` | The seal: source fingerprint plus a SHA-256 and size for every deliverable |
 | `sources/` | Original sources, extracts and extraction output; never edited |
 
 All deliverables are written in English. The rating rule is fixed: **BUY** when probability-weighted upside is at least +15%, **SELL** at -10% or below, otherwise **HOLD**. The price target is the probability-weighted average of the Bear, Base and Bull per-share values. These are research conventions, not advice or position sizing.
 
-## See it first
+## Sample output
 
-`examples/acme/` is a complete worked run for **Acme Instruments Inc.**, a made-up company with invented filings, prices, peers and forecasts. Read it as a tour of the format, never as research on a real company. Every number is synthetic.
+### Real run: NVIDIA (NVDA), 19 December 2026
+
+A dated demonstration, not a stock pick: **NVIDIA Corporation (NVDA)**, run on **19 December 2026** from public SEC filings and market data as of the 18 December 2026 close. The BUY rating and USD 176.80 probability-weighted target are the model's output at that date, not a current recommendation. It is not investment advice, and figures may be stale.
+
+- [Detailed report (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.md)
+- [Plain-language brief (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.md)
+- [Filing digest (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.md)
+- [Live Excel model](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Model_20261219.xlsx) and [analysis.json](examples/nvda/Lorn_NVDA_20261219/analysis.json)
+- [Seven-chart pack](examples/nvda/Lorn_NVDA_20261219/charts)
+
+### Synthetic example: ACME, every figure invented
+
+`examples/acme/` is a complete worked run for **Acme Instruments Inc.**, a made-up company with invented filings, prices, peers and forecasts. Every figure is invented, and the run exists to test the plumbing and to show the file format. Never read it as research on a real company.
 
 - [Detailed report (PDF)](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Detailed_Report_2026-12-18.pdf) or [Markdown](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Detailed_Report_2026-12-18.md)
 - [Plain-language brief (PDF)](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Plain_Brief_2026-12-18.pdf) or [Markdown](examples/acme/Lorn_ACME_20261218/Lorn_ACME_Plain_Brief_2026-12-18.md)
@@ -117,15 +101,6 @@ All deliverables are written in English. The rating rule is fixed: **BUY** when 
 
 In the example workbook the master check (`Checks!B5`) reads TRUE, and the model lands on BUY with a $54.01 probability-weighted target against a $28.00 share price. That is a test of the plumbing, not a stock idea.
 
-### Real sample output
-
-A dated demonstration, not a stock pick: **NVIDIA Corporation (NVDA)**, run on **19 December 2026** from public SEC filings and market data as of the 18 December 2026 close. The BUY rating and USD 176.80 probability-weighted target are the model's output at that date, not a current recommendation. It is not investment advice, and figures may be stale.
-
-- [Detailed report (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Detailed_Report_2026-12-19.md)
-- [Plain-language brief (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Plain_Brief_2026-12-19.md)
-- [Filing digest (PDF)](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.pdf) or [Markdown](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Filing_Digest_2026-12-19.md)
-- [Live Excel model](examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Model_20261219.xlsx) and [analysis.json](examples/nvda/Lorn_NVDA_20261219/analysis.json)
-- [Seven-chart pack](examples/nvda/Lorn_NVDA_20261219/charts)
 
 ## Install in your agent
 
@@ -198,9 +173,10 @@ python scripts/recalc.py lorn-output/BBCA/2026-12-18/Lorn_BBCA_Model_20261218.xl
 python scripts/validate_model.py lorn-output/BBCA/2026-12-18/analysis.json lorn-output/BBCA/2026-12-18/Lorn_BBCA_Model_20261218.xlsx
 python scripts/build_charts.py lorn-output/BBCA/2026-12-18/analysis.json --out lorn-output/BBCA/2026-12-18/charts
 
-# 3. Render the Markdown reports to PDF and check the bundle
+# 3. Render the Markdown reports to PDF, seal the bundle and check it
 python scripts/render_pdf.py --all lorn-output/BBCA/2026-12-18
-python scripts/check_outputs.py lorn-output/BBCA/2026-12-18
+python scripts/pipeline.py docs lorn-output/BBCA/2026-12-18   # writes bundle_manifest.json, then checks
+python scripts/check_outputs.py lorn-output/BBCA/2026-12-18   # re-check a sealed bundle
 
 # Update mode: diff a new run against the prior one
 python scripts/update_run.py prior/analysis.json new/analysis.json --out Lorn_BBCA_Update_2026-12-18.md
@@ -216,7 +192,8 @@ flowchart TD
     D --> E["4. Build: analysis.json to live Excel formulas"]
     E --> F["5. Value: scenario DCF, comps, rating"]
     F --> G["6. Write and package: reports, charts, PDFs"]
-    G --> H{"check_outputs.py passes?"}
+    G --> S["Seal: bundle_manifest.json"]
+    S --> H{"check_outputs.py passes?"}
     H -->|yes| I["Bundle ready in lorn-output/TICKER/DATE/"]
     H -->|no| G
 ```
@@ -235,7 +212,7 @@ The same workflow in four questions, with a longer diagram:
 3. **Read the business.** An evidence-linked view of the business model, moat, earnings quality, reporting quality, management and capital allocation, material ESG issues, risks, and a bull, base and bear thesis.
 4. **Build the model.** `analysis.json` comes first. The workbook has three historical years and five forecast years with forecast cells as formulas, a 20-row Checks tab, a WACC build, a DCF with three 5x5 sensitivity grids, a comps tab and three scenario blocks. It is recalculated and validated against `analysis.json` to within one cent.
 5. **Value.** Probability-weighted scenario DCF with a blended terminal value (Gordon growth and exit multiple), sensitivity grids and a peer cross-check, plus sector-specific methods where the sector pack requires them. The rating follows the fixed thresholds above.
-6. **Write and package.** Detailed report, plain-language brief, filing digest (and an update note in update mode), seven charts and PDFs. `check_outputs.py` then verifies required files, valid PDFs, required sections, no placeholders or banned promotional phrases, and traceability of target, rating, price and DCF value.
+6. **Write and package.** Detailed report, plain-language brief, filing digest (and an update note in update mode), seven charts and PDFs. `pipeline.py docs` then seals the bundle (`bundle_manifest.json`), and `check_outputs.py` verifies the seal, required files, valid PDFs, required sections, no placeholders or banned promotional phrases, and traceability of target, rating, price and DCF value.
 
 A run continues without asking for approval unless a hard gate fails: missing critical input, unaccounted pages, a failed model check or a bundle that does not validate.
 
@@ -317,11 +294,15 @@ python -m pytest tests -q
 python scripts/lint_skill.py
 python scripts/check_outputs.py examples/acme/Lorn_ACME_20261218
 python scripts/validate_model.py examples/acme/Lorn_ACME_20261218/analysis.json examples/acme/Lorn_ACME_20261218/Lorn_ACME_Model_20261218.xlsx
+python scripts/check_outputs.py examples/nvda/Lorn_NVDA_20261219
+python scripts/validate_model.py examples/nvda/Lorn_NVDA_20261219/analysis.json examples/nvda/Lorn_NVDA_20261219/Lorn_NVDA_Model_20261219.xlsx
 ```
 
 The suite covers extraction, IDX layout rebuilding, model build, recalculation and validation, update diffs, output checks, linting and PDF rendering helpers. `lint_skill.py` also checks portability rules: portable frontmatter, no Claude-only keys, no slash-command style invocation and no Office JS dependency.
 
-CI (GitHub Actions, Linux and Windows) runs all four commands above on every push and pull request. `tests/test_ci_guards.py` guards the pipeline itself: every script must still answer `--help`, and the workflow must keep each gate and both operating systems, so a silently dropped check turns the badge red.
+`check_outputs.py` is now a freshness gate, not only a completeness check. Each example bundle carries `bundle_manifest.json`, a seal written by `pipeline.py docs`. It holds a source fingerprint (SHA-256 over `analysis.json`, the recalculated workbook values and the generator scripts) and the SHA-256 and size of every deliverable. The check fails if the seal is missing or corrupt, if a source value or a generator changed after sealing, if a chart, report or PDF was edited, deleted or added, or if the seven standard charts are incomplete. The failure message names the file and the repair command: `python scripts/pipeline.py docs <RUN_DIR>`. Older bundles must be re-sealed this way once. The hash proves provenance, not visual quality: look at the charts too.
+
+CI (GitHub Actions, Linux and Windows) runs the test suite, the lint, and both example checks on every push and pull request. `tests/test_ci_guards.py` guards the pipeline itself: every script must still answer `--help`, and the workflow must keep each gate and both operating systems, so a silently dropped check turns the badge red.
 
 ## FAQ
 
