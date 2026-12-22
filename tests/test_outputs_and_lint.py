@@ -153,6 +153,27 @@ def test_check_outputs_requires_the_seven_standard_charts(tmp_path):
     assert "07_valuation_football_field.png is missing" in msgs
 
 
+def test_a_seal_from_a_crlf_checkout_verifies_against_lf_files(tmp_path):
+    """A Windows checkout has CRLF text; CI clones LF. Same commit, same seal."""
+    run = _copy_example(tmp_path)
+    text = [run / "Lorn_ACME_Plain_Brief_2026-12-18.md", run / "charts" / "index.json"]
+    for p in text:  # seal the CRLF form
+        p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    _reseal(run)
+    for p in text:  # then check the LF form, as a fresh Linux clone has it
+        p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
+    res = check_outputs.check(run)
+    assert res["status"] == "pass", [f["message"] for f in res["findings"]]
+
+
+def test_a_seal_still_catches_an_edited_text_file_with_lf_endings(tmp_path):
+    run = _copy_example(tmp_path)
+    md = run / "Lorn_ACME_Plain_Brief_2026-12-18.md"
+    md.write_bytes(md.read_bytes().replace(b"\r\n", b"\n") + b"\nOne more line.\n")
+    msgs = " ".join(f["message"] for f in check_outputs.check(run)["findings"])
+    assert "SHA-256 mismatch" in msgs
+
+
 def test_check_outputs_flags_a_chart_manifest_without_calculations(tmp_path):
     run = _copy_example(tmp_path)
     idx = run / "charts" / "index.json"

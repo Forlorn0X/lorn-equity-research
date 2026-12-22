@@ -175,12 +175,25 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def sha256_file(path: Path | str) -> str:
+def sha256_file(path: Path | str, *, normalize_eol: bool = False) -> str:
+    """SHA-256 of a file.
+
+    ``normalize_eol=True`` hashes text as if it had LF line endings, so the same
+    checkout gives the same hash on Windows (CRLF) and Linux (LF). Binary files
+    are always hashed byte for byte.
+    """
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 16), b""):
+            if normalize_eol:
+                chunk = chunk.replace(b"\r\n", b"\n")
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_sealed(path: Path | str) -> str:
+    """Hash a sealed deliverable: text is line-ending neutral, binary is exact."""
+    return sha256_file(path, normalize_eol=Path(path).suffix in SEAL_TEXT_SUFFIXES)
 
 
 # --------------------------------------------------------------------------- atomic JSON
@@ -233,6 +246,9 @@ GENERATOR_FILES = ("scripts/build_charts.py", "scripts/render_pdf.py", "requirem
 #: Files sealed in the ``files`` map (by name pattern or folder).
 SEAL_DOC_SUFFIXES = (".md", ".pdf", ".xlsx")
 SEAL_CHART_DIRS = ("charts",)
+#: Sealed files that are text: hashed with LF line endings so a CRLF checkout
+#: and an LF checkout of the same commit agree.
+SEAL_TEXT_SUFFIXES = (".md", ".json")
 
 
 def canonical_json(obj: Any) -> bytes:
@@ -241,12 +257,16 @@ def canonical_json(obj: Any) -> bytes:
 
 
 def generator_fingerprint(root: Path | str | None = None) -> dict:
-    """SHA-256 of each generator file, keyed by its repository-relative path."""
+    """SHA-256 of each generator file, keyed by its repository-relative path.
+
+    Text files are hashed with LF line endings, so a CRLF Windows checkout and an
+    LF Linux checkout of the same commit give the same fingerprint.
+    """
     base = Path(root) if root else Path(__file__).resolve().parents[1]
     out = {}
     for rel in GENERATOR_FILES:
         p = base / rel
-        out[rel] = sha256_file(p) if p.is_file() else "missing"
+        out[rel] = sha256_file(p, normalize_eol=True) if p.is_file() else "missing"
     return out
 
 
@@ -298,7 +318,7 @@ def build_manifest(run_dir: Path | str, analysis: dict, calc: dict | None, root:
     files = {}
     for rel in seal_files(run_dir):
         p = run_dir / rel
-        files[rel.as_posix()] = {"sha256": sha256_file(p), "bytes": p.stat().st_size}
+        files[rel.as_posix()] = {"sha256": sha256_sealed(p), "bytes": p.stat().st_size}
     run = analysis.get("run") or {}
     company = analysis.get("company") or {}
     return {

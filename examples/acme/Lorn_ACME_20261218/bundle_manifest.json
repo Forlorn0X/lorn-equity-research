@@ -2,7 +2,7 @@
  "files": {
   "Lorn_ACME_Detailed_Report_2026-12-18.md": {
    "bytes": 30773,
-   "sha256": "9be4274c381528e043431728b940e197e2e40c1eaa3f64dfa16d69fcecbe967d"
+   "sha256": "1128ad2aed6b8957e3439e96d0e2338d71bdc730d314b2887d03241a103ea7f8"
   },
   "Lorn_ACME_Detailed_Report_2026-12-18.pdf": {
    "bytes": 1130928,
@@ -58,17 +58,17 @@
   },
   "charts/index.json": {
    "bytes": 1620,
-   "sha256": "a713021a1bbd5b45c1613064519b749d16eb2fc5e8489d97c32e56f438cff523"
+   "sha256": "56e352cefce38e61eaaba5462cdc5641d06d547eb15557dc1e958f056cf96fad"
   }
  },
  "generator": {
   "requirements.txt": "c21c9007ca971cb7e1b63dc5048064a108d2573894f2be5140968dfc7d823fa6",
-  "scripts/build_charts.py": "1c62f9d2e39c5538f50def7295335d7689b02d05257fea3399bd5e8c0c21a605",
-  "scripts/render_pdf.py": "ebc4787e776144f528d573b116bf381c363ceaaaf7db0ec2faf013b0f2b41f33"
+  "scripts/build_charts.py": "73b3d6dd59d4de3bef6a3b586d8f6828530aa901654f86ce263e819bd2e6b6ab",
+  "scripts/render_pdf.py": "f59e8caff118b69152b54234f696614efe5e0a0bcc5ee9f7d6df75a3b9ff390f"
  },
  "generatorVersion": "1",
  "runDate": "2026-12-18",
  "schema": "lorn.bundle/1",
- "sourceFingerprint": "721b0046438083457f1b06acf1069667fe23de055055f270624e836a72a0ef87",
+ "sourceFingerprint": "b68898b972cb69ca7f8f93b9159f378c9862992c9dfc0a563e4a1334f6ae5e6e",
  "ticker": "ACME"
 }

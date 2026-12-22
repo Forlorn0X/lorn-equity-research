@@ -244,7 +244,7 @@ def _check_seal(run_dir: Path, analysis: dict | None, calc: dict | None, add) ->
         if not p.is_file():
             add("Critical", "seal", f"sealed file {rel} is missing. Repair: {REPAIR}", p)
             continue
-        digest = _step.sha256_file(p)
+        digest = _step.sha256_sealed(p)
         if digest != (meta or {}).get("sha256"):
             add("Critical", "seal", f"{rel} changed after sealing (SHA-256 mismatch: stale or edited). Repair: {REPAIR}", p)
     sealed = set(files)

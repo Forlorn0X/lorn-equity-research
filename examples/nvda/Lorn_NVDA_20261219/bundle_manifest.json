@@ -2,7 +2,7 @@
  "files": {
   "Lorn_NVDA_Detailed_Report_2026-12-19.md": {
    "bytes": 44571,
-   "sha256": "7a61ebc58b77e310e7331eebff73dc9b598ed94e7bb2e5464bb7ff713bed2638"
+   "sha256": "79c91d64256152b102167fd8d09ab076e765c54cdf8283ef2c34308f597efeb9"
   },
   "Lorn_NVDA_Detailed_Report_2026-12-19.pdf": {
    "bytes": 1105164,
@@ -10,7 +10,7 @@
   },
   "Lorn_NVDA_Filing_Digest_2026-12-19.md": {
    "bytes": 13328,
-   "sha256": "e44e1bd756f6d6abd70f76d8303c662c8dddf340d8c9b83005d675cee91ca3dd"
+   "sha256": "4356aa49dbfb3b67b18ead2b0f30d111c3bfc4e3ddcf85983a0be62e2ec121cd"
   },
   "Lorn_NVDA_Filing_Digest_2026-12-19.pdf": {
    "bytes": 271600,
@@ -22,7 +22,7 @@
   },
   "Lorn_NVDA_Plain_Brief_2026-12-19.md": {
    "bytes": 7769,
-   "sha256": "6f64ec2bada1e2fe8adfb5f52e951edff3e855dabc74b2134e41c0c9926d6b03"
+   "sha256": "35760073738946ca7dfff1b2ae5e2436fd2f67a705dc901bb0d364cf1530c6b0"
   },
   "Lorn_NVDA_Plain_Brief_2026-12-19.pdf": {
    "bytes": 164368,
@@ -58,17 +58,17 @@
   },
   "charts/index.json": {
    "bytes": 1620,
-   "sha256": "14a2b3e29e054acaf3dca63fe5fea2c53845229e9f513985cae466d8abae5b31"
+   "sha256": "735f54c0140c37d172ad8229a38e7308d60ef34da672b1c297fbf8f60b576494"
   }
  },
  "generator": {
   "requirements.txt": "c21c9007ca971cb7e1b63dc5048064a108d2573894f2be5140968dfc7d823fa6",
-  "scripts/build_charts.py": "1c62f9d2e39c5538f50def7295335d7689b02d05257fea3399bd5e8c0c21a605",
-  "scripts/render_pdf.py": "ebc4787e776144f528d573b116bf381c363ceaaaf7db0ec2faf013b0f2b41f33"
+  "scripts/build_charts.py": "73b3d6dd59d4de3bef6a3b586d8f6828530aa901654f86ce263e819bd2e6b6ab",
+  "scripts/render_pdf.py": "f59e8caff118b69152b54234f696614efe5e0a0bcc5ee9f7d6df75a3b9ff390f"
  },
  "generatorVersion": "1",
  "runDate": "2026-12-19",
  "schema": "lorn.bundle/1",
- "sourceFingerprint": "ce33fb7ac33441a8866405db20db4e75563b68726987c62048422978b151907f",
+ "sourceFingerprint": "26dfe0390219718eee58ddbcebf13fa737477997563a5514347a23da09979ad0",
  "ticker": "NVDA"
 }
