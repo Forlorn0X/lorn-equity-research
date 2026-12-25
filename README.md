@@ -107,19 +107,10 @@ show the file format, and it is never research on a real company.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Filings, IR decks, market data"] --> B["1. Intake: ticker, market, currency, units"]
-    B --> C["2. Extract: text, tables, OCR, coverage gate"]
-    C --> D["3. Read the business: evidence-linked thesis"]
-    D --> E["4. Build: analysis.json to live Excel formulas"]
-    E --> F["5. Value: scenario DCF, comps, rating"]
-    F --> G["6. Write and package: reports, charts, PDFs"]
-    G --> S["Seal: bundle_manifest.json"]
-    S --> H{"check_outputs.py passes?"}
-    H -->|yes| I["Bundle ready in lorn-output/TICKER/DATE/"]
-    H -->|no| G
-```
+![Animated walkthrough of a Lorn run: inputs (10-K, IDX annual report, IR decks, market data) pass through six gated phases, from intake and extraction to a sealed bundle, while the coding agent panel narrates each phase and ends with the NVDA initiation: BUY rating, USD 176.80 target, 25.2% upside](docs/assets/readme/lorn-workflow.gif)
+
+*A 14-second loop of one run: six gated phases from filings to a sealed bundle. The NVDA
+figures are the dated run shown above.*
 
 Six phases, each with a gate. A run continues without asking for approval unless a hard
 gate fails.
@@ -135,8 +126,8 @@ gate fails.
 | 6. Package | Bundle check and a short summary with rating, target, risks and gaps | `check_outputs.py` passes on the sealed bundle |
 
 The AI writes the narrative from precomputed figures. It never calculates the ratios or the
-DCF, so the same inputs always give the same numbers. The longer explanation is in
-[docs/workflow.md](docs/workflow.md).
+DCF, so the same inputs always give the same numbers. The same flow as a full diagram, with the
+questions it answers, is in [docs/workflow.md](docs/workflow.md).
 
 ## What one run produces
 
