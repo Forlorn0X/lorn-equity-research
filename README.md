@@ -263,9 +263,14 @@ does not size positions.
 ## Licence, credits and disclaimer
 
 MIT for this skill's own code and text; see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md)
-records the three source skills and the seven finance repositories whose methodology shaped
-the sub-skills, with each verified licence; no source code, prompts or text from them is
-reproduced verbatim. Third-party Python packages are not bundled, and PyMuPDF is AGPL-3.0 or
-commercial, which matters if you redistribute software that includes it.
+records the credits in full. The three source skills whose ideas informed this package are
+`cc-equity-research` by prof-little-bear, `claude-equity-research` by carolinacherry and
+`financial-services` by Anthropic. The seven finance repositories whose methodology shaped
+the sub-skills are Qlib and RD-Agent (Microsoft), gs-quant (Goldman Sachs), ArcticDB and
+D-Tale (Man Group), JPMorgan Chase python-training, and Jane Street agent_skills, each with
+its verified licence. No source code, prompts or text from them is reproduced verbatim.
+
+Third-party Python packages are not bundled, and PyMuPDF is AGPL-3.0 or commercial, which
+matters if you redistribute software that includes it.
 
 Research and educational analysis only. Not investment advice.
